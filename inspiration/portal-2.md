@@ -101,7 +101,16 @@ not harder" costs — the ceiling is deliberately not raised in the main story.
 
 ## What Autumn takes from it
 
-*Hers. Not to be filled in from the research above.*
+Hers, quoted and organised from the conversation.
+
+**Wanted:** the ritual loop, complex-but-not-hard, and the environment carrying the story.
+
+**Notably not wanted:** checklist-then-invert as an explicit curriculum, and the puzzle/pause alternation. Both may
+still happen by accident — they are consequences of good practice — but neither is a rule she wants to hold herself
+to, and that is worth recording so an agent does not turn them into process.
+
+The ritual loop being picked *first*, before any of the level-design craft, says what she is actually taking from
+this game: not the puzzles, the **structure that lets a companion be surprising over eight hours**.
 
 ## Where it points
 

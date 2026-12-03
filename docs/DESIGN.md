@@ -273,7 +273,8 @@ these into usable lessons.
 | Game | What it is being pulled for | Researched |
 |---|---|---|
 | Minecraft | Resource collection, an open world that is a raw material rather than a set | no |
-| EVE Online | Scale, space. **Needs clarifying** — see open questions | no |
+| EVE Online | Scale, space, extraction, travel between worlds — all far out. **Clarified** | not yet |
+| Ready Player One | Multiple worlds with isolated stories and ways between them. Structural, far out | not yet |
 | Guild Wars 2 | A world that is alive without you; ambient reward and achievement; puzzles in the world | no |
 | Titanfall 2 | The pilot/titan feeling: more than you are, still nimble | yes |
 | Subnautica | Powered suits as a mechanical fantasy; exploration gated by preparation | no |
@@ -340,10 +341,16 @@ week instead of a year.
 | D35 | **Any existing engine, never a custom one**, and it must have strong agent tooling — MCP servers or a real CLI. She is not hand-coding the engine, an agent is, so it must be one models are already trained on. This is a *criterion*, not an engine choice | 2026-12-03 |
 | D36 | **Dialogue is not the whole world.** Voice lines are one layer of worldbuilding among several; the world has to carry itself without them | 2026-12-03 |
 | D37 | **[open]** The eight missing minutes. She is not sold on it and it is not canon — kept as one available thread among others | 2026-12-03 |
+| D38 | **From Guild Wars 2:** events as state, everything pays out for attention, terrain secrets that announce nothing, and no reward gated behind attendance. **Explicitly not** the map-replacing-the-quest-log | 2026-12-03 |
+| D39 | **From Portal 2:** the ritual loop that earns the right to be surprising, more complex but never harder, and the environment carrying the story. Checklist-then-invert is not adopted as process | 2026-12-03 |
+| D40 | **The world has weight from all five:** history and damage predating her, people who can be lost, a suit that can go, a world that can kill, and something here that is genuinely wrong | 2026-12-03 |
+| D41 | **Multi-world comes much later.** Once one world is good, others may follow with ways between them and isolated stories on each. Ready Player One named as the structural reference. After the core loop exists, not before | 2026-12-03 |
+| D42 | **Space and other planets are the far horizon**, not the near one: EVE's contribution is scale, resource extraction, lightspeed travel and danger — and space combat is acknowledged as hard | 2026-12-03 |
 
 ## Open questions
 
 - **"The suit in that one"** — two Subnautica suits were mentioned. Which one, and what is the second thing?
+- **Quests.** She declined GW2's map-instead-of-a-log, so the story spine is probably conventional — a log, asks, objectives. Not designed.
 - **EVE Online** — is the pull its *scale and player-driven economy*, its *space as a place to be*, or the fact that
   it is a world where other people matter? These lead to very different games.
 - **Multiplayer or single player.** Deferred by D7. Revisit before the world is authored, not after.

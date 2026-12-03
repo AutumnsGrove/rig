@@ -91,7 +91,16 @@ Wayfarers tone, which is warm by design.
 
 ## What Autumn takes from it
 
-*Hers. Not to be filled in from the research above.*
+Hers, quoted and organised from the conversation.
+
+**Wanted:** events as state, everything pays out, terrain secrets, anti-FOMO rewards.
+
+**Notably not wanted: the map replacing the quest log.** She declined it, which is the single most informative
+thing in this note — it means she does *not* want GW2's approach to structure, only its approach to a world that is
+doing things. Quests and the story spine are still open, and probably conventional.
+
+The combination she picked is coherent without the map: a world that runs itself, pays attention well, hides things
+without announcing them, and never punishes absence. That is GW2's *texture* with a different skeleton underneath.
 
 ## Where it points
 
