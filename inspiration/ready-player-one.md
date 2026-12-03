@@ -55,7 +55,25 @@ None of that matters to us except the one structural idea, which is genuinely re
 
 ## What Autumn takes from it
 
-*Hers. Not to be filled in from the research above.*
+Hers, recorded 2026-12-03 — picked and quoted.
+
+**Wanted: the structural shape.** One substrate, many places, isolated stories, a way between them (D41). Still far out
+— one good world first — and still the cheapest answer to "what comes after this world", because it needs no shared
+geography, only a reason each place exists and something that joins them.
+
+**Wanted, as a refusal: no nostalgia worlds.** Every place is somewhere a person lives, with damage and history of its
+own, never a citation that only means something to somebody who recognises it. This half is the more useful half of the
+reference, and it agrees with comprehension-as-progress (D52): a world that must be explained by its source has no
+tension to offer.
+
+**Offered and not taken: travel cost as the real decision.** Whether getting between worlds is cheap — rooms in a house
+— or expensive — each one a commitment — is the single choice that shapes a multi-world game. It was on the table and
+she left it, so it is recorded as open rather than answered.
+
+**Offered and not taken: size without a crowd.** The OASIS is enormous because millions of people are in it, and ours
+will not be. She did not take the substitute answer — scale from distance and history instead of population — which
+leaves the felt size of many worlds unaddressed. That is an honest gap, not a decision.
+
 
 ## Where it points
 
