@@ -113,7 +113,60 @@ account, a ~100 MB install, and headless validation good enough for an agent to 
 **The caveat, stated plainly:** if the game turns out to need a large streaming world, Godot's 3D will be the thing
 that hurts, and the migration to Unity would be expensive. The sandbox exists partly to find that out cheaply.
 
-## 8. Environment as found
+## 8. Bringing in third-party assets — her actual blocker
+
+Answered on 2026-12-03, and the answer is yes, with one habit worth adopting.
+
+**glTF 2.0 is the recommended format**, both `.gltf` (text) and `.glb` (binary). It is the modern industry interchange
+format — exported natively by Blender and accepted by asset sites everywhere — so it is not a Godot-specific format
+tied to a Godot-specific marketplace.
+
+| Format | Status in Godot |
+|---|---|
+| glTF 2.0 `.glb` / `.gltf` | **Recommended.** The one to prefer |
+| `.blend` | Imports directly, by calling Blender's own glTF exporter transparently. Needs Blender 3.0+, 3.5+ recommended, installed from blender.org rather than a distro package |
+| FBX | **Native since Godot 4.3** via the bundled `ufbx` library — no external FBX2glTF converter needed any more. Before 4.3 this required a proprietary-SDK binary, which is why old advice says otherwise |
+| OBJ / Collada | Supported but limited — no pivots, skeletons or PBR for OBJ |
+| Images | PNG, JPG, EXR, HDR, SVG and more |
+| Audio | WAV (with QOA or IMA-ADPCM), Ogg Vorbis, MP3 |
+
+Tangents are generated with **Mikktspace** on import, the same convention Blender uses, so normals agree between the two.
+
+### The key point: Blender is the universal adapter
+
+There is no asset lock-in, because anything can be routed through Blender. An FBX from a pack sold for Unity opens in
+Blender and exports as GLB in about a minute. That removes the real risk — that a model you want exists only in a
+format the engine cannot read — permanently.
+
+**One gotcha to remember:** Blender's FBX exporter writes at **100× scale** by default (1 cm units) unless `Apply
+Scalings` is set to `FBX Units Scale`. Godot treats 1 unit as 1 metre, so a model exported carelessly arrives 100× too
+big. This is the single most common importing mistake and it is a setting, not a bug.
+
+### The marketplace gap has closed
+
+As of 2026 there is an **official Godot Asset Store** — live and stable, fully integrated in Godot 4.7, with reviews,
+ratings, multiple versions per asset, changelogs and tagging, and buying/selling stated as coming. It replaced the older
+Asset Library, which did not host files itself.
+
+It is younger and smaller than the Unity Asset Store. It is not empty, and no longer a real argument against Godot.
+
+## 9. The plan: two sandboxes, then the game
+
+Her structure, and it is more disciplined than a single demo:
+
+| | What | Why | Throws away |
+|---|---|---|---|
+| **S0** | **A 2D rehearsal.** Engine installed, project created, scenes, scripts, signals, input, collision, UI, export, headless validation, a commit made by an agent. | Fast iteration and a gentler start. Every skill except 3D transfers. | Yes |
+| **S1** | **Two modes, one hill** (3D). Walk up on foot, get in the suit, walk up again. | The thesis test in its smallest form. | Yes |
+| **S2** | **A scavenge loop** (3D). Walk to a wreck, pick up parts, carry them back, build one machine. | Gathering, inventory, carrying, one automation object, saving. | Yes |
+| **S3** | **The voice** (3D). A room, the suit, dialogue, TTS generation, subtitles. | The writing-to-voice pipeline, end to end. | Yes |
+| **then** | **The first build (D34).** One hillside, one hazard, one suit-only obstacle. | The game | No |
+
+Proposed layout: a `sandbox/` directory in this repo, one numbered subdirectory per project, each a self-contained
+Godot project. They can then be deleted with a single `git rm -r sandbox/s0`, and the design history never gets
+mixed into throwaway code. Vetoable.
+
+## 10. Environment as found
 
 Checked on her machine, 2026-12-03:
 
@@ -121,10 +174,13 @@ Checked on her machine, 2026-12-03:
 - Unity — **not installed**
 - .NET — **10.0.107** present (relevant only if we ever take Godot's C# path, or use C# tooling)
 
-## 9. Open technical questions
+## 11. Open technical questions
 
-- Which Godot version to pin. 4.7 as of this writing; the sandbox pins one and stays on it.
+- Which Godot version to pin. 4.7 as of this writing, and it is the version the Asset Store is integrated into; the
+  sandbox pins one and stays on it.
 - Whether to use `gda` alone, or `gda` plus `godot-ai` for editor-level scene building.
+- Whether Blender gets installed for the `.blend` path, or we standardise on exported `.glb` files. The `glb` route
+  means an agent never depends on a GUI application being present.
 - Art pipeline: no decisions, and Astroneer's untextured approach suggests the answer is cheap.
-- Version control for binaries (models, audio) — irrelevant for the sandbox, real for the game. Godot's text formats
-  mean the sandbox is almost entirely diffable, which is one more reason to start there.
+- Version control for binaries (models, audio). Godot's text formats mean the sandboxes are almost entirely diffable,
+  which is one more reason to start there.

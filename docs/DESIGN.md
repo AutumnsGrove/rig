@@ -420,6 +420,8 @@ week instead of a year.
 | D51 | **Automation starts small and grows** — a pump, a belt, a press — into a place that runs itself by the end. Not a late-game unlock, not a core pillar | 2026-12-03 |
 | D52 | **Tension is: not knowing, plus irreversibility, plus something genuinely wrong.** Ratified. No numbers, and no need for a predator to be the threat | 2026-12-03 |
 | D53 | **A sandbox comes before the game.** A small demo on the same engine and workflow, throwable away, carrying no obligation to survive. The lesson from The Grove: earn the stack on something nobody cares about | 2026-12-03 |
+| D54 | **Godot with GDScript**, pending her veto. The deciding argument is that the whole project is plain text an agent can read, write and diff; the condition she set — third-party assets import cleanly — is answered in `TECH.md` | 2026-12-03 |
+| D55 | **Two sandboxes, not one.** A 2D rehearsal to learn the engine and the agent workflow, then a 3D game sandbox built in three increments: two modes on one hill, a scavenge loop, the voice | 2026-12-03 |
 
 ## Open questions
 
