@@ -25,7 +25,7 @@ The second section is the point of the whole folder. A note with no line in it i
 | Guild Wars 2 | game | 2012 · PC | [guild-wars-2.md](guild-wars-2.md) | research done, her notes pending |
 | Portal 2 | game | 2011 · PC, PS3, Xbox 360 | [portal-2.md](portal-2.md) | research done, her notes pending |
 | Minecraft | game | 2011 · everywhere | — | not yet |
-| Subnautica | game | 2018 · PC, consoles | — | not yet |
-| Astroneer | game | 2019 · PC, consoles | — | not yet |
+| Subnautica | game | 2018 · PC, consoles | [subnautica.md](subnautica.md) | research done, her notes pending |
+| Astroneer | game | 2019 · PC, consoles | [astroneer.md](astroneer.md) | research done, her notes pending |
 | EVE Online | game | 2003 · PC | — | clarified in conversation, note pending |
 | Ready Player One | book / film | 2011 / 2018 | — | named as an influence, note pending |
