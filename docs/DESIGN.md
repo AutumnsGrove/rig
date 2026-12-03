@@ -18,14 +18,51 @@ Nothing here is settled. These are the loves she reaches for, in her own words.
    to get achievements for various things."
 2. **Gathering, and making something out of it.** Minecraft and Astroneer: resource collection as the spine, not a
    side activity bolted onto combat.
-3. **The suit.** Titanfall 2 is the emotional reference — "makes you feel bigger than you are as just a pilot" — but
-   inverted: instead of the big thing being separate from you, *you* have the abilities of the larger counterpart.
-   Subnautica's powered suits are the mechanical reference. It is a power fantasy about embodiment, not about
-   vehicles.
+3. **The suit, which you are not required to be in.** Titanfall 2 is the emotional reference — "makes you feel
+   bigger than you are as just a pilot" — but inverted: instead of the big thing being separate from you, *you* have
+   the abilities of the larger counterpart. Subnautica's powered suits are the mechanical reference. It is a power
+   fantasy about embodiment, not about vehicles. And crucially: **you can be inside it or outside it.** See below.
 4. **Puzzles embedded in the world.** Portal 2 for how a puzzle can be a story beat and how the solution feels
    inevitable; Guild Wars 2 for puzzles that live in the terrain instead of in a menu, so you stumble into them.
 5. **Story that earns its place.** Portal 2 again: the story is not cutscenes between gameplay, it is the reason the
    gameplay is shaped the way it is.
+
+## The suit, in and out
+
+Her correction, and it is load-bearing: "you dont HAVE to be in the suit. i think that is a point here. you can be
+within it, or outside of it."
+
+That single line moves the suit from an item to a **mode of play**, and it comes with a design obligation attached.
+
+### The suit has to be lossy
+
+The moment you can leave the suit, every player will opt out of it — permanently — unless the world punishes that,
+and a world that punishes it is a world that nags. So the better answer is the opposite: **being outside has to be
+worth doing.** Something must be better, not merely possible, on foot.
+
+The suit gives power and takes away verbs. Naming what it takes is the design work, and it is the fork that
+currently matters most: agility and reach, human-scale conversation, quiet, the ability to be *small*.
+
+Whoever wrote the two of them is careful that the choice stays live. If the suit is strictly superior, it is not a
+choice, it is a delay. If it is never worth wearing, it was never a pillar.
+
+### The world must be built at two scales
+
+A world you walk and a world you pilot through are not the same level. Titanfall's maps are the clearest existing
+statement of this: pilot routes and titan routes are woven through the same space, and reading which corridor you
+are in is half the navigation. Subnautica does the same with seamoth and on-foot cave systems.
+
+This is a wonderful constraint and a genuinely hard one. It means terrain authoring, doorways, sightlines and even
+NPCs must hold up at two sizes at once — and it means the answer to "can we afford this" depends enormously on
+whether the game is 2D or 3D.
+
+### Open sub-questions
+
+- What does being outside give you that the suit cannot?
+- Is the suit always available, or found, earned, bought and lost?
+- Who is in there with you — if anyone and anything? Titanfall's titan was a character. Ours need not be.
+- Is there gear *between* foot and suit — an exoskeleton, a lifter, a small rig?
+- Does the suit enter the story, or only the mechanics? Portal 2's answer would be "the story."
 
 ## Influences
 
