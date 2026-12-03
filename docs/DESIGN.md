@@ -335,9 +335,9 @@ these into usable lessons.
 
 | Game | What it is being pulled for | Researched |
 |---|---|---|
-| Minecraft | Resource collection, an open world that is a raw material rather than a set | no |
-| EVE Online | Scale, space, extraction, travel between worlds — all far out. **Clarified** | not yet |
-| Ready Player One | Multiple worlds with isolated stories and ways between them. Structural, far out | not yet |
+| Minecraft | Resource collection, an open world that is a raw material rather than a set | **yes** |
+| EVE Online | Scale, space, extraction, travel between worlds — all far out. **Clarified** | **yes** |
+| Ready Player One | Multiple worlds with isolated stories and ways between them. Structural, far out | **yes** |
 | Guild Wars 2 | A world that is alive without you; ambient reward and achievement; puzzles in the world | no |
 | Titanfall 2 | The pilot/titan feeling: more than you are, still nimble | yes |
 | Subnautica | Powered suits as a mechanical fantasy; exploration gated by preparation | no |
