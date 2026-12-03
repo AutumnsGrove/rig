@@ -21,6 +21,12 @@ having one. It is several metres of industrial hardware with a voice in it that 
 Every suit has a voice. That is the ordinary world this game lives in: machines that talk, people who argue with
 them, technicians whose job is keeping the argument civil.
 
+Ours is a character. It walks, works and watches without her — an eye of its own, an implanted corpus of knowledge,
+and, with a mod bought at a shop, a connection to whatever passes for the network out here. It becomes the way she
+learns the world, which also means the game never has to explain the world at her. It cannot leave the suit, cannot
+transfer to another, cannot be exported. Its life is the suit's life. It predates her, it lost something, and she
+found it broken and mended it.
+
 You are not required to be inside it. Being inside is one mode of play and being outside is the other, and both are
 real.
 
@@ -53,7 +59,8 @@ All five, over the length of the game: exploring and gathering, following the st
 fighting, and making a place that is yours. Nothing is cut. The order is set by risk, and the suit's toggle goes
 first because it is the only one of the five with no known answer.
 
-**Combat is central.** Fights are a main activity, not a garnish, and the suit is partly a weapon.
+**Combat is present but no longer central** (D24) — rare, costly and shocking rather than a main activity. The suit is
+partly a weapon, but the game does not organise itself around fighting.
 
 ## The shape of the whole thing
 
@@ -79,8 +86,10 @@ question: **does the transition have a rhythm you can feel?** A toggle that mere
 ## Explicitly undecided
 
 - The voice's exact register. She named a combination — warm without being talkative, a little incomprehensible,
-  withholding something — and then said, correctly, that she needs to *see it* before going all in. So the first
-  artefact is written sample dialogue, not another decision.
+  withholding something — and then said, correctly, that she needs to *see it* before going all in. Sample dialogue
+  is the next artefact; a first attempt is in `samples/voice-01.md`.
+- Whether the first build still needs a *threat* now that combat is no longer central, or whether one thing that
+  cannot be solved on foot is enough.
 - What the assignment is, and who gave it.
 - What the ship you were born on was, and whether it still exists.
 - Whether the crew are shipborn too, or local.
