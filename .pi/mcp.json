@@ -1,0 +1,14 @@
+{
+  "$schema": "https://pi.dev/schemas/mcp.schema.json",
+  "mcpServers": {
+    "godot": {
+      "command": "~/.local/bin/gda-mcp",
+      "env": {
+        "GDA_PROJECT": "/Users/autumn/Documents/Projects/untitled-game/sandbox/s0-rehearsal",
+        "GDA_GODOT": "/opt/homebrew/bin/godot"
+      },
+      "exposure": "deferred",
+      "description": "Godot 4 project automation: create and edit scenes, nodes, scripts and resources, validate them headlessly, boot a scene to check it runs, and inspect or drive the running game."
+    }
+  }
+}
