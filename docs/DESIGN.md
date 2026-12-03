@@ -210,6 +210,27 @@ her rescuing it, not with it rescuing her.
 **It cannot leave.** Not a Sidra: no transfer between bodies, no export, no escape. Its lifetime is the suit's
 lifetime. What it *can* do is interface with other machines — and then come back to the only body it has.
 
+**It cannot refuse.** It was built to answer truthfully, as Sidra was, and it still does. This is the most
+important correction of the whole conversation: it means the voice never dodges, so anything you cannot get out of
+it is *missing* rather than withheld. That converts a weak mystery into a strong one, and it hands the suit and the
+player the same investigation — it has eight minutes it cannot account for and wants them back.
+
+**It has a name it would like to be rid of.** Offered to the player rather than concealed: it had one, it isn't
+its own any more, what would you call it. One name for the whole game.
+
+**It moves freely, by choice.** Following, waiting, wandering, being sent — all available, none of them a mode.
+
+### Production note: the voice will be generated
+
+She intends to generate the performance with a tone-prompted TTS model, naming the newer ElevenLabs models as
+expressive enough for it. Two consequences worth holding onto:
+
+1. **Dialogue is cheap to add but not free**, so the writing should favour short lines with strong intent over
+   speeches. Every line in the samples is written to be speakable alone.
+2. **A machine voice made by a machine is diegetically perfect.** Any artificiality in the performance is
+   characterisation rather than a flaw, which is a rarer advantage than it sounds — the one role in the game that
+   *must* sound synthesised is the one inside the hardware.
+
 ### What this unlocks
 
 - **The absence trick is back.** Earlier reasoning concluded we had given up Respawn's best tool, because the suit
@@ -223,12 +244,11 @@ lifetime. What it *can* do is interface with other machines — and then come ba
 - **Network access implies a networked, commercial civilisation.** Shops, mods, software, trade. That is a home for
   the gathering and economy spines that did not have to be invented.
 
-### [proposed] A note on the first build
+### The first build
 
-D8 called for "one hillside, one threat" because combat was central and the suit's power was partly combat power.
-D24 changes that. The suit's power now has to show up some other way — carrying, lifting, reaching, surviving, being
-able to go where a body cannot. The slice still needs one thing that cannot be solved on foot, but it may no longer
-need a fight. This is open.
+D34 settles it. **One hillside, one hazard, one obstacle only the suit can open.** The suit does the impossible
+part; coming out of it is what keeps you alive to enjoy having done it. Nothing else — no gathering, no story, no
+NPCs.
 
 ## Influences
 
@@ -298,6 +318,10 @@ week instead of a year.
 | D28 | **It cannot leave the suit.** No body transfer, no export, no escape. Its life is bounded by the life of the suit | 2026-12-03 |
 | D29 | **It can interface with other machines, but never inhabit them.** Doors, terminals, vehicles and other suits are all addressable; none are a way out | 2026-12-03 |
 | D30 | **It has a history.** It predates her, had an owner or several, lost something of its own and was damaged doing so. She saved it when she found it — the relationship begins with her rescuing it | 2026-12-03 |
+| D31 | **It cannot refuse to answer.** It was built to answer truthfully and still does — as Sidra was. This makes withholding into *absence*: anything you cannot learn from it is missing, not hidden | 2026-12-03 |
+| D32 | **The name is offered, not withheld.** It had a name, it would like a different one, and it asks the player to choose. One name is used throughout; the old one is history, not a second voice | 2026-12-03 |
+| D33 | **It moves freely, by choice.** Following, waiting, wandering and being sent are all available. None is a mode the player is locked into | 2026-12-03 |
+| D34 | **The first build keeps both pressures:** a hazard to get past and an obstacle only the suit can open. The suit solves it; the body makes it survivable | 2026-12-03 |
 
 ## Open questions
 
