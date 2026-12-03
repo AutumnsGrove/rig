@@ -44,6 +44,18 @@ Neither difference is a special case in code — it is a collision shape and a n
 Everything is flat `Polygon2D` colour and no textures — the Astroneer argument (D44) taken literally, and it also means
 the whole sandbox diffs as text.
 
+### Her verdict, 2026-12-03
+
+> "it feels good enough. but very basic."
+
+The switch is legible and cheap to feel — a slower walk, a different camera, a lower jump, more weight — and she did
+not find it tiresome to switch. What S0 cannot show, and what the level has no answer for, is **telegraphing**: nothing
+in it says "this bulkhead only moves for the machine". You discover it by walking into it. That is a design question
+rather than a sandbox one, and it is recorded in [`../docs/DESIGN.md`](../docs/DESIGN.md).
+
+She is also right that a 2D side-scroller with grey boxes has little left to teach about the *feel* of the thesis. The
+workflow was the point, and the workflow works.
+
 ### What it taught, in the order it bit
 
 1. **Nothing on screen was moving, so nothing looked like it was moving.** The first version had a flat colour and

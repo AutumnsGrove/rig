@@ -425,6 +425,11 @@ week instead of a year.
 
 ## Open questions
 
+- **What tells you the suit is needed?** Her observation from the S0 rehearsal, and the sharpest open question in the
+  log: in the sandbox, "there's nothing that says 'oh this pillar only goes down when you're in the rig'". You found
+  out by walking into it. D34 requires an obstacle only the suit can open, and D45 forbids a meter — so the
+  information has to come from the world, the shape of the thing, the voice, or a failure. Not yet designed, and it
+  decides how the first build reads.
 - **"The suit in that one"** — two Subnautica suits were mentioned. Which one, and what is the second thing?
 - **Quests.** She declined GW2's map-instead-of-a-log, so the story spine is probably conventional — a log, asks, objectives. Not designed.
 - **EVE Online** — is the pull its *scale and player-driven economy*, its *space as a place to be*, or the fact that
