@@ -26,9 +26,9 @@ carries no meaning.
 
 ## Working on inspiration notes
 
-One game per file in `inspiration/`, from [`TEMPLATE.md`](inspiration/TEMPLATE.md). Do the research thoroughly
-enough to fill "What it is", "Why it works" and "Context" without hedging; leave "What Autumn takes from it" empty
-and hand it back to her. Add the index row in `inspiration/README.md` in the same commit.
+One work per file in `inspiration/` — a game, a book, a film — from [`TEMPLATE.md`](inspiration/TEMPLATE.md). Do the
+research thoroughly enough to fill "What it is", "Why it works" and "Context" without hedging; leave "What Autumn
+takes from it" empty and hand it back to her. Add the index row in `inspiration/README.md` in the same commit.
 
 ## Conventions
 

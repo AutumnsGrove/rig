@@ -1,6 +1,8 @@
 # Inspiration index
 
-Every game studied gets one file here: `slug.md`, lowercase, hyphens, no year unless the year is the point.
+Every **work** studied gets one file here: `slug.md`, lowercase, hyphens, no year unless the year is the point.
+Works are not only games — books, films and anything else that shapes the design get the same treatment and the same
+rigour.
 
 Two things go in each note, and they are kept strictly apart:
 
@@ -16,6 +18,7 @@ The second section is the point of the whole folder. A note with no line in it i
 
 *A file per game. Add the row when the note is committed.*
 
-| Game | Platform / year | Note | Read |
-|---|---|---|---|
-| Titanfall 2 | 2016 · PC, PS4, Xbox One | [titanfall-2.md](titanfall-2.md) | research done, her notes pending |
+| Work | Medium | Platform / year | Note | Read |
+|---|---|---|---|---|
+| Titanfall 2 | game | 2016 · PC, PS4, Xbox One | [titanfall-2.md](titanfall-2.md) | research done, her notes recorded |
+| Wayfarers | books | 2014–2021 · four novels | [wayfarers.md](wayfarers.md) | research done, her notes pending |
