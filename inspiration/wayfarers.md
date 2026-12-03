@@ -114,7 +114,19 @@ matters enormously to us, because a game of this size needs a spine and can borr
 
 ## What Autumn takes from it
 
-*Hers. Not to be filled in from the research above.*
+Hers, taken from the conversation and quoted rather than paraphrased. Recorded 2026-12-03, written down late — the
+answers existed before this section did.
+
+**Wanted:** the hopepunk tone, ordinary people against a big backdrop, the AI in a body it was not built for, and the
+found family.
+
+**Notably not wanted: labour as dignity.** She declined it — the maintenance-as-culture reading of the Exodus Fleet is
+an agent's inference and it did not land. This matters, because it means the Fleet is *not* the model: she chose **a
+small ship of strays** for the protagonist's origin (D25), which is the *Wayfarer*'s crew rather than the Exodans'
+society. Close, improvised, held together by the people in it — not communal, not utopian, not a philosophy of work.
+
+So the series contributes tone, camera angle, and two relationships — a mind in the wrong body, and a crew that
+becomes a family. It contributes no politics.
 
 ## Where it points
 
