@@ -24,3 +24,14 @@ assumed here. The next step is research: work through the inspiration list, one 
 ## Start here
 
 `RULES.md`, then `docs/PITCH.md`, then `docs/DESIGN.md`. Research lives in `inspiration/`.
+
+## Licensing
+
+Two licences, because one was the wrong shape for half of it.
+
+- **Code is MIT** — see [`LICENSE`](LICENSE). GDScript, scenes, resources, project and tooling files.
+- **Writing is CC BY 4.0** — see [`LICENSE-CONTENT.md`](LICENSE-CONTENT.md). The design documents, the research notes,
+  the dialogue samples.
+
+Neither covers a shipped game, which does not exist yet and will get its own decision. The design notes being reusable
+does not mean the suit is.
