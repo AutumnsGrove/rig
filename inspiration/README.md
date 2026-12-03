@@ -18,4 +18,4 @@ The second section is the point of the whole folder. A note with no line in it i
 
 | Game | Platform / year | Note | Read |
 |---|---|---|---|
-| — | — | — | — |
+| Titanfall 2 | 2016 · PC, PS4, Xbox One | [titanfall-2.md](titanfall-2.md) | research done, her notes pending |
