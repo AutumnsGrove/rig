@@ -9,6 +9,7 @@ const Walker := preload("res://scripts/walker.gd")
 
 @onready var player: Walker = $Player
 @onready var rig: Walker = $Rig
+@onready var hud: CanvasLayer = $Hud
 
 var driven: Walker
 
@@ -18,6 +19,20 @@ func _ready() -> void:
 	player.wake()
 	rig.park(true)
 	player.get_node("Camera").make_current()
+
+
+## The prompt depends on where she is standing, so it is refreshed every frame;
+## the state only changes when the switch does. Cheap, and honest about which of
+## the two is the real cost.
+func _process(_delta: float) -> void:
+	hud.set_state("IN THE RIG" if driven == rig else "ON FOOT")
+
+	if driven == rig:
+		hud.set_prompt("F   step out")
+	elif player.global_position.distance_to(rig.global_position) <= reach:
+		hud.set_prompt("F   step in")
+	else:
+		hud.set_prompt("")
 
 
 ## A verb, not a state: it is an event, so it is read once from the event queue
