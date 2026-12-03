@@ -1,0 +1,23 @@
+# untitled-game
+
+**`untitled-game` is a placeholder.** The real name is not chosen yet. Rename the folder, the repo and the module
+at any point — nothing reads this name.
+
+A game, built by Autumn with an agent as the typist and a long list of played games as the inspiration bank.
+
+## Status
+
+Setup. Git initialised, rules recorded. No engine, no language, no design decisions yet, and none of those are
+assumed here. The next step is research: work through the inspiration list, one game at a time.
+
+## Where things live
+
+| Path | What it is |
+|---|---|
+| [`RULES.md`](RULES.md) | The standing rules. Read before committing. |
+| [`inspiration/`](inspiration/) | One note per game studied, plus the index. |
+| [`docs/`](docs/) | Design docs, once there are designs. |
+
+## Start here
+
+`RULES.md`, then `inspiration/README.md`.

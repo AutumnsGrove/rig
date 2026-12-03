@@ -1,0 +1,25 @@
+# OS + editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Secrets. Never commit these.
+.env
+.env.*
+!.env.example
+
+# The stack is not chosen yet, so the build/toolchain ignores are broad rather than targeted.
+# Prune this file once there is a real toolchain.
+node_modules/
+dist/
+build/
+target/
+bin/
+*.lock.bak
+
+# Anything a game engine generates locally
+logs/
+screenshots/
+*.log
