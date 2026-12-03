@@ -16,9 +16,15 @@ The second section is the point of the whole folder. A note with no line in it i
 
 ## Index
 
-*A file per game. Add the row when the note is committed.*
+*One row per work. Add it when the note is committed.*
 
 | Work | Medium | Platform / year | Note | Read |
 |---|---|---|---|---|
 | Titanfall 2 | game | 2016 · PC, PS4, Xbox One | [titanfall-2.md](titanfall-2.md) | research done, her notes recorded |
 | Wayfarers | books | 2014–2021 · four novels | [wayfarers.md](wayfarers.md) | research done, her notes pending |
+| Guild Wars 2 | game | 2012 · PC | [guild-wars-2.md](guild-wars-2.md) | research done, her notes pending |
+| Portal 2 | game | 2011 · PC, PS3, Xbox 360 | [portal-2.md](portal-2.md) | research done, her notes pending |
+| Minecraft | game | 2011 · everywhere | — | not yet |
+| Subnautica | game | 2018 · PC, consoles | — | not yet |
+| Astroneer | game | 2019 · PC, consoles | — | not yet |
+| EVE Online | game | 2003 · PC | — | not yet |
