@@ -16,8 +16,9 @@ assumed here. The next step is research: work through the inspiration list, one 
 |---|---|
 | [`RULES.md`](RULES.md) | The standing rules. Read before committing. |
 | [`inspiration/`](inspiration/) | One note per game studied, plus the index. |
+| [`docs/PITCH.md`](docs/PITCH.md) | One page: what the game is right now, with agent proposals marked as proposals. |
 | [`docs/DESIGN.md`](docs/DESIGN.md) | The living design document. Open questions, decisions, and what has been rejected. |
 
 ## Start here
 
-`RULES.md`, then `inspiration/README.md`.
+`RULES.md`, then `docs/PITCH.md`, then `docs/DESIGN.md`. Research lives in `inspiration/`.
