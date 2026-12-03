@@ -82,7 +82,26 @@ with addon mods for power, cooking, and trains.
 
 ## What Autumn takes from it
 
-*Hers. Not to be filled in from the research above.*
+Hers, recorded 2026-12-03 — picked and quoted.
+
+**Wanted: materials as the visual language.** What a place is made of should be readable by looking at it — the world's
+substances are its vocabulary, and a room can say what it is for before anything is said.
+
+**Wanted: automation you can see.** Contraptions in the world that visibly turn and move — D48's Create-mod instinct,
+not machines operated through a menu. A thing that turns is a place; a menu is a menu.
+
+**Wanted: simple beats clever.** The number a player can hold in their head wins over the efficient one, every time.
+This is the same lesson Portal 2's design talks teach, from the opposite direction.
+
+**Wanted, with the caveat attached: take the resources, not the silence.** The narrative absence is the caution, not the
+goal. What is borrowed is resource legibility and mechanical automation; she wants a story, and Portal 2 and Wayfarers
+are the references for that.
+
+**Wanted, and unresolved: survival as pressure.** She kept this one, and it is a live tension rather than a decision,
+because Minecraft's pressure *is* a meter — hunger, health, nightfall — and D45 forbids counting. If the game ever needs
+the adrenaline of a fight it might lose, D45 is reopened deliberately. It does not get eroded quietly by a survival
+system arriving with the furniture.
+
 
 ## Where it points
 
