@@ -305,14 +305,12 @@ world that also simply *has* materials, and none for industry.
 - Whether other people are also stranded, also salvaging, or living here already.
 - How long the game runs before escape is possible, and what escape costs.
 
-## Tension without numbers — [proposed]
+## Tension without numbers — ratified
 
-Asked what makes the player tense now that nothing is counted, she said: *"see this is the thing im kind of stuck on.
-Im not really sure."* So this is an agent's proposal, and it should be argued with.
+Asked what makes the player tense now that nothing is counted, she said she was stuck. The proposal was **not knowing,
+plus irreversibility, plus something genuinely wrong**, and she ratified it (D52).
 
-There is a version of this answer that fits what is already decided.
-
-**The fossil fuel of this game is not fear of death. It is not knowing.** Subnautica's dread is arithmetic because
+**Not knowing** is the primary. Subnautica's dread is arithmetic because
 somebody can count their air; ours cannot, so the dread has to be epistemic. You are tense because you do not
 understand the place yet and cannot tell whether you are ready for the next thing. Note that Subnautica's design talk
 names this second source itself — *"you can't tell if you're prepared"* — and it needs no gauge at all.
@@ -418,6 +416,9 @@ week instead of a year.
 | D47 | **[proposed] You are stranded.** The job goes wrong, you are stuck on the surface, and getting off the planet is the goal | 2026-12-03 |
 | D48 | **[proposed] Resource automation**, in the spirit of Minecraft's Create mod: visible, physical contraptions built in the world rather than machines operated through menus | 2026-12-03 |
 | D49 | **The Owl-and-Jane shape.** A person with hands and no knowledge, and a machine with knowledge and no hands, who survive by being mutually incomplete. Her reference, and the best structural argument yet for why the suit and the body need each other | 2026-12-03 |
+| D50 | **More than one way off.** Repairing something already here and building your own ship are the two core routes; she is open to others | 2026-12-03 |
+| D51 | **Automation starts small and grows** — a pump, a belt, a press — into a place that runs itself by the end. Not a late-game unlock, not a core pillar | 2026-12-03 |
+| D52 | **Tension is: not knowing, plus irreversibility, plus something genuinely wrong.** Ratified. No numbers, and no need for a predator to be the threat | 2026-12-03 |
 
 ## Open questions
 

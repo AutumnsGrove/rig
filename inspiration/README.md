@@ -27,5 +27,5 @@ The second section is the point of the whole folder. A note with no line in it i
 | Minecraft | game | 2011 · everywhere | [minecraft.md](minecraft.md) | research done, her notes pending |
 | Subnautica | game | 2018 · PC, consoles | [subnautica.md](subnautica.md) | research done, her notes recorded |
 | Astroneer | game | 2019 · PC, consoles | [astroneer.md](astroneer.md) | research done, her notes recorded |
-| EVE Online | game | 2003 · PC | — | clarified in conversation, note pending |
-| Ready Player One | book / film | 2011 / 2018 | — | named as an influence, note pending |
+| EVE Online | game | 2003 · PC | [eve-online.md](eve-online.md) | research done, her notes pending |
+| Ready Player One | book / film | 2011 / 2018 | [ready-player-one.md](ready-player-one.md) | research done, her notes pending |
