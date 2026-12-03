@@ -1,14 +1,23 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/rig.tscn" id="3_rig"]
+[ext_resource type="Script" path="res://scripts/gate.gd" id="4_gate"]
+[ext_resource type="Script" path="res://scripts/beacon.gd" id="5_beacon"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1600, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
 size = Vector2(40, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gap"]
+size = Vector2(40, 290)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gate"]
+size = Vector2(40, 340)
+
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
@@ -158,8 +167,48 @@ polygon = PackedVector2Array(-20, -240, 20, -240, 20, 240, -20, 240)
 [node name="Collision" type="CollisionShape2D" parent="WallRight"]
 shape = SubResource("RectangleShape2D_wall")
 
+[node name="Gate" type="StaticBody2D" parent="."]
+position = Vector2(900, 130)
+script = ExtResource("4_gate")
+
+[node name="Art" type="Polygon2D" parent="Gate"]
+color = Color(0.2, 0.24, 0.29, 1)
+polygon = PackedVector2Array(-20, -170, 20, -170, 20, 170, -20, 170)
+
+[node name="Stripe" type="Polygon2D" parent="Gate"]
+color = Color(0.9, 0.62, 0.28, 1)
+polygon = PackedVector2Array(-20, 40, 20, 40, 20, 52, -20, 52)
+
+[node name="Collision" type="CollisionShape2D" parent="Gate"]
+shape = SubResource("RectangleShape2D_gate")
+
+[node name="GapWall" type="StaticBody2D" parent="."]
+position = Vector2(1100, 105)
+
+[node name="Art" type="Polygon2D" parent="GapWall"]
+color = Color(0.118, 0.141, 0.18, 1)
+polygon = PackedVector2Array(-20, -145, 20, -145, 20, 145, -20, 145)
+
+[node name="Collision" type="CollisionShape2D" parent="GapWall"]
+shape = SubResource("RectangleShape2D_gap")
+
+[node name="Beacon" type="Node2D" parent="."]
+position = Vector2(1450, 300)
+script = ExtResource("5_beacon")
+
+[node name="Post" type="Polygon2D" parent="Beacon"]
+color = Color(0.28, 0.31, 0.36, 1)
+polygon = PackedVector2Array(-4, -64, 4, -64, 4, 0, -4, 0)
+
+[node name="Light" type="Polygon2D" parent="Beacon"]
+visible = false
+color = Color(0.96, 0.72, 0.36, 1)
+polygon = PackedVector2Array(-7, -74, 7, -74, 7, -64, -7, -64)
+
 [node name="Player" parent="." instance=ExtResource("2_player")]
-position = Vector2(120, 200)
+position = Vector2(180, 200)
 
 [node name="Rig" parent="." instance=ExtResource("3_rig")]
-position = Vector2(900, 200)
+position = Vector2(100, 200)
+
+[connection signal="opened" from="Gate" to="Beacon" method="light"]

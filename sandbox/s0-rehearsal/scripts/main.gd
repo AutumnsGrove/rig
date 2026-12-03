@@ -3,7 +3,9 @@ extends Node2D
 
 const Walker := preload("res://scripts/walker.gd")
 
-@export var reach: float = 72.0
+## Wide enough to cover standing beside the rig or under its shoulder; a parked
+## machine is not solid, so a body can end up a little further off than it looks.
+@export var reach: float = 110.0
 
 @onready var player: Walker = $Player
 @onready var rig: Walker = $Rig
@@ -18,9 +20,14 @@ func _ready() -> void:
 	player.get_node("Camera").make_current()
 
 
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("switch"):
+## A verb, not a state: it is an event, so it is read once from the event queue
+## rather than polled. Polling `just_pressed` also depends on the exact frame the
+## press lands on, which makes it the one thing a test harness cannot deliver
+## reliably.
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("switch"):
 		_switch()
+		get_viewport().set_input_as_handled()
 
 
 func _switch() -> void:
