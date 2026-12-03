@@ -424,6 +424,7 @@ week instead of a year.
 | D55 | **Two sandboxes, not one.** A 2D rehearsal to learn the engine and the agent workflow, then a 3D game sandbox built in three increments: two modes on one hill, a scavenge loop, the voice | 2026-12-03 |
 | D56 | **A suit-only obstacle announces itself three ways:** the shape of the thing, the machine naming it, and somebody showing you first. **Not** by failure — she did not pick it. It answers the S0 finding that nothing in the rehearsal said the bulkhead needed the rig | 2026-12-03 |
 | D57 | **Loss is real, but gentler than EVE's.** Consequence is wanted; destruction-as-meaning is not. What gentleness costs is undecided | 2026-12-03 |
+| D60 | **The ship she was born on was scrapped, and she watched it go.** It outlived its use before she did | 2026-12-03 |
 | D59 | **A contractor above sent her, not the captain.** The job arrives down a chain on the orbital ship; whoever signed it she may never meet | 2026-12-03 |
 | D58 | **The job is recovering a wreck.** An earlier crew's ship or machine went down and she is sent to strip it — salvage's first object, and how she comes to find somebody else's broken suit | 2026-12-03 |
 
