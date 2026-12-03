@@ -1,0 +1,106 @@
+# Wayfarers
+
+**Becky Chambers · 2014–2021 · four novels** — the tonal and worldbuilding reference for a science fiction setting
+about ordinary people doing maintenance, and the reason "shipborn" is on the table at all.
+
+## What it is
+
+Four standalone novels in one continuity, which won the 2019 Hugo for Best Series:
+
+| # | Novel | Year | What it is about |
+|---|---|---|---|
+| 1 | *The Long Way to a Small, Angry Planet* | 2014 | A clerk joins the crew of a wormhole-tunnelling ship. Found family, road trip, work. |
+| 2 | *A Closed and Common Orbit* | 2016 | A ship's AI, installed illegally into a humanoid body, learning to be a person with limits. Told alongside a child raised in a scrapyard. |
+| 3 | *Record of a Spaceborn Few* | 2018 | The Exodus Fleet: generation ships, the descendants of the last humans to leave Earth, and the culture that kept them alive. |
+| 4 | *The Galaxy, and the Ground Within* | 2021 | Four aliens stranded at an interstellar truck stop during a crisis. |
+
+The setting is the **Galactic Commons**, a galactic parliament in which humanity is a recent, minor and not
+especially admired member — other species think humans smell bad, a joke Chambers uses to needle the arbitrariness of
+prejudice. Most humans are diaspora from a poisoned Earth.
+
+## Why it works
+
+### 1. The camera is pointed at the wrong people, deliberately
+
+Chambers' own description of her project, and the single most useful sentence in the series for a game designer:
+
+> My intention with the Wayfarers series was to create a classic sort of space opera setting, with huge galactic
+> governments and crumbled empires and border wars and the whole nine yards, then flip the camera around and focus on
+> the folks who simply live there.
+
+The big setting is fully present — wormholes, parliaments, wars — and stays in the background on purpose:
+
+> There is war in the Wayfarers setting, but it happens in the far, far background. It's the daily news, not something
+> most of these folks deal with first-hand.
+
+She states the emotional target as "that quintessential Carl Sagan concept of people being insignificant and
+wonderful simultaneously". Small lives, enormous universe, and the smallness is not a defect.
+
+### 2. Labour is treated as dignity, not as flavour
+
+*Record of a Spaceborn Few* is the key text. The Exodus Fleet is a closed-loop society that has kept centuries-old
+generation ships alive, and its economy is built on the assumption that **maintenance is the culture**. Nobody is
+above any job; when a newcomer refuses a sanitation posting, he is told, flatly, "everybody has to do sanitation.
+Everybody." One viewpoint character is a caretaker whose job is the recycling of human remains — presented as
+critical, dignified work rather than as a grim joke.
+
+The Fleet is a society organised around the question *how do we keep this running*, and it shows in every detail of
+daily life.
+
+### 3. Practical detail is the characterisation
+
+Her stated craft rule:
+
+> For me, it's all about the little details. Everyday habits tell you everything you need to know about a character.
+
+Applied to an AI: in *A Closed and Common Orbit*, the ship-mind Lovelace is put into a humanoid body kit and becomes
+**Sidra**, and the book's subject is not "can an AI be a person" but **what it is like to be a mind suddenly limited
+to one viewpoint, two hands and a face other people read**. The body is a constraint, not a vessel. Sidra has to
+learn to lie, to be perceived, and to want things.
+
+This is the most directly useful thing in the series for us: **it is a whole novel about the voice in the machine,
+written as an account of living inside hardware that was not built for you.**
+
+### 4. Conflict is de-escalation, and violence is shocking rather than routine
+
+Chambers on the near-absence of fighting:
+
+> if the only stories we tell about space are those of war or conquest, then that's a pretty narrow view of the
+> future… When my characters do encounter acts of violence—and they do—those moments are rare, and they are shocking.
+
+The crew of the *Wayfarer* carries no weapons and solves its crises through co-operation and diplomacy. This is a
+statement about what space opera is allowed to be, and it is a direct challenge to a game in which combat is central.
+
+## Context
+
+Chambers is American, began publishing in 2014, and is the most prominent current writer of what has been called
+"hopepunk" — optimistic science fiction that treats decency as interesting. The series was nominated for the Hugo,
+the Arthur C. Clarke and the Bailey's Women's Prize, and won the Hugo for Best Series in 2019.
+
+She does not outline, and has said each book changed enormously from its notes. Her method is character-first and
+episodic; the series is widely loved for its warmth and frequently criticised for having episodes rather than plots.
+
+That criticism is worth recording rather than dismissing. A 2022 *Strange Horizons* essay argues the books are
+structurally plotless and that their migration narratives quietly reproduce the American Dream. Whatever one makes of
+the argument, the observation stands: **the series' strength is texture and tone, and its weakness is spine.** Which
+matters enormously to us, because a game of this size needs a spine and can borrow texture.
+
+## What Autumn takes from it
+
+*Hers. Not to be filled in from the research above.*
+
+## Where it points
+
+These are overlaps an agent noticed between the books and decisions she had already made independently. They are
+observations and questions, not conclusions.
+
+- **"We were born on a ship"** (D21) is the Exodus Fleet. The same idea, arrived at from the other direction. If the
+  protagonist's origin culture is Fleet-like — communal, maintenance-minded, resource-careful, a place where
+  everything is repaired and nothing is thrown away — then *salvaging an abandoned suit because that is what you do
+  with broken machinery* stops being a plot convenience and becomes characterisation.
+- **A voice in the suit** (D9, D19, D20) has a novel written about exactly this problem, and its answer is worth
+  reading before writing a line of dialogue: the interest is in the *constraint*, not the capability.
+- **"A crew of a few"** (D17) is the *Wayfarer*'s shape, and the reason "found family" reads as a genre rather than a
+  cliché when the work is doing.
+- **A live tension.** Combat is central (D5). Wayfarers is built on the refusal of exactly that. This is the sharpest
+  creative conflict in the design so far and it is not resolvable by splitting the difference — it wants a decision.
