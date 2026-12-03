@@ -156,6 +156,42 @@ machine. Those stay compatible — industrial machines that talk is an ordinary 
 ordinary too. A protagonist is the easiest place for a chosen one to sneak back in, and an arrival from orbit is the
 second easiest.
 
+## Story in outline
+
+Enough exists now to write down without inventing.
+
+**You were born on a ship.** Not the one hanging above the world — a different one, which is open ground. You are
+shipborn, which is a specific kind of person and a specific kind of foreigner: an open sky is not normal to you,
+gravity at this strength is not normal to you, and a horizon is a thing you have read about.
+
+**You work on the ship above.** It is your employer's vessel. You are not a passenger on it; you have a job there,
+and the job is why you are lowered onto the surface.
+
+**The suit is found where you are sent.** It is not issued, it is not yours, and it is not new. Somebody's old
+machinery, brought back into working order by a person who was not consulted about needing it.
+
+**Every suit has a voice.** This is now the most useful decision in the log, because it means the assistant is a
+tool of the world rather than a fate. It costs nothing tonally and it closes the door on the chosen one for good.
+
+### Why this shape is strong
+
+Not for story reasons — for structural ones. It gives the two spines that were previously aimless somewhere to go:
+
+- **Gathering** finally has a destination. If the late draw is building your own ship, then every resource in the
+game points at one enormous, legible goal, and the collection loop stops being a treadmill.
+- **Orbit** stops being scenery. It is your employer, your contract, and the thing you would be leaving.
+
+The gap between "sent down to do a job" and "build your own ship and stop doing the job" is a *story the mechanics
+can carry*, which is what she asked for when she named Portal 2.
+
+### Still open in this outline
+
+- What the assignment actually is, and who gave it.
+- What the ship you were born on was, and whether it still exists.
+- Whether the crew are shipborn too, or local.
+- What abandoning the work would cost, and who would object.
+- Whether the voice's "credentials" belong to the last operator of this suit.
+
 ## Influences
 
 Raw list, in the order raised. Not yet researched — the notes in [`../inspiration/`](../inspiration/) are what turn
@@ -213,6 +249,11 @@ week instead of a year.
 | D16 | **The suit is salvaged *and* not yours.** Both plotlines appealed and both are kept: you get it into working order, and it belongs to someone else | 2026-12-03 |
 | D17 | **You have a crew of a few.** Named people rather than a settlement or a solo silence | 2026-12-03 |
 | D18 | **The protagonist speaks, with opinions.** Not silent, not rare — a voice that can hold a conversation | 2026-12-03 |
+| D19 | **Every suit has a voice in it.** Standard fitment. Ours is unremarkable, and the world is full of people arguing with their equipment | 2026-12-03 |
+| D20 | **The voice is a fleshed-out character** — warm without being talkative, a little incomprehensible, and withholding something. To be judged from written sample dialogue before committing to a register | 2026-12-03 |
+| D21 | **Shipborn, and on assignment.** Born on a ship that is *not* the one above; works on the orbital ship; sent down to the surface to do a job | 2026-12-03 |
+| D22 | **The crew is split** — some in the field with you, some keeping things running where you return to | 2026-12-03 |
+| D23 | **[proposed]** Late game: abandon the work and build your own ship. Her idea, floated as a draw rather than decided | 2026-12-03 |
 
 ## Open questions
 

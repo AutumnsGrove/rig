@@ -6,16 +6,20 @@ been ratified are marked **[proposed]** and are not to be treated as decided. Th
 
 ## The game
 
-You arrive from orbit onto a world you have never been. You have a crew — a few, not many, named — and you do not
-have much else. You talk, and you have opinions.
+You were born on a ship, and it is not the one above. You work on the ship above — your employer's — and the work is
+why you are lowered onto a world you have never stood on, with a crew of a few: some down here with you, some
+keeping things running up there. You speak, and you have opinions.
 
 The world is open, and it is worked: things are gathered, hauled, built, maintained, and traded. It has people on it
 already, with jobs, one of which involves servicing suits. There is a story, and quests, and the puzzles live in the
 terrain rather than in a menu.
 
-And there is a suit. Not a destiny, not a gift — **a machine you come by**. It was somebody's, or it was nobody's, and
-now it is in your hands and you have to make it work. It is several metres of industrial hardware with a voice in it
-that has opinions of its own.
+And there is a suit. Not a destiny, not a gift — **a machine you come by**. Older than your contract, in worse repair
+than your contract allows, and somebody else's. You bring it back to working order because the alternative is not
+having one. It is several metres of industrial hardware with a voice in it that has opinions.
+
+Every suit has a voice. That is the ordinary world this game lives in: machines that talk, people who argue with
+them, technicians whose job is keeping the argument civil.
 
 You are not required to be inside it. Being inside is one mode of play and being outside is the other, and both are
 real.
@@ -53,8 +57,13 @@ first because it is the only one of the five with no known answer.
 
 ## The shape of the whole thing
 
-One world, plus something in orbit above it, and a way between them that matters. Other worlds exist in the far
-future of the design and are not to be planned for until this one is worth living in.
+One world, plus something in orbit above it, and a way between them that matters. The thing in orbit is your
+employer's ship, so going up means going back to work. Other worlds exist in the far future of the design and are
+not to be planned for until this one is worth living in.
+
+**[proposed]** The long draw, floated by her and not yet decided: abandon the work, and build your own ship. If it
+holds, it gives the gathering loop a single enormous destination and makes the whole resource spine point
+somewhere — which is the difference between collecting things and *preparing* something.
 
 Two upgrade tracks run in parallel: the body, and the machine. **[proposed]** The technician NPCs she named are the
 natural home of the second one — people whose job is your suit, which makes upgrading a relationship rather than a
@@ -69,11 +78,12 @@ question: **does the transition have a rhythm you can feel?** A toggle that mere
 
 ## Explicitly undecided
 
-- Who exactly is in the suit. She chose **an installed assistant** and then withheld it pending the protagonist,
-  who now exists well enough for the question to come back.
-- Whether every suit has one of those voices, or only this one. The line between an ordinary working world and a
-  chosen-one story.
-- What is in orbit, and why anyone would go up there.
+- The voice's exact register. She named a combination — warm without being talkative, a little incomprehensible,
+  withholding something — and then said, correctly, that she needs to *see it* before going all in. So the first
+  artefact is written sample dialogue, not another decision.
+- What the assignment is, and who gave it.
+- What the ship you were born on was, and whether it still exists.
+- Whether the crew are shipborn too, or local.
 - How the five spines interlock — the loop that connects gathering to story to combat to home.
 - Multiplayer: deferred, not closed.
 - Art, tone, register, design language. No decisions, and none wanted yet.
