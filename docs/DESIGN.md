@@ -192,6 +192,44 @@ can carry*, which is what she asked for when she named Portal 2.
 - What abandoning the work would cost, and who would object.
 - Whether the voice's "credentials" belong to the last operator of this suit.
 
+### The voice in the suit, specified
+
+She answered this one at length, and it is now the most complete thing in the design.
+
+**It has agency.** When she is not inside it, the suit can carry on without her — an NPC in the world, as BT was.
+It has an eye module and sees for itself. It is not blind when she steps out.
+
+**It knows things.** It ships with a substantial implanted corpus, and understands people reasonably well as a
+consequence. A mod bought at a shop gives it remote network access, letting it learn on the fly and help her read
+the world. It becomes **the game's diegetic wiki** — an in-world computer you consult, rather than a menu you open.
+
+**It has lost things.** It predates her. It had an owner, possibly several. It lost something of its own and was
+damaged in the process, which is why she had to step in and save it when she found it. The relationship starts with
+her rescuing it, not with it rescuing her.
+
+**It cannot leave.** Not a Sidra: no transfer between bodies, no export, no escape. Its lifetime is the suit's
+lifetime. What it *can* do is interface with other machines — and then come back to the only body it has.
+
+### What this unlocks
+
+- **The absence trick is back.** Earlier reasoning concluded we had given up Respawn's best tool, because the suit
+  was ours and could not be withheld the way BT could. The suit is a character. It can be sent, argued with, and
+  left behind.
+- **A diegetic wiki dissolves the tutorial problem.** The game never has to explain the world at the player. It has
+  a character who is learning the world at the same time and can be asked — which is also the most elegant possible
+  answer to "NPCs and quests" for a game with a big setting and an outsider protagonist.
+- **"Interface but not transfer" is a sharp, generative line.** Every machine in the world becomes a possible
+  conversation, and none of them is a way out. The suit's body is a prison that can talk to other prisons.
+- **Network access implies a networked, commercial civilisation.** Shops, mods, software, trade. That is a home for
+  the gathering and economy spines that did not have to be invented.
+
+### [proposed] A note on the first build
+
+D8 called for "one hillside, one threat" because combat was central and the suit's power was partly combat power.
+D24 changes that. The suit's power now has to show up some other way — carrying, lifting, reaching, surviving, being
+able to go where a body cannot. The slice still needs one thing that cannot be solved on foot, but it may no longer
+need a fight. This is open.
+
 ## Influences
 
 Raw list, in the order raised. Not yet researched — the notes in [`../inspiration/`](../inspiration/) are what turn
@@ -253,7 +291,13 @@ week instead of a year.
 | D20 | **The voice is a fleshed-out character** — warm without being talkative, a little incomprehensible, and withholding something. To be judged from written sample dialogue before committing to a register | 2026-12-03 |
 | D21 | **Shipborn, and on assignment.** Born on a ship that is *not* the one above; works on the orbital ship; sent down to the surface to do a job | 2026-12-03 |
 | D22 | **The crew is split** — some in the field with you, some keeping things running where you return to | 2026-12-03 |
-| D23 | **[proposed]** Late game: abandon the work and build your own ship. Her idea, floated as a draw rather than decided | 2026-12-03 |
+| D24 | **Combat is no longer central.** She reconsidered on seeing it next to the Wayfarers tone. Present, rare and costly rather than a main activity. D5 is superseded | 2026-12-03 |
+| D25 | **You were born on a small ship of strays.** Not a Fleet. Close, improvised, held together by the people in it | 2026-12-03 |
+| D26 | **The suit is an NPC in its own right.** When she is not inside it, it can act, walk and work without her, in the way BT does. It has an eye module and sees for itself | 2026-12-03 |
+| D27 | **It ships with implanted knowledge**, enough to understand people reasonably well, and a shop-bought mod gives it remote network access so it can learn on the fly. **It becomes the game's diegetic wiki** — an in-world computer you consult rather than a menu you open | 2026-12-03 |
+| D28 | **It cannot leave the suit.** No body transfer, no export, no escape. Its life is bounded by the life of the suit | 2026-12-03 |
+| D29 | **It can interface with other machines, but never inhabit them.** Doors, terminals, vehicles and other suits are all addressable; none are a way out | 2026-12-03 |
+| D30 | **It has a history.** It predates her, had an owner or several, lost something of its own and was damaged doing so. She saved it when she found it — the relationship begins with her rescuing it | 2026-12-03 |
 
 ## Open questions
 
