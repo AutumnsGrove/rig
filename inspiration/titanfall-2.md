@@ -126,7 +126,29 @@ clearest debt to Valve), the factory level *Into the Abyss*, and *The Beacon*.
 
 ## What Autumn takes from it
 
-*Hers. Not to be filled in from the research above.*
+Hers, taken from the conversation and quoted rather than paraphrased.
+
+**What she remembers fondly:** the campaign story, pilot movement, and being in the Titan — all three. Not the
+multiplayer, and not the individual level set-pieces as separate memories.
+
+**The thing that made it good, by her own ranking:** *"a combination of 3 and 4. mainly 3? but four is a part in
+there as well"* — that is, mainly **the rhythm of switching**, with **the relationship** alongside it. She
+explicitly declined to separate it into movement-alone or power-alone.
+
+That is the most load-bearing sentence in this folder so far, because it names what our game has to get right first:
+neither a big suit nor good movement, but the *cadence of moving between them*.
+
+**On movement, and the bill attached to it:** *"really enjoyed the player movement. i think it would only make
+sense for us to have such advanced movement if we had a full on proper map that supports it but that isnt what im
+planning at first."*
+
+This is right, and it is the expensive implication of her own taste: parkour-grade movement is not a feature, it is
+a commitment to author every square metre of the world at least twice — once for the body and once for the machine.
+She has already declined to pay that in the first build.
+
+**On progression, a proposal of her own:** *"maybe theres liek a hybrid where you can upgrade your character with
+more abilities and upgrade your mech with different abilities"* — two parallel tracks, one for the body and one for
+the machine. It sits naturally on top of her earlier idea of technician NPCs who service and upgrade suits.
 
 ## Where it points
 
