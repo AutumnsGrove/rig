@@ -419,6 +419,7 @@ week instead of a year.
 | D50 | **More than one way off.** Repairing something already here and building your own ship are the two core routes; she is open to others | 2026-12-03 |
 | D51 | **Automation starts small and grows** — a pump, a belt, a press — into a place that runs itself by the end. Not a late-game unlock, not a core pillar | 2026-12-03 |
 | D52 | **Tension is: not knowing, plus irreversibility, plus something genuinely wrong.** Ratified. No numbers, and no need for a predator to be the threat | 2026-12-03 |
+| D53 | **A sandbox comes before the game.** A small demo on the same engine and workflow, throwable away, carrying no obligation to survive. The lesson from The Grove: earn the stack on something nobody cares about | 2026-12-03 |
 
 ## Open questions
 

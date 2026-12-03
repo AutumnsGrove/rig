@@ -18,6 +18,7 @@ assumed here. The next step is research: work through the inspiration list, one 
 | [`inspiration/`](inspiration/) | One note per game studied, plus the index. |
 | [`docs/PITCH.md`](docs/PITCH.md) | One page: what the game is right now, with agent proposals marked as proposals. |
 | [`docs/DESIGN.md`](docs/DESIGN.md) | The living design document. Open questions, decisions, and what has been rejected. |
+| [`docs/TECH.md`](docs/TECH.md) | Dated technical notes: engine research, tooling, environment. Rots on purpose. |
 
 ## Start here
 
