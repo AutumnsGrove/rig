@@ -56,9 +56,25 @@ This is a wonderful constraint and a genuinely hard one. It means terrain author
 NPCs must hold up at two sizes at once — and it means the answer to "can we afford this" depends enormously on
 whether the game is 2D or 3D.
 
+### Settled: what the suit costs
+
+Asked what is better on foot, she picked all five:
+
+> Agility and reach. Human-scale contact. Quiet. Vulnerability. Tactile care.
+
+That is not a list of perks. That is **a person**. The suit, on this evidence, does not merely make you
+stronger — it costs you the ability to be small, to be spoken to, to be unnoticed, to be at risk where risk is
+chosen, and to touch the world rather than operate it.
+
+That is a theme, and it is a good one, and it is the kind of theme that Portal 2 would express *through* the
+puzzles rather than in a cutscene. Whether she wants to lean on it is her call — it is flagged, not decided.
+
+The mechanical consequence is real and immediate: with five things traded away, the suit is genuinely expensive to
+wear, and a player will choose the split constantly. That is exactly what we wanted. It also means the design must
+never punish the choice — the world has to *allow* both at every step, which is the expensive part.
+
 ### Open sub-questions
 
-- What does being outside give you that the suit cannot?
 - Is the suit always available, or found, earned, bought and lost?
 - Who is in there with you — if anyone and anything? Titanfall's titan was a character. Ours need not be.
 - Is there gear *between* foot and suit — an exoskeleton, a lifter, a small rig?
@@ -80,6 +96,34 @@ these into usable lessons.
 | Portal 2 | Story through puzzles; puzzle design as narrative | no |
 | Stardew Valley | Not a design reference — a **production** reference. See below | no |
 
+## The order of work
+
+Asked what she spends forty hours doing, she said: **"honestly? a combination of all of the above."**
+
+That is the correct answer for the *destination* and the wrong one for the *first week*. Five spines built
+simultaneously is five half-spines, and none of them is testable. The question that resolves it is not "which do we
+cut" — nothing gets cut — but:
+
+**Which one, built alone in a small space, would tell us whether this game is fun at all?**
+
+Every strand except one is well-trodden ground with a known shape. Gathering, quests, combat, base building and
+puzzle design are all solved-enough problems we can be confident about reaching. The strand with no known answer is
+the one nobody has made: **a two-scale world where being in the suit and out of it is a live choice.**
+
+So the risk sits there, and the first build should sit there too — one small piece of terrain that a body and a
+suit both have business in, no story, no gathering, nothing on top. If switching is not interesting on an empty
+hillside, it will not be interesting with a quest attached, and we will have found that out for the price of a
+week instead of a year.
+
+## Settled decisions
+
+| # | Decision | Date |
+|---|---|---|
+| D1 | **Camera follows the suit.** First person on foot, third person in the suit. The switch itself carries the size difference | 2026-12-04 |
+| D2 | **One world plus orbit.** A planet to live on and a smaller place above it. Future worlds are a long way off and are not to be designed until this one is solid | 2026-12-04 |
+| D3 | **The suit is lossy, and loses five things:** agility, human contact, quiet, chosen vulnerability, tactile care | 2026-12-04 |
+| D4 | **All five spines are wanted.** The order is set by risk, not by preference. The suit toggle is prototyped first | 2026-12-04 |
+
 ## Open questions
 
 - **"The suit in that one"** — two Subnautica suits were mentioned. Which one, and what is the second thing?
@@ -88,12 +132,8 @@ these into usable lessons.
 - **Multiplayer or single player.** Not yet raised, and it changes the cost of everything above by an order of
   magnitude.
 - **Combat.** Raised only indirectly, through Titanfall. Is this a fighting game?
-- **2D or 3D, and camera.** The single most consequential question, and the one currently being asked.
+- **What is in orbit, and why would you go up?** D2 barely sketches it.
 - **Design language.** Explicitly unknown by her own account. Fine — it follows from the above.
-
-## Decisions
-
-None yet.
 
 ## The engine question
 
