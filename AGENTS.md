@@ -12,8 +12,7 @@ down.
 
 ## What this is
 
-A game. Not yet named, not yet designed, not yet engine-chosen. `untitled-game` is a placeholder directory name and
-carries no meaning.
+A game. Named `Rig` as a working title, not a final one. Designed, engine-chosen (Godot, D54), and not yet built.
 
 ## Rules that are never relaxed
 

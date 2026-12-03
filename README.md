@@ -1,7 +1,8 @@
-# untitled-game
+# Rig
 
-**`untitled-game` is a placeholder.** The real name is not chosen yet. Rename the folder, the repo and the module
-at any point — nothing reads this name.
+**`Rig` is a working name, not a final one.** She chose it on 2026-12-03 and called it "good enough for now". It is
+also the industrial word for the suit and for what you do to a ship, so it earns its place until something better
+arrives. Rename the folder, the repo and the module whenever — nothing reads this name.
 
 A game, built by Autumn with an agent as the typist and a long list of played games as the inspiration bank.
 

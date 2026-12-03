@@ -121,4 +121,4 @@ question: **does the transition have a rhythm you can feel?** A toggle that mere
 - How the five spines interlock — the loop that connects gathering to story to combat to home.
 - Multiplayer: deferred, not closed.
 - Art, tone, register, design language. No decisions, and none wanted yet.
-- The name. `untitled-game` is a placeholder and nothing reads it.
+- The name. **`Rig` is a working title**, chosen 2026-12-03 and explicitly held loosely. Nothing reads it.
