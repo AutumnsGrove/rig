@@ -143,6 +143,19 @@ works because their levels are built to be threaded; ours would have to be too. 
 - Is there gear *between* foot and suit — an exoskeleton, a lifter, a small rig?
 - Does the suit enter the story, or only the mechanics? Portal 2's answer would be "the story."
 
+## The next real block: who are you
+
+Her own diagnosis, which is the correct one: *"i love option 1, but it might be option 5 for now as we havent really
+fleshed out the main character at all."*
+
+The protagonist is now the thing everything else is waiting on. The voice in the suit has to fit them, whether they
+start with a suit has to fit them, and the whole comedy-or-seriousregister of the world depends on who is standing
+in it. This is the next thing to settle and it should be settled before any research is written into design.
+
+One thing to be careful of while settling it: D6 said ordinary equipment and no chosen one, and D9 said there is
+someone in the machine. Those are compatible — industrial machines that talk is an ordinary world — but only if the
+voice is ordinary too. A protagonist is the easiest place for a chosen one to sneak back in.
+
 ## Influences
 
 Raw list, in the order raised. Not yet researched — the notes in [`../inspiration/`](../inspiration/) are what turn
@@ -194,7 +207,8 @@ week instead of a year.
 | D10 | **The suit can be lost.** Damaged, drained, taken, unavailable. Absence is a dramatic tool we are allowed | 2026-12-04 |
 | D11 | **The core is the rhythm of switching**, with the relationship alongside it. Not movement alone, not power alone | 2026-12-04 |
 | D12 | **Two upgrade tracks** — body abilities and suit abilities, kept parallel. Proposed by her, uncontested so far | 2026-12-04 |
-| D13 | **Advanced parkour movement is deferred** until there is a world built to support it | 2026-12-04 |
+| D13 | **Advanced parkour movement is deferred** until there is a world built to support it. Foot movement for now is grounded-but-fluid, not wall-running | 2026-12-04 |
+| D14 | **The rhythm is driven by terrain, enemies, tasks and the plot.** Explicitly *not* by the suit wearing down — fuel, power and coolant are not the everyday pressure. D10 still stands: the suit can be lost, dramatically, but it does not nag | 2026-12-04 |
 
 ## Open questions
 
@@ -203,8 +217,8 @@ week instead of a year.
   it is a world where other people matter? These lead to very different games.
 - **Multiplayer or single player.** Deferred by D7. Revisit before the world is authored, not after.
 - **Combat.** Raised only indirectly, through Titanfall. Is this a fighting game?
-- **Who is in the suit?** D9 says someone. An industrial assistant? A previous pilot? A person on the other end? Narrows the whole setting.
-- **Does every suit have a voice, or only ours?** The line between D6 and a chosen one.
+- **Who is in the suit?** Her favourite was **an installed assistant** — a built-in thing like a flight computer with opinions — but she withheld it, correctly, because the protagonist does not exist yet and the voice has to fit them. Worked next.
+- **Does every suit have a voice, or only ours?** Blocked behind the same thing. The line between D6 and a chosen one.
 - **What forces a switch?** Terrain, enemies, tasks, wear, story. This is the mechanism behind D11 and it is not designed yet.
 - **Do you start without a suit?** Her own suggestion, unbeaten so far: on foot first, equipped later.
 - **What is in orbit, and why would you go up?** D2 barely sketches it.
