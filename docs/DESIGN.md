@@ -115,7 +115,7 @@ these into usable lessons.
 | Minecraft | Resource collection, an open world that is a raw material rather than a set | no |
 | EVE Online | Scale, space. **Needs clarifying** — see open questions | no |
 | Guild Wars 2 | A world that is alive without you; ambient reward and achievement; puzzles in the world | no |
-| Titanfall 2 | The pilot/titan feeling: more than you are, still nimble | no |
+| Titanfall 2 | The pilot/titan feeling: more than you are, still nimble | yes |
 | Subnautica | Powered suits as a mechanical fantasy; exploration gated by preparation | no |
 | Astroneer | Space, planets, gathering, a soft and physical relationship with terrain | no |
 | Portal 2 | Story through puzzles; puzzle design as narrative | no |
