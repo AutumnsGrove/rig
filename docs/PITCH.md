@@ -53,6 +53,9 @@ them*, and the weight of the moment you move from one to the other.
 Four things are allowed to create that cadence: **terrain, enemies, tasks, and the plot.** Not fuel, not power
 levels, not a stamina bar. The suit is never a resource to manage — it is a body you step out of.
 
+**Nothing is counted.** No timer, no meter, no breath gauge. Tension comes from place and from understanding instead
+of from arithmetic, which is the single boldest constraint in the design so far and the one most likely to be wrong.
+
 ## What you spend the time doing
 
 All five, over the length of the game: exploring and gathering, following the story, reading the world's puzzles,
@@ -61,6 +64,21 @@ first because it is the only one of the five with no known answer.
 
 **Combat is present but no longer central** (D24) — rare, costly and shocking rather than a main activity. The suit is
 partly a weapon, but the game does not organise itself around fighting.
+
+## The loop — [proposed]
+
+The parts are hers. The wiring is an agent's proposal, and not yet ratified.
+
+> Arrive. The world is old and broken, and the damage is the resource. Salvage it — wrecks, dead machinery, dead
+> suits, things abandoned mid-job. One of those broken things is your suit; you bring it back. It understands this
+> place better than you do and cannot refuse a question, so understanding is gathered the same way material is: go
+> somewhere, look at it, ask. Understanding is the gate, because there is no meter and no timer. Some places need the
+> machine and some need the body. The story is the history you have been picking over. The far draw is building your
+> own ship and leaving.
+
+Why it holds: gathering and story stop competing because they are the same action on the same objects; the AI has a
+function rather than a personality; and the world's damage is simultaneously the weight and the reward, which is the
+cleanest answer available to the weightlessness that both Guild Wars 2 and Astroneer fall into.
 
 ## The shape of the whole thing
 
