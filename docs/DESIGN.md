@@ -220,6 +220,20 @@ its own any more, what would you call it. One name for the whole game.
 
 **It moves freely, by choice.** Following, waiting, wandering, being sent — all available, none of them a mode.
 
+### Engine criteria, settled — the engine itself, not yet
+
+Asked how she wanted to approach the engine, she gave the constraint rather than the answer, and the constraint is
+better:
+
+- **Never a custom engine.** Weeks, months or years would go into getting one right before a single thing was built.
+- **It must be an existing engine that models are already trained on.** Her point, and it is the decisive one: the
+  coding is done by an agent, so a widely known framework is worth more than an elegant one nobody has written about.
+- **It must have strong agent tooling** — MCP servers or a real CLI, existing, not something we build.
+- She has used Unity a little, in high school, and no other engine.
+
+So the question is no longer "engine or framework or from scratch". It is "which established, agent-legible engine".
+That is a much smaller question and D35 is the criterion it has to pass.
+
 ### Production note: the voice will be generated
 
 She intends to generate the performance with a tone-prompted TTS model, naming the newer ElevenLabs models as
@@ -229,7 +243,8 @@ expressive enough for it. Two consequences worth holding onto:
    speeches. Every line in the samples is written to be speakable alone.
 2. **A machine voice made by a machine is diegetically perfect.** Any artificiality in the performance is
    characterisation rather than a flaw, which is a rarer advantage than it sounds — the one role in the game that
-   *must* sound synthesised is the one inside the hardware.
+   *must* sound synthesised is the one inside the hardware. Her addition: this means a **cheaper** model is
+   acceptable for it. It is not a performance that has to be flawless to work.
 
 ### What this unlocks
 
@@ -322,6 +337,9 @@ week instead of a year.
 | D32 | **The name is offered, not withheld.** It had a name, it would like a different one, and it asks the player to choose. One name is used throughout; the old one is history, not a second voice | 2026-12-03 |
 | D33 | **It moves freely, by choice.** Following, waiting, wandering and being sent are all available. None is a mode the player is locked into | 2026-12-03 |
 | D34 | **The first build keeps both pressures:** a hazard to get past and an obstacle only the suit can open. The suit solves it; the body makes it survivable | 2026-12-03 |
+| D35 | **Any existing engine, never a custom one**, and it must have strong agent tooling — MCP servers or a real CLI. She is not hand-coding the engine, an agent is, so it must be one models are already trained on. This is a *criterion*, not an engine choice | 2026-12-03 |
+| D36 | **Dialogue is not the whole world.** Voice lines are one layer of worldbuilding among several; the world has to carry itself without them | 2026-12-03 |
+| D37 | **[open]** The eight missing minutes. She is not sold on it and it is not canon — kept as one available thread among others | 2026-12-03 |
 
 ## Open questions
 
