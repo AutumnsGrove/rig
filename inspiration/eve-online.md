@@ -98,9 +98,10 @@ that a player can predict the world and plan against it. A resource fudged for c
 
 **Wanted: space as a place to be.** Stations, silence, the long approach — not a map you click through.
 
-**Offered and not taken: loss with teeth.** EVE's destruction-as-meaning is the most committed version of the
-irreversibility this design already wants (D40, D52), and she did not pick it here. That may be because it is settled
-elsewhere, or because she wants something gentler than EVE. Either way it is not restated as an EVE lesson.
+**Wanted, but gentler than EVE does it.** Asked directly, her answer was "I want it gentler" — so consequence is
+wanted and EVE's severity is not. What was offered from the research was destruction-as-meaning: the lost ship stays
+lost, and that is what makes it worth having. The design keeps the meaning and refuses the sentence. What "gentler"
+means in practice — a recoverable loss, a costly one, a slower one — is not decided (D57).
 
 **Open question this leaves:** the market-mirror is a multiplayer mechanism. Everything extraordinary about EVE is
 emergent and needs a population we will not have (D7), so what "the system tells the truth" means with one player in it
