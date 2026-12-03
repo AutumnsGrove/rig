@@ -98,6 +98,44 @@ the toggle. An agent is therefore amending the first build — an agreement that
 
 Still small enough to be wrong cheaply, big enough that the suit is actually good at something.
 
+### The suit is a two-hander
+
+Asked whether our suit should have a voice, given that BT is not available to us, she chose one of the four
+options that keeps the game about two presences rather than one: **"someone in there with me."**
+
+The suit is not silent equipment after all. There is a character in it, and the game is at least partly a
+conversation. This does not undo D6 — the setting still has ordinary, serviced, traded hardware — but it means
+whatever is in there has to be plausible as *made*, not as a miracle. Industrial machines that talk is a
+perfectly good world. Industrial machines with one special soul in them is the chosen-one story D6 rejected, and
+the difference is worth being careful about.
+
+### The rhythm is the core
+
+Her ranking of Titanfall 2's qualities was the strongest signal yet received:
+
+> a combination of 3 and 4. mainly 3? but four is a part in there as well
+
+where 3 was **the rhythm of switching** and 4 was **the relationship**. Not movement, not power — the cadence
+between them, and the company in the machine.
+
+This converts the vertical slice from a risk-reduction exercise into the actual thesis of the game. D8 was already
+"both scales, one threat" because it was the riskiest unknown; it turns out it is also the thing she would keep if
+she could keep only one. The first build is not a probe. It is the game in miniature.
+
+It also sets the bar for what the prototype must prove, which is not "can you drive a suit" but **"does the
+transition have a rhythm you can feel, and does the moment of transfer have weight?"** A toggle that merely works
+has failed.
+
+### Movement has a bill attached
+
+Her own caveat, and it is a production constraint not a preference:
+
+> i think it would only make sense for us to have such advanced movement if we had a full on proper map that
+> supports it but that isnt what im planning at first
+
+Advanced movement is not a system, it is a promise about every square metre of the world. Titanfall's parkour
+works because their levels are built to be threaded; ours would have to be too. Deferred deliberately.
+
 ### Open sub-questions
 
 - Is the suit always available, or found, earned, bought and lost?
@@ -152,6 +190,11 @@ week instead of a year.
 | D6 | **The suit is equipment, not destiny.** Ordinary, industrial, maintained. Technicians exist as characters who upgrade it. Some people have suits, most do not. No chosen-one framing, and none of the five losses is a statement about personhood | 2026-12-04 |
 | D7 | **Multiplayer: deferred, not closed.** Undecided. Nothing may be designed in a way that forecloses it, and nothing is to be built for it yet | 2026-12-04 |
 | D8 | **The first build is one hillside, one threat, both scales.** Ratified as "bare ground", amended because combat is central. Vetoable | 2026-12-04 |
+| D9 | **Someone is in the suit with you.** It is a two-hander, not a lone body in a machine | 2026-12-04 |
+| D10 | **The suit can be lost.** Damaged, drained, taken, unavailable. Absence is a dramatic tool we are allowed | 2026-12-04 |
+| D11 | **The core is the rhythm of switching**, with the relationship alongside it. Not movement alone, not power alone | 2026-12-04 |
+| D12 | **Two upgrade tracks** — body abilities and suit abilities, kept parallel. Proposed by her, uncontested so far | 2026-12-04 |
+| D13 | **Advanced parkour movement is deferred** until there is a world built to support it | 2026-12-04 |
 
 ## Open questions
 
@@ -160,6 +203,9 @@ week instead of a year.
   it is a world where other people matter? These lead to very different games.
 - **Multiplayer or single player.** Deferred by D7. Revisit before the world is authored, not after.
 - **Combat.** Raised only indirectly, through Titanfall. Is this a fighting game?
+- **Who is in the suit?** D9 says someone. An industrial assistant? A previous pilot? A person on the other end? Narrows the whole setting.
+- **Does every suit have a voice, or only ours?** The line between D6 and a chosen one.
+- **What forces a switch?** Terrain, enemies, tasks, wear, story. This is the mechanism behind D11 and it is not designed yet.
 - **Do you start without a suit?** Her own suggestion, unbeaten so far: on foot first, equipped later.
 - **What is in orbit, and why would you go up?** D2 barely sketches it.
 - **Design language.** Explicitly unknown by her own account. Fine — it follows from the above.
