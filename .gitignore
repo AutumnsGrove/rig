@@ -23,3 +23,11 @@ bin/
 logs/
 screenshots/
 *.log
+
+# Godot 4 — import cache and generated data, never committed
+.godot/
+*.translation
+
+# Blender autosaves
+*.blend1
+*.blend2
