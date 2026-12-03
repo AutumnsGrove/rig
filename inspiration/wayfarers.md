@@ -48,7 +48,6 @@ The Fleet is a society organised around the question *how do we keep this runnin
 daily life.
 
 ### 3. Practical detail is the characterisation
-
 Her stated craft rule:
 
 > For me, it's all about the little details. Everyday habits tell you everything you need to know about a character.
@@ -60,6 +59,34 @@ learn to lie, to be perceived, and to want things.
 
 This is the most directly useful thing in the series for us: **it is a whole novel about the voice in the machine,
 written as an account of living inside hardware that was not built for you.**
+
+### 3b. Owl and Jane: the second timeline, and the better story for a game
+
+*Orbit* has a second timeline, twenty years earlier, and she named it as the closer reference.
+
+**Jane 23** is a genetically tweaked clone in a factory on an Enhanced Humanity world, sorting scrap under faceless
+robotic overseers called Mothers. When an explosion tears the factory wall open she glimpses the sky, and when the
+opportunity comes she runs — into a scrapyard, pursued by dogs, and into a derelict shuttle called **Owl**, an AI whose
+crew was arrested five years earlier. Owl guides her inside, treats her cuts, drops the number from her name, and
+starts teaching: reading, the common language, maths, the solar system, how to find water, how to hunt.
+
+**Then the shape of it.** Jane scavenges, builds tools, and repairs the shuttle's failing systems — piece by piece,
+over years — so that the two of them can leave. It takes about nine years. They eventually escape.
+
+What makes this structure work is that **neither of them is complete.** Owl is the software the ship needs and has no
+hands. Jane has hands and knows almost nothing. One account of the book puts it exactly right:
+
+> Owl might reduce her to her extrinsic value as a human body able to fix the spaceship, something the AI cannot do.
+> Nonetheless… without Owl, Jane 23/Pepper would never be able to flee the planet.
+
+And Owl's own characterisation is the model for an AI that is honest about its limits:
+
+> A patient voice in metal… She has spent years without a crew and has learned that good intentions cannot
+> compensate for limited power, incomplete knowledge, or the absence of hands.
+
+This is a two-hander where the two halves *need* each other in different ways, working toward an escape that is only
+possible together. It is a far better engine than a mentor and a student, and it is not a coincidence that it is the
+story she reached for when asked what she actually wanted.
 
 ### 4. Conflict is de-escalation, and violence is shocking rather than routine
 

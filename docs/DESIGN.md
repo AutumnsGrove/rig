@@ -265,40 +265,70 @@ D34 settles it. **One hillside, one hazard, one obstacle only the suit can open.
 part; coming out of it is what keeps you alive to enjoy having done it. Nothing else — no gathering, no story, no
 NPCs.
 
-## The loop, as it now stands — [proposed]
+## The loop, as revised — [proposed]
 
-Every decision so far can be arranged into one loop. The parts are hers; the wiring is an agent's proposal and is not
-yet ratified.
+Her verdict on the first version was **too narrow**: making every resource come out of damage leaves no room for a
+world that also simply *has* materials, and none for industry.
 
-1. **You are sent down.** Shipborn, on assignment, from a ship above.
-2. **The world is old and it is broken.** History and damage leads (D46) — and it is the resource. Gathering is
-   salvage: wrecks, dead machinery, dead suits, things abandoned mid-job.
-3. **One of those broken things is your suit.** You bring it back to working order — the gathering mechanic
-demonstrated, and the relationship begun (D30).
-4. **The suit understands this world better than you do, and cannot refuse a question** (D27, D31). So understanding
-   is gathered by the same method as material: go somewhere, look at it, ask about it.
-5. **Understanding is the gate.** With no meter and no timer (D45), progress is comprehension. You can go further
-   because you know what is out there.
-6. **Some of it needs the machine and some needs the body** (D11, D14, D34). The terrain decides.
-7. **The story is the history you have been picking over.** The damage is not scenery — the same objects that give you
-   materials give you the plot.
-8. **The far draw is leaving.** Build your own ship, abandon the work (D23).
+1. **You are sent down on a job, and the job goes wrong.** Shipborn, on assignment from the ship above — and then
+   stranded. That is the opening, and its shape is taken from Owl and Jane (D49): a person with hands and nothing
+   else, and a machine with knowledge and no hands.
+2. **Getting off the planet is the goal.** Not an abstract "explore" — a destination. Astroneer's shape from a much
+   worse starting position.
+3. **Materials come two ways.** *Raw*, which the world just has: mined, cut, grown, pumped. And *salvaged*, which can
+   only be recovered from the damage: components that cannot be manufactured, only found. Machines are built from
+   both. This is the fix to "too narrow".
+4. **One of those broken things is your suit.** You bring it back to working order — the salvage mechanic
+   demonstrated, and the relationship begun (D30).
+5. **The suit understands this world better than you do, and cannot refuse a question.** Understanding is gathered
+   the same way material is: go somewhere, look at it, ask about it.
+6. **Understanding is the gate.** No meter, no timer (D45). You get further because you know what is out there.
+7. **Automation is how the loop scales.** Physical, visible, built by hand, heavy parts moved by the suit. Late game
+   is spent making the place work without you so you can spend your time on the way out.
+8. **Some of it needs the machine and some needs the body** (D11, D14, D34). The terrain decides.
+9. **The story is the history you have been picking over**, and the far draw is leaving — with your own ship, or
+   without the work (D23).
 
 ### Why it hangs together
 
-- **Salvage unifies the spines.** Gathering and story stop competing, because they are the same action performed on
-  the same objects.
+- **Salvage unifies two spines.** Gathering and story stop competing, because for the recovered half they are the same
+  action on the same objects — while raw material keeps the world a place with resources in it rather than a wreck.
 - **It gives the AI a real job.** Not a companion who comments — the instrument you use to turn a broken thing into
   knowledge. Which is also why it can afford to be a machine: that is its function.
 - **Weight and reward become the same substance.** The thing that is wrong here is also the thing that is valuable.
   That is the cleanest possible answer to the weightlessness that both Guild Wars 2 and Astroneer fall into.
-- **It needs no new systems.** Everything above already has a decision behind it.
+- **It needs no new systems beyond automation**, which is the one genuinely new expense on the list.
 
 ### What it does not answer
 
-- Who caused the damage, and whether the assignment is connected to it.
-- Whether salvage is where the danger lives.
-- Where other people fit: are they salvagers too, or the ones still trying to live here?
+- Who caused the damage, and whether the job going wrong was an accident.
+- Whether other people are also stranded, also salvaging, or living here already.
+- How long the game runs before escape is possible, and what escape costs.
+
+## Tension without numbers — [proposed]
+
+Asked what makes the player tense now that nothing is counted, she said: *"see this is the thing im kind of stuck on.
+Im not really sure."* So this is an agent's proposal, and it should be argued with.
+
+There is a version of this answer that fits what is already decided.
+
+**The fossil fuel of this game is not fear of death. It is not knowing.** Subnautica's dread is arithmetic because
+somebody can count their air; ours cannot, so the dread has to be epistemic. You are tense because you do not
+understand the place yet and cannot tell whether you are ready for the next thing. Note that Subnautica's design talk
+names this second source itself — *"you can't tell if you're prepared"* — and it needs no gauge at all.
+
+Three consequences follow, and all three are cheap:
+
+1. **The AI-wiki becomes the tension instrument.** Asking it a question you are not sure you want the answer to is
+   dramatic when it cannot lie and cannot refuse. Fear of the answer is a tension no meter can produce.
+2. **Irreversibility supplies the rest.** Guild Wars 2 and Astroneer both feel weightless because nothing can be
+   undone. Ours already has the opposite: the suit can be lost (D10), people can be lost (D40), and damage is the
+   setting. Consequence, not danger, is the pressure.
+3. **Something is wrong here** (D40) is a mystery with teeth, and mystery is the oldest non-numeric tension there is.
+   It also scales: the more you understand, the more precisely wrong the place becomes.
+
+What this deliberately gives up: the adrenaline of a fight you might lose, and the panic of a countdown. If the game
+needs those, they have to be bought back deliberately and D45 has to be reopened.
 
 ## Influences
 
@@ -385,6 +415,9 @@ week instead of a year.
 | D44 | **From Astroneer:** cheap readable art, and the diegetic backpack interface — including physical flip-up covers over irreversible buttons instead of confirmation dialogs. **Not** taken: terrain deformation, tethers, authored biomes | 2026-12-03 |
 | D45 | **No counting constraint.** No timer, no meter, no breath. Tension has to come from place and from understanding rather than from arithmetic | 2026-12-03 |
 | D46 | **History and damage leads the first hour** — and it is also a resource. The world's broken things are what you gather from | 2026-12-03 |
+| D47 | **[proposed] You are stranded.** The job goes wrong, you are stuck on the surface, and getting off the planet is the goal | 2026-12-03 |
+| D48 | **[proposed] Resource automation**, in the spirit of Minecraft's Create mod: visible, physical contraptions built in the world rather than machines operated through menus | 2026-12-03 |
+| D49 | **The Owl-and-Jane shape.** A person with hands and no knowledge, and a machine with knowledge and no hands, who survive by being mutually incomplete. Her reference, and the best structural argument yet for why the suit and the body need each other | 2026-12-03 |
 
 ## Open questions
 
