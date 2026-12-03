@@ -112,7 +112,15 @@ Their prototyping shorthand is worth adopting wholesale. They distinguish a **mi
 
 ## What Autumn takes from it
 
-*Hers. Not to be filled in from the research above.*
+Hers, quoted and organised from the conversation.
+
+**Wanted:** multi-linear story threads, and a suit that is bad at things.
+
+**Notably not wanted:** the AI narrating the power fantasy, and "heavy without combat" as a stated goal. The first is
+the more interesting refusal — the power-fantasy line is a good line, and she declined it anyway, which suggests the
+suit should not be *telling* you how to feel about it.
+
+**Also declined, from this note's own argument:** the counting constraint. See D45 — no timer, no meter.
 
 ## Where it points
 

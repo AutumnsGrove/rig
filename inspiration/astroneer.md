@@ -90,7 +90,17 @@ small **flip-up physical cover** rather than a confirmation dialog.
 
 ## What Autumn takes from it
 
-*Hers. Not to be filled in from the research above.*
+Hers, quoted and organised from the conversation.
+
+**Wanted:** cheap readable art, and the diegetic backpack interface — the physical flip-up covers over dangerous
+buttons in particular.
+
+**Declined, and this is the important part: terrain deformation.** The most expensive mechanic in the folder, and the
+one the studio itself called picking "the hard way on everything". It is out. Also declined: tethers, and authored
+biomes.
+
+So Astroneer's contribution to this project is almost entirely **production and interface** rather than world: how to
+look deliberate on a small budget, and how to put the information on the character instead of on the screen.
 
 ## Where it points
 

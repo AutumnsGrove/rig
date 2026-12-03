@@ -265,6 +265,41 @@ D34 settles it. **One hillside, one hazard, one obstacle only the suit can open.
 part; coming out of it is what keeps you alive to enjoy having done it. Nothing else — no gathering, no story, no
 NPCs.
 
+## The loop, as it now stands — [proposed]
+
+Every decision so far can be arranged into one loop. The parts are hers; the wiring is an agent's proposal and is not
+yet ratified.
+
+1. **You are sent down.** Shipborn, on assignment, from a ship above.
+2. **The world is old and it is broken.** History and damage leads (D46) — and it is the resource. Gathering is
+   salvage: wrecks, dead machinery, dead suits, things abandoned mid-job.
+3. **One of those broken things is your suit.** You bring it back to working order — the gathering mechanic
+demonstrated, and the relationship begun (D30).
+4. **The suit understands this world better than you do, and cannot refuse a question** (D27, D31). So understanding
+   is gathered by the same method as material: go somewhere, look at it, ask about it.
+5. **Understanding is the gate.** With no meter and no timer (D45), progress is comprehension. You can go further
+   because you know what is out there.
+6. **Some of it needs the machine and some needs the body** (D11, D14, D34). The terrain decides.
+7. **The story is the history you have been picking over.** The damage is not scenery — the same objects that give you
+   materials give you the plot.
+8. **The far draw is leaving.** Build your own ship, abandon the work (D23).
+
+### Why it hangs together
+
+- **Salvage unifies the spines.** Gathering and story stop competing, because they are the same action performed on
+  the same objects.
+- **It gives the AI a real job.** Not a companion who comments — the instrument you use to turn a broken thing into
+  knowledge. Which is also why it can afford to be a machine: that is its function.
+- **Weight and reward become the same substance.** The thing that is wrong here is also the thing that is valuable.
+  That is the cleanest possible answer to the weightlessness that both Guild Wars 2 and Astroneer fall into.
+- **It needs no new systems.** Everything above already has a decision behind it.
+
+### What it does not answer
+
+- Who caused the damage, and whether the assignment is connected to it.
+- Whether salvage is where the danger lives.
+- Where other people fit: are they salvagers too, or the ones still trying to live here?
+
 ## Influences
 
 Raw list, in the order raised. Not yet researched — the notes in [`../inspiration/`](../inspiration/) are what turn
@@ -346,6 +381,10 @@ week instead of a year.
 | D40 | **The world has weight from all five:** history and damage predating her, people who can be lost, a suit that can go, a world that can kill, and something here that is genuinely wrong | 2026-12-03 |
 | D41 | **Multi-world comes much later.** Once one world is good, others may follow with ways between them and isolated stories on each. Ready Player One named as the structural reference. After the core loop exists, not before | 2026-12-03 |
 | D42 | **Space and other planets are the far horizon**, not the near one: EVE's contribution is scale, resource extraction, lightspeed travel and danger — and space combat is acknowledged as hard | 2026-12-03 |
+| D43 | **From Subnautica:** multi-linear story threads that the player assembles, and a suit that is deliberately bad at things. **Not** taken: having the AI narrate the power fantasy, and "heavy without combat" as a goal | 2026-12-03 |
+| D44 | **From Astroneer:** cheap readable art, and the diegetic backpack interface — including physical flip-up covers over irreversible buttons instead of confirmation dialogs. **Not** taken: terrain deformation, tethers, authored biomes | 2026-12-03 |
+| D45 | **No counting constraint.** No timer, no meter, no breath. Tension has to come from place and from understanding rather than from arithmetic | 2026-12-03 |
+| D46 | **History and damage leads the first hour** — and it is also a resource. The world's broken things are what you gather from | 2026-12-03 |
 
 ## Open questions
 
