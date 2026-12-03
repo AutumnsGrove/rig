@@ -186,10 +186,9 @@ can carry*, which is what she asked for when she named Portal 2.
 
 ### Still open in this outline
 
-- What the assignment actually is, and who gave it.
-- What the ship you were born on was, and whether it still exists.
+- What the wreck actually was, whose it was, and what is still in it.
 - Whether the crew are shipborn too, or local.
-- What abandoning the work would cost, and who would object.
+- Whether the contractor above ever becomes a person with a name.
 - Whether the voice's "credentials" belong to the last operator of this suit.
 
 ### The voice in the suit, specified
