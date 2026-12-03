@@ -145,16 +145,16 @@ works because their levels are built to be threaded; ours would have to be too. 
 
 ## The next real block: who are you
 
-Her own diagnosis, which is the correct one: *"i love option 1, but it might be option 5 for now as we havent really
-fleshed out the main character at all."*
+**Largely answered.** See D15–D18 and [`PITCH.md`](PITCH.md). You arrive from orbit, you have a crew of a few named
+people, you speak with opinions, and the suit is salvaged hardware that belongs to somebody else.
 
-The protagonist is now the thing everything else is waiting on. The voice in the suit has to fit them, whether they
-start with a suit has to fit them, and the whole comedy-or-seriousregister of the world depends on who is standing
-in it. This is the next thing to settle and it should be settled before any research is written into design.
+Which means the voice in the suit is unblocked: her stated favourite was **an installed assistant**, held only
+because the protagonist did not exist yet. It does now.
 
-One thing to be careful of while settling it: D6 said ordinary equipment and no chosen one, and D9 said there is
-someone in the machine. Those are compatible — industrial machines that talk is an ordinary world — but only if the
-voice is ordinary too. A protagonist is the easiest place for a chosen one to sneak back in.
+One thing to stay careful about: D6 said ordinary equipment and no chosen one, and D9 said there is someone in the
+machine. Those stay compatible — industrial machines that talk is an ordinary world — but only if the voice is
+ordinary too. A protagonist is the easiest place for a chosen one to sneak back in, and an arrival from orbit is the
+second easiest.
 
 ## Influences
 
@@ -195,20 +195,24 @@ week instead of a year.
 
 | # | Decision | Date |
 |---|---|---|
-| D1 | **Camera follows the suit.** First person on foot, third person in the suit. The switch itself carries the size difference | 2026-12-04 |
-| D2 | **One world plus orbit.** A planet to live on and a smaller place above it. Future worlds are a long way off and are not to be designed until this one is solid | 2026-12-04 |
-| D3 | **The suit is lossy, and loses five things:** agility, human contact, quiet, chosen vulnerability, tactile care | 2026-12-04 |
-| D4 | **All five spines are wanted.** The order is set by risk, not by preference. The suit toggle is prototyped first | 2026-12-04 |
-| D5 | **Combat is central.** Not a garnish on an exploration game — fighting is a main activity and the suit is partly a weapon | 2026-12-04 |
-| D6 | **The suit is equipment, not destiny.** Ordinary, industrial, maintained. Technicians exist as characters who upgrade it. Some people have suits, most do not. No chosen-one framing, and none of the five losses is a statement about personhood | 2026-12-04 |
-| D7 | **Multiplayer: deferred, not closed.** Undecided. Nothing may be designed in a way that forecloses it, and nothing is to be built for it yet | 2026-12-04 |
-| D8 | **The first build is one hillside, one threat, both scales.** Ratified as "bare ground", amended because combat is central. Vetoable | 2026-12-04 |
-| D9 | **Someone is in the suit with you.** It is a two-hander, not a lone body in a machine | 2026-12-04 |
-| D10 | **The suit can be lost.** Damaged, drained, taken, unavailable. Absence is a dramatic tool we are allowed | 2026-12-04 |
-| D11 | **The core is the rhythm of switching**, with the relationship alongside it. Not movement alone, not power alone | 2026-12-04 |
-| D12 | **Two upgrade tracks** — body abilities and suit abilities, kept parallel. Proposed by her, uncontested so far | 2026-12-04 |
-| D13 | **Advanced parkour movement is deferred** until there is a world built to support it. Foot movement for now is grounded-but-fluid, not wall-running | 2026-12-04 |
-| D14 | **The rhythm is driven by terrain, enemies, tasks and the plot.** Explicitly *not* by the suit wearing down — fuel, power and coolant are not the everyday pressure. D10 still stands: the suit can be lost, dramatically, but it does not nag | 2026-12-04 |
+| D1 | **Camera follows the suit.** First person on foot, third person in the suit. The switch itself carries the size difference | 2026-12-03 |
+| D2 | **One world plus orbit.** A planet to live on and a smaller place above it. Future worlds are a long way off and are not to be designed until this one is solid | 2026-12-03 |
+| D3 | **The suit is lossy, and loses five things:** agility, human contact, quiet, chosen vulnerability, tactile care | 2026-12-03 |
+| D4 | **All five spines are wanted.** The order is set by risk, not by preference. The suit toggle is prototyped first | 2026-12-03 |
+| D5 | **Combat is central.** Not a garnish on an exploration game — fighting is a main activity and the suit is partly a weapon | 2026-12-03 |
+| D6 | **The suit is equipment, not destiny.** Ordinary, industrial, maintained. Technicians exist as characters who upgrade it. Some people have suits, most do not. No chosen-one framing, and none of the five losses is a statement about personhood | 2026-12-03 |
+| D7 | **Multiplayer: deferred, not closed.** Undecided. Nothing may be designed in a way that forecloses it, and nothing is to be built for it yet | 2026-12-03 |
+| D8 | **The first build is one hillside, one threat, both scales.** Ratified as "bare ground", amended because combat is central. Vetoable | 2026-12-03 |
+| D9 | **Someone is in the suit with you.** It is a two-hander, not a lone body in a machine | 2026-12-03 |
+| D10 | **The suit can be lost.** Damaged, drained, taken, unavailable. Absence is a dramatic tool we are allowed | 2026-12-03 |
+| D11 | **The core is the rhythm of switching**, with the relationship alongside it. Not movement alone, not power alone | 2026-12-03 |
+| D12 | **Two upgrade tracks** — body abilities and suit abilities, kept parallel. Proposed by her, uncontested so far | 2026-12-03 |
+| D13 | **Advanced parkour movement is deferred** until there is a world built to support it. Foot movement for now is grounded-but-fluid, not wall-running | 2026-12-03 |
+| D14 | **The rhythm is driven by terrain, enemies, tasks and the plot.** Explicitly *not* by the suit wearing down — fuel, power and coolant are not the everyday pressure. D10 still stands: the suit can be lost, dramatically, but it does not nag | 2026-12-03 |
+| D15 | **You arrive from orbit.** An outsider, new to the world, with a reason for being there and not much else | 2026-12-03 |
+| D16 | **The suit is salvaged *and* not yours.** Both plotlines appealed and both are kept: you get it into working order, and it belongs to someone else | 2026-12-03 |
+| D17 | **You have a crew of a few.** Named people rather than a settlement or a solo silence | 2026-12-03 |
+| D18 | **The protagonist speaks, with opinions.** Not silent, not rare — a voice that can hold a conversation | 2026-12-03 |
 
 ## Open questions
 
