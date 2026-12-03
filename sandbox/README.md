@@ -36,6 +36,10 @@ Two environment variables make it work, and both are mandatory — `gda` finds n
 
 **When we move to the next sandbox, `GDA_PROJECT` is the one line to change.** One server drives one project at a time.
 
+`GDA_PROJECT` is an absolute path, so **it only works on this machine**. This repo is public; if anyone clones it, they
+change that one line to their own checkout. gda resolves the project from `GDA_PROJECT`, then the MCP workspace roots,
+then cwd — but cwd is unreliable across MCP clients, which is why it is pinned explicitly here.
+
 Exposure is `deferred`: 80 tools are not declared to the model until `tool_search` finds one, which keeps the context
 cost off until a tool is actually needed. Change `"exposure"` in `.pi/mcp.json` to `direct` or `codemode` if that turns
 out to be the wrong trade.
