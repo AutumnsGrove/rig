@@ -10,6 +10,9 @@ You were born on a ship, and it is not the one above. You work on the ship above
 why you are lowered onto a world you have never stood on, with a crew of a few: some down here with you, some
 keeping things running up there. You speak, and you have opinions.
 
+**Then the job goes wrong, and you are stranded.** That is the game. Not a posting — a wreck, a surface, and a way up
+that no longer works.
+
 The world is open, and it is worked: things are gathered, hauled, built, maintained, and traded. It has people on it
 already, with jobs, one of which involves servicing suits. There is a story, and quests, and the puzzles live in the
 terrain rather than in a menu.
@@ -53,8 +56,10 @@ them*, and the weight of the moment you move from one to the other.
 Four things are allowed to create that cadence: **terrain, enemies, tasks, and the plot.** Not fuel, not power
 levels, not a stamina bar. The suit is never a resource to manage — it is a body you step out of.
 
-**Nothing is counted.** No timer, no meter, no breath gauge. Tension comes from place and from understanding instead
-of from arithmetic, which is the single boldest constraint in the design so far and the one most likely to be wrong.
+**Nothing is counted.** No timer, no meter, no breath gauge. Tension comes from three things instead: **not
+knowing**, **irreversibility**, and **something genuinely wrong here**. Ask the suit a question you are not sure you
+want the answer to — it cannot lie and cannot refuse, which is a fear no gauge can produce. This is the boldest
+constraint in the design so far and the one most likely to be wrong.
 
 ## What you spend the time doing
 
@@ -65,20 +70,22 @@ first because it is the only one of the five with no known answer.
 **Combat is present but no longer central** (D24) — rare, costly and shocking rather than a main activity. The suit is
 partly a weapon, but the game does not organise itself around fighting.
 
-## The loop — [proposed]
+## The loop
 
-The parts are hers. The wiring is an agent's proposal, and not yet ratified.
+The parts are hers and the loop is now ratified. The wearer and the machine are **mutually incomplete** — it has the
+knowledge and no hands, you have hands and know almost nothing. Neither of you leaves alone.
 
-> Arrive. The world is old and broken, and the damage is the resource. Salvage it — wrecks, dead machinery, dead
-> suits, things abandoned mid-job. One of those broken things is your suit; you bring it back. It understands this
-> place better than you do and cannot refuse a question, so understanding is gathered the same way material is: go
-> somewhere, look at it, ask. Understanding is the gate, because there is no meter and no timer. Some places need the
-> machine and some need the body. The story is the history you have been picking over. The far draw is building your
-> own ship and leaving.
+> The job fails and you are stuck. The world is old and broken, and the damage is a resource: salvage it — wrecks,
+> dead machinery, dead suits, things abandoned mid-job. Raw material you mine; components you can only recover.
+> One of those broken things is your suit; you bring it back. It understands this place better than you do and
+> cannot refuse a question, so understanding is gathered the same way material is: go somewhere, look at it, ask.
+> Understanding is the gate, because there is no meter and no timer. Some places need the machine and some need the
+> body. Automation starts small and grows until the place runs without you. The story is the history you have been
+> picking over. Getting off the planet is the goal, and there is more than one way.
 
-Why it holds: gathering and story stop competing because they are the same action on the same objects; the AI has a
-function rather than a personality; and the world's damage is simultaneously the weight and the reward, which is the
-cleanest answer available to the weightlessness that both Guild Wars 2 and Astroneer fall into.
+Why it holds: gathering and story stop competing because for the recovered half they are the same action on the same
+objects; the AI has a function rather than a personality; and the world's damage is simultaneously the weight and the
+reward, which is the cleanest answer available to the weightlessness that both Guild Wars 2 and Astroneer fall into.
 
 ## The shape of the whole thing
 
@@ -86,9 +93,9 @@ One world, plus something in orbit above it, and a way between them that matters
 employer's ship, so going up means going back to work. Other worlds exist in the far future of the design and are
 not to be planned for until this one is worth living in.
 
-**[proposed]** The long draw, floated by her and not yet decided: abandon the work, and build your own ship. If it
-holds, it gives the gathering loop a single enormous destination and makes the whole resource spine point
-somewhere — which is the difference between collecting things and *preparing* something.
+**[proposed]** The long draw, floated by her: abandon the work and build your own ship. If it holds, it gives the
+gathering loop a single enormous destination and makes the whole resource spine point somewhere — which is the
+difference between collecting things and *preparing* something.
 
 Two upgrade tracks run in parallel: the body, and the machine. **[proposed]** The technician NPCs she named are the
 natural home of the second one — people whose job is your suit, which makes upgrading a relationship rather than a
