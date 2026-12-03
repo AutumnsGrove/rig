@@ -56,22 +56,47 @@ This is a wonderful constraint and a genuinely hard one. It means terrain author
 NPCs must hold up at two sizes at once — and it means the answer to "can we afford this" depends enormously on
 whether the game is 2D or 3D.
 
-### Settled: what the suit costs
+### What the suit costs — and what it does not mean
 
 Asked what is better on foot, she picked all five:
 
 > Agility and reach. Human-scale contact. Quiet. Vulnerability. Tactile care.
 
-That is not a list of perks. That is **a person**. The suit, on this evidence, does not merely make you
-stronger — it costs you the ability to be small, to be spoken to, to be unnoticed, to be at risk where risk is
-chosen, and to touch the world rather than operate it.
+That is not a list of perks. That is **a person**. Mechanically, the suit is genuinely expensive to wear, so a
+player will be choosing the split constantly. That is exactly what we wanted, and it means the design must never
+punish the choice — the world has to allow both at every step, which is the expensive part.
 
-That is a theme, and it is a good one, and it is the kind of theme that Portal 2 would express *through* the
-puzzles rather than in a cutscene. Whether she wants to lean on it is her call — it is flagged, not decided.
+**It is not, however, a theme.** An agent read "five costs = a statement about humanity" into the list and was
+corrected: *mechanics, not theme.* The five losses are a balance sheet, not a thesis. Nothing in the game is
+saying that a person in a suit is diminished. That reading was invented, and it is recorded here so it does not
+quietly come back.
 
-The mechanical consequence is real and immediate: with five things traded away, the suit is genuinely expensive to
-wear, and a player will choose the split constantly. That is exactly what we wanted. It also means the design must
-never punish the choice — the world has to *allow* both at every step, which is the expensive part.
+### Suits are ordinary
+
+Her correction carries the setting with it, and it is a better setting than the mythic one it replaces:
+
+> it can be a part of the lore, like maybe theres dedicated technician NPCs that focus on mech upgrades. but that
+> isnt to say that like... the person as the main character derives something super strong from being in a suit.
+> some people have one, some people dont.
+
+So suits are **equipment**, not destiny. Industrial, maintained, upgraded by people whose job it is. Some people
+have one. Most do not. That gives the world a working texture — technicians, parts, service intervals, a trade —
+and it gives the game an upgrade economy with actual characters standing behind it, instead of a magic artifact
+that only the protagonist can operate.
+
+And with that: **"maybe we don't even start with one."** You might begin on foot and be given or sold one later.
+That is not decided, but it is the most interesting shape on the table, because a prologue on foot is how the game
+would prove its own first question — that being outside is worth doing — before handing you the alternative.
+
+### The slice has to have a threat in it
+
+She ratified "suit toggle on bare ground" and then, two questions later, said combat is **central**. Those pull
+against each other, and combat wins: the suit's power is partly combat power, so a bare hillside tests only half
+the toggle. An agent is therefore amending the first build — an agreement that can be vetoed:
+
+> One hillside. One threat. Both scales. Nothing else.
+
+Still small enough to be wrong cheaply, big enough that the suit is actually good at something.
 
 ### Open sub-questions
 
@@ -123,15 +148,19 @@ week instead of a year.
 | D2 | **One world plus orbit.** A planet to live on and a smaller place above it. Future worlds are a long way off and are not to be designed until this one is solid | 2026-12-04 |
 | D3 | **The suit is lossy, and loses five things:** agility, human contact, quiet, chosen vulnerability, tactile care | 2026-12-04 |
 | D4 | **All five spines are wanted.** The order is set by risk, not by preference. The suit toggle is prototyped first | 2026-12-04 |
+| D5 | **Combat is central.** Not a garnish on an exploration game — fighting is a main activity and the suit is partly a weapon | 2026-12-04 |
+| D6 | **The suit is equipment, not destiny.** Ordinary, industrial, maintained. Technicians exist as characters who upgrade it. Some people have suits, most do not. No chosen-one framing, and none of the five losses is a statement about personhood | 2026-12-04 |
+| D7 | **Multiplayer: deferred, not closed.** Undecided. Nothing may be designed in a way that forecloses it, and nothing is to be built for it yet | 2026-12-04 |
+| D8 | **The first build is one hillside, one threat, both scales.** Ratified as "bare ground", amended because combat is central. Vetoable | 2026-12-04 |
 
 ## Open questions
 
 - **"The suit in that one"** — two Subnautica suits were mentioned. Which one, and what is the second thing?
 - **EVE Online** — is the pull its *scale and player-driven economy*, its *space as a place to be*, or the fact that
   it is a world where other people matter? These lead to very different games.
-- **Multiplayer or single player.** Not yet raised, and it changes the cost of everything above by an order of
-  magnitude.
+- **Multiplayer or single player.** Deferred by D7. Revisit before the world is authored, not after.
 - **Combat.** Raised only indirectly, through Titanfall. Is this a fighting game?
+- **Do you start without a suit?** Her own suggestion, unbeaten so far: on foot first, equipped later.
 - **What is in orbit, and why would you go up?** D2 barely sketches it.
 - **Design language.** Explicitly unknown by her own account. Fine — it follows from the above.
 
