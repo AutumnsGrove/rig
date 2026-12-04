@@ -14,9 +14,16 @@ extends CharacterBody3D
 ## the whole reason there are two bodies (D3, D11).
 @export var hand_limit: int = 3
 
-## How far behind the tower the cart rides, and how hard it pulls to get there.
-@export var follow_gap: float = 2.6
-@export var follow_strength: float = 7.0
+## How far behind the body's centre the drawbar meets it. With the drawbar
+## itself that puts the cart about three metres back, which is where a cart
+## being pulled actually rides.
+@export var hitch_gap: float = 0.9
+
+## Length of the drawbar, centre to tip. The cart swings on this rather than
+## sliding to a point behind the body, which is what makes it read as towed.
+@export var drawbar_length: float = 2.3
+@export var turn_rate: float = 6.0
+@export var follow_strength: float = 6.0
 
 ## A cap on how fast it can be dragged. Without it, a tow target that jumps —
 ## a switched body, a loaded save, someone standing on a hill above it — turns
@@ -122,16 +129,28 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y -= gravity * delta
 
-	var pull := Vector3.ZERO
-	if towed_by != null:
-		var behind := towed_by.global_position + towed_by.global_transform.basis.z * follow_gap
-		pull = Vector3(behind.x - global_position.x, 0.0, behind.z - global_position.z) * follow_strength
+	if towed_by == null:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		move_and_slide()
+		return
 
+	# The drawbar meets the body here, and the cart swings around it. Chasing a
+	# point behind the body instead made the cart lurch sideways every time
+	# anyone turned, which is what felt like it was hitching onto her back.
+	var hitch := towed_by.global_position + towed_by.global_transform.basis.z * hitch_gap
+	hitch.y = global_position.y
+
+	var to_hitch := Vector3(hitch.x - global_position.x, 0.0, hitch.z - global_position.z)
+	if to_hitch.length() > 0.2:
+		var want := atan2(-to_hitch.x, -to_hitch.z)
+		rotation.y = lerp_angle(rotation.y, want, clampf(turn_rate * delta, 0.0, 1.0))
+
+	var forward := -global_transform.basis.z
+	var desired := hitch - Vector3(forward.x, 0.0, forward.z) * drawbar_length
+	var pull := Vector3(desired.x - global_position.x, 0.0, desired.z - global_position.z) * follow_strength
 	pull = pull.limit_length(max_speed)
+
 	velocity.x = pull.x
 	velocity.z = pull.z
 	move_and_slide()
-
-	# Face the way it is being dragged, so the drawbar points at whoever has it.
-	if pull.length() > 0.4:
-		rotation.y = lerp_angle(rotation.y, atan2(-pull.x, -pull.z), clampf(6.0 * delta, 0.0, 1.0))

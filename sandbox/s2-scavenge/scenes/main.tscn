@@ -312,7 +312,7 @@ position = Vector3(0, 1, 30)
 script = ExtResource("1_player")
 max_floor_angle_deg = 40.0
 sprint_multiplier = 1.7
-hidden_in_first_person = PackedStringArray("Head")
+hidden_in_first_person = PackedStringArray("Head", "Neck")
 
 [node name="Collision" type="CollisionShape3D" parent="Player"]
 position = Vector3(0, 0.85, 0)
@@ -337,11 +337,11 @@ position = Vector3(0, 1.45, 0)
 mesh = SubResource("Mesh_h_neck")
 
 [node name="ArmLeft" type="MeshInstance3D" parent="Player/Shell"]
-position = Vector3(-0.29, 1.2, 0)
+position = Vector3(-0.29, 1.02, 0)
 mesh = SubResource("Mesh_h_arm")
 
 [node name="ArmRight" type="MeshInstance3D" parent="Player/Shell"]
-position = Vector3(0.29, 1.2, 0)
+position = Vector3(0.29, 1.02, 0)
 mesh = SubResource("Mesh_h_arm")
 
 [node name="Head" type="MeshInstance3D" parent="Player/Shell"]

@@ -206,7 +206,15 @@ the finished world. What no headless run can see is pixels. The look of the thin
    that jumps fifteen metres gives it a velocity of a hundred metres a second — and a body standing near it inherits
    that, getting flung thirty metres sideways. A speed cap fixed it, and the cap was needed anyway: an uncapped cart
    tunnels through walls.
-7. **Interaction priority is a promise the prompt makes.** The cart was first parked inside the scrap pile, so "E near
+7. **A hidden mesh casts no shadow.** Amanda's head was hidden in first person because the camera sat inside it,
+   and the result was a headless silhouette on the ground beside her — arms and legs with nothing above them. A mesh
+   can be visible to the shadow pass and invisible to the camera (`SHADOW_CASTING_SETTING_SHADOWS_ONLY`), which is
+   exactly the shape of the problem: hide it from the eye, keep it for the light.
+8. **A cart that chases a point behind you lurches; a cart that swings on a drawbar tows.** The first version moved
+   toward `body + back × 2.6` and yawed toward its own velocity, so any turn made the target jump sideways and the cart
+   snap after it — her words: "it feels really janky... its literally hitching onto their back". Pinning the drawbar's
+   tip to a hitch behind the body and letting the cart pivot on it is both simpler and right.
+9. **Interaction priority is a promise the prompt makes.** The cart was first parked inside the scrap pile, so "E near
    the cart" outranked "E pick up" and stole the pickup; the prompt said *take the tow* while the key took a panel.
    Whichever verb the prompt shows has to be the verb the key runs, in the same order — and the cart belongs parked
    clear of the pile anyway.
@@ -288,6 +296,9 @@ no GUI, and both engines run fully headless, so an agent can drive the whole cha
   fine — it is the point of a text format — but do not expect gda to author art.
 - **A windowed daemon session is a second copy of the game.** If somebody plays it while the daemon is stopped, held
   injected input can make the world look broken. Start it, capture, stop it, and say so when a window will appear.
+- **A first launch after new materials is slow, and it is the pipeline cache, not the scene.** The same project boots
+  in 4.6 s with a warm `.godot` shader cache and half a second of CPU; the cold compile after a batch of new
+  materials is what brings the machine to its knees. If a boot is slow, time it before blaming the level.
 - **A filled slot holds its own ghost first.** `get_child(0)` on an occupied build slot returns the outline mesh, not
   the delivered piece, so anything that goes looking for the piece has to ask which child can do the thing rather than
   trusting an index. This cost a "the tower is complete but dark" failure that every other check passed through.

@@ -47,10 +47,10 @@ extends CharacterBody3D
 ## because the view would otherwise be the inside of a box (D68).
 @export var hide_body_in_first_person: bool = false
 
-## Parts to hide in first person, by name under Shell. A person hides only her
-## head: her chest is hers to look down at, and it now sits low enough under the
-## eye that it reads as a body rather than as a bar across the world. Arms and
-## legs stay, so first person still has hands in it.
+## Parts to hide from the eye in first person, by name under Shell. A person hides
+## her head and her neck — the neck sits five centimetres under the eye and fills
+## the bottom of the frame — and keeps her chest, arms and legs, which is what
+## looking down should show. Hidden parts still cast a shadow.
 @export var hidden_in_first_person: PackedStringArray = PackedStringArray(["Head"])
 
 @export var arm_height: float = 1.2
@@ -106,9 +106,19 @@ func use_view() -> void:
 		shell.visible = not (first_person and hide_body_in_first_person)
 
 		for name in hidden_in_first_person:
-			var part := shell.get_node_or_null(name) as Node3D
-			if part != null:
-				part.visible = not first_person
+			var part := shell.get_node_or_null(name) as MeshInstance3D
+			if part == null:
+				continue
+
+			# Hidden from the eye but still casting: a headless shadow on the
+			# ground is worse than no shadow at all, and a shadow-only mesh
+			# cannot get in the way of the camera.
+			if first_person:
+				part.visible = true
+				part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+			else:
+				part.visible = true
+				part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 
 	_aim_arm()
 	active_camera().make_current()
