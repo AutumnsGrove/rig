@@ -22,6 +22,7 @@ const SAVE_PATH := "user://s2-save.json"
 @onready var rig: Walker = $Rig
 @onready var hud: CanvasLayer = $Hud
 @onready var tower: StaticBody3D = $Tower
+@onready var cart: CharacterBody3D = $Cart
 
 var driven: Walker
 var carried: Node3D = null
@@ -39,11 +40,13 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	hud.set_state(
-		_name_of(driven)
-		+ ("   carrying" if carried != null else "")
-		+ "   tower %d/%d" % [tower.done(), tower.total()]
-	)
+	var state := _name_of(driven)
+	if carried != null:
+		state += "   carrying"
+	if not cart.is_empty():
+		state += "   cart %d/%d" % [cart.load.size(), cart.capacity]
+	state += "   tower %d/%d" % [tower.done(), tower.total()]
+	hud.set_state(state)
 
 	var bits: PackedStringArray = []
 
@@ -54,16 +57,30 @@ func _process(_delta: float) -> void:
 
 	if carried != null:
 		if _tower_in_reach() and tower.can_take(carried):
-			bits.append("E   deliver")
+			bits.append("E   into the tower")
+		elif _cart_in_reach() and not _needs_machine(carried) and not cart.is_full():
+			bits.append("E   onto the cart")
 		else:
 			bits.append("E   put down")
+
+	elif _tower_in_reach() and _cart_in_reach() and not cart.is_empty():
+		bits.append("E   hand the cart over (%d)" % cart.load.size())
+
 	else:
 		var part := _nearest_part()
+
 		if part != null:
-			if part.needs_machine and driven != rig:
+			if _needs_machine(part) and driven != rig:
 				bits.append("too heavy for Amanda — Seth could lift it")
 			else:
 				bits.append("E   pick up")
+		elif _cart_in_reach():
+			if cart.towed_by == driven:
+				bits.append("E   let go of the cart")
+			elif cart.can_pull(driven):
+				bits.append("E   take the tow")
+			else:
+				bits.append("too heavy for Amanda — Seth could pull it")
 
 	hud.set_prompt("     ".join(bits))
 
@@ -84,6 +101,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("wipe"):
 		_wipe()
 		get_tree().reload_current_scene()
+
+
+func _cart_in_reach() -> bool:
+	return driven.global_position.distance_to(cart.global_position) <= build_reach
+
+
+func _needs_machine(what: Node3D) -> bool:
+	return what.get("needs_machine") == true
 
 
 func _tower_in_reach() -> bool:
@@ -116,8 +141,19 @@ func _nearest_part() -> Node3D:
 
 
 func _interact() -> void:
+	# A loaded cart at the tower hands the whole haul over at once. This is the
+	# verb the cart exists for, so nothing outranks it.
+	if carried == null and _tower_in_reach() and _cart_in_reach() and not cart.is_empty():
+		if cart.unload_into(tower) > 0:
+			_save()
+		return
+
 	if carried != null:
 		if _tower_in_reach() and tower.deliver(carried):
+			carried = null
+			driven.carrying = false
+			_save()
+		elif _cart_in_reach() and not _needs_machine(carried) and cart.add(carried):
 			carried = null
 			driven.carrying = false
 			_save()
@@ -126,14 +162,22 @@ func _interact() -> void:
 		return
 
 	var part := _nearest_part()
-	if part == null:
-		return
-	if part.needs_machine and driven != rig:
+
+	if part != null:
+		if part.needs_machine and driven != rig:
+			return
+
+		carried = part
+		part.take(driven.hands)
+		driven.carrying = true
 		return
 
-	carried = part
-	part.take(driven.hands)
-	driven.carrying = true
+	if _cart_in_reach():
+		if cart.towed_by == driven:
+			cart.release()
+		elif cart.can_pull(driven):
+			cart.tow(driven)
+		_save()
 
 
 func _drop() -> void:
@@ -146,8 +190,9 @@ func _drop() -> void:
 
 
 func _switch() -> void:
-	# Nobody climbs into a machine holding a beam.
+	# Nobody climbs into a machine holding a beam, or dragging a cart.
 	_drop()
+	cart.release()
 
 	if driven == player:
 		if player.global_position.distance_to(rig.global_position) > reach:
@@ -226,6 +271,7 @@ func _save() -> void:
 		"driven": "rig" if driven == rig else "player",
 		"player": _pose_of(player),
 		"rig": _pose_of(rig),
+		"cart": cart.state(),
 	}
 
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -247,6 +293,10 @@ func _restore() -> bool:
 		return false
 
 	tower.restore(data.get("delivered", {}), self)
+
+	var saved_cart: Dictionary = data.get("cart", {})
+	cart.restore(saved_cart, self)
+
 	_place(player, data.get("player", []))
 	_place(rig, data.get("rig", []))
 
@@ -255,6 +305,9 @@ func _restore() -> bool:
 		rig.wake()
 		driven = rig
 		hud.track(rig)
+
+	if saved_cart.get("towed", false) and cart.can_pull(driven):
+		cart.tow(driven)
 
 	return true
 

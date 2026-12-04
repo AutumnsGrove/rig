@@ -438,13 +438,16 @@ week instead of a year.
 | D59 | **A contractor above sent her, not the captain.** The job arrives down a chain on the orbital ship; whoever signed it she may never meet | 2026-12-03 |
 | D58 | **The job is recovering a wreck.** An earlier crew's ship or machine went down and she is sent to strip it — salvage's first object, and how she comes to find somebody else's broken suit | 2026-12-03 |
 | D72 | **S2 has one heavy assembly, and the build site is the light tower itself.** The skeleton is already standing; the pieces you deliver clad it, and one prefab section — the only thing Seth is needed for — finishes the frame. Her words: "just one heavy for now, its a testing sandbox anwyays". The tower was already what S2 builds (D66), so a separate build site would have been a second object doing the same job | 2026-12-04 |
+| D74 | **The haul has a cart.** Amanda parks it, loads scrap onto it, and drags it behind her. Past three pieces it is too heavy for her and Seth pulls it, so a full load — five — is one trip he makes. Her reasoning: "it was slow, it didnt feel very good doing it. just felt like i was checking in boxes", and "it jsut feels right if we are pulling in salvaga". Carrying by hand stays (D65); a cart is where a haul goes, not storage. Capacity and hand limit are provisional sandbox numbers | 2026-12-04 |
+| D75 | **Third person is an orbit, not a leash.** The mouse moves where the camera points and the body only turns to face where it is walking, so standing still lets you round the front of either body and walking forward puts the camera behind you again. It was her complaint that "when in third person, you move it around and it always snaps to direclty behind seth/amanda". First person keeps the old rule: there the mouse is the neck (D68 stands) | 2026-12-04 |
 | D73 | **The second voice draft is the working register.** She read both and preferred `voice-02.md` — "i thought it was better overall" — and does not want it refined now: "it doesnt need to be super refined right now - we can do story writing in future." The register is settled enough to write against; polishing the prose waits until the game needs it, and S3 loses its place in the queue to gameplay | 2026-12-04 |
 
 ## Open questions
 
 - ~~**What tells you the suit is needed?**~~ *Part-settled by D56:* the shape of the thing, the machine naming it, and
-  somebody showing you first — not failure. Still open in practice: nothing in S2 has said "that is Seth's job" without
-  being walked into yet.
+  somebody showing you first — not failure. S2 made this concrete: she lifted the heavy assembly as far as "too heavy for
+  Amanda" and still asked "so how do i get it????". The prompt now names Seth, and her read is that a real answer is a
+  gameplay decision rather than a sandbox one — the sandbox only has to not leave the player stuck.
 - **"The suit in that one"** — two Subnautica suits were mentioned. Which one, and what is the second thing?
 - **Quests.** She declined GW2's map-instead-of-a-log, so the story spine is probably conventional — a log, asks, objectives. Not designed.
 - **EVE Online** — is the pull its *scale and player-driven economy*, its *space as a place to be*, or the fact that

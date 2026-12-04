@@ -35,6 +35,10 @@ extends CharacterBody3D
 @export var starts_in_first_person: bool = true
 @export var mouse_sensitivity: float = 0.0022
 
+## Whether this body can haul a cart that a person cannot. It is a property of
+## the machine rather than a rule in the cart, so the scene still decides.
+@export var hauls: bool = false
+
 ## How fast the body swings round to face where it is walking in third person.
 ## First person has no use for it — there the mouse turns the body directly.
 @export var turn_rate: float = 9.0

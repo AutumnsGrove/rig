@@ -1,0 +1,104 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/cart.gd" id="1_cart"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_frame"]
+albedo_color = Color(0.33, 0.27, 0.22, 1)
+metallic = 0.5
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_tyre"]
+albedo_color = Color(0.11, 0.11, 0.12, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="Mesh_bed"]
+material = SubResource("Mat_frame")
+size = Vector3(1.5, 0.1, 2.2)
+
+[sub_resource type="BoxMesh" id="Mesh_rail_long"]
+material = SubResource("Mat_frame")
+size = Vector3(0.06, 0.2, 2.2)
+
+[sub_resource type="BoxMesh" id="Mesh_rail_short"]
+material = SubResource("Mat_frame")
+size = Vector3(1.5, 0.2, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_drawbar"]
+material = SubResource("Mat_frame")
+size = Vector3(0.08, 0.08, 1.4)
+
+[sub_resource type="BoxMesh" id="Mesh_axle"]
+material = SubResource("Mat_frame")
+size = Vector3(1.66, 0.07, 0.07)
+
+[sub_resource type="CylinderMesh" id="Mesh_wheel"]
+material = SubResource("Mat_tyre")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.12
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxShape3D" id="Shape_cart"]
+size = Vector3(1.5, 0.62, 2.2)
+
+[node name="Cart" type="CharacterBody3D"]
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_cart")
+
+[node name="Bed" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.6, 0)
+mesh = SubResource("Mesh_bed")
+
+[node name="RailWest" type="MeshInstance3D" parent="."]
+position = Vector3(-0.72, 0.73, 0)
+mesh = SubResource("Mesh_rail_long")
+
+[node name="RailEast" type="MeshInstance3D" parent="."]
+position = Vector3(0.72, 0.73, 0)
+mesh = SubResource("Mesh_rail_long")
+
+[node name="RailBack" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.73, 1.07)
+mesh = SubResource("Mesh_rail_short")
+
+[node name="RailFront" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.73, -1.07)
+mesh = SubResource("Mesh_rail_short")
+
+[node name="Drawbar" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.5, -1.62)
+mesh = SubResource("Mesh_drawbar")
+
+[node name="AxleFront" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.3, -0.75)
+mesh = SubResource("Mesh_axle")
+
+[node name="AxleBack" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.3, 0.75)
+mesh = SubResource("Mesh_axle")
+
+[node name="WheelNW" type="MeshInstance3D" parent="."]
+position = Vector3(-0.82, 0.3, -0.75)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_wheel")
+
+[node name="WheelNE" type="MeshInstance3D" parent="."]
+position = Vector3(0.82, 0.3, -0.75)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_wheel")
+
+[node name="WheelSW" type="MeshInstance3D" parent="."]
+position = Vector3(-0.82, 0.3, 0.75)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_wheel")
+
+[node name="WheelSE" type="MeshInstance3D" parent="."]
+position = Vector3(0.82, 0.3, 0.75)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_wheel")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.31, 0)
+shape = SubResource("Shape_cart")

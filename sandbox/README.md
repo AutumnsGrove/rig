@@ -138,20 +138,31 @@ godot --path sandbox/s2-scavenge
 ```
 
 **Controls:** WASD, mouse to look, Shift to sprint, Space to jump, **F** in and out of Seth, **V** to change view (D68),
-**E** to take, put down or deliver, **F5** save, **F9** load, **F10** throw the save away and reset, Esc to release the
-cursor.
+**E** to take, load, deliver or take the tow, **F5** save, **F9** load, **F10** throw the save away and reset, Esc to
+release the cursor.
 
-Five hull panels lie in the wreck's field. One prefab head section lies apart from them. One tower stands at the far
-edge of the plateau with six cells in its face — one already patched, five empty — and its top missing.
+Five hull panels lie in the wreck's field. One prefab head section lies apart from them. A cart stands clear of the
+pile. One tower stands at the far edge of the plateau with six cells in its face — one already patched, five empty —
+and its top missing.
 
 | | Amanda | Seth |
 |---|---|---|
 | carries | one panel at a time (D65) | the head, and only the head |
-| carrying costs | 35% of her speed | 35% of its speed |
+| carries how | in her hands, at 35% speed | in its hands, at 35% speed |
+| can drag a cart | up to three panels | any load |
 | gets to the tower by | walking | walking |
 
-A delivered piece snaps into its cell and stops being salvage; the cell's faint outline goes out. The head goes on
-last, and when it does the lamp comes on over 1.4 s and throws a shaft that reads from the hill above.
+**The cart is the point of the loop** (D74). Load it, take the tow, walk; it follows behind. Past three panels it is
+too heavy for her and she has to let go, so a full load of five is Seth's trip — which is the two-body choice showing
+up as labour rather than as a gate.
+
+A delivered piece snaps into its cell and stops being salvage; the cell's faint outline goes out. A loaded cart at the
+tower hands the whole haul over in one press, cell by cell. The head goes on last, and when it does the lamp comes on
+over 1.4 s and throws a shaft that reads from the hill above.
+
+**Third person is an orbit** (D75). The mouse points the camera and the body turns to face where it is walking, so you
+can stand still and walk the camera round to the front of either body. First person is unchanged: the mouse is the
+neck.
 
 `user://s2-save.json` (D67) holds which cell each piece reached, who is being driven and where both bodies stand. It
 autoloads at boot and autosaves on delivery and on quit — so without a reset, the second run is the first run's world.
@@ -164,14 +175,16 @@ autoloads at boot and autosaves on delivery and on quit — so without a reset, 
 | `scripts/part.gd` | A piece of salvage: take it, put it down, lock it in. `needs_machine` is a flag on the part, not a rule in the code |
 | `scripts/section.gd` | The one heavy assembly, and the only thing that knows how "lit" looks |
 | `scripts/tower.gd` | Which cell is next, whether it is complete, what gets saved. The tower owns *when* the light comes on; the head owns *how* |
+| `scripts/cart.gd` | A load, a hand limit and a tow bar. `hauls` is a property of the *body*, so Seth's strength lives in his scene |
+| `scenes/cart.tscn` | Bed, rails, four wheels, drawbar |
 | `scripts/main.gd` | The reach check, the switch, save and load, and a readout that says where you are in metres |
 | `scenes/tower.tscn` | Six cells, one pre-fitted and five ghosted |
 | `tests/playthrough.gd` | A headless walk of the entire loop, 28 checks |
 
-**Verified, and how.** `godot --headless --path . --script res://tests/playthrough.gd` carries and delivers all six
-pieces, checks the tower is dark at five of six and lit at six, walks the plateau with real movement input, saves, frees
-the scene, reloads it and asserts the world came back. What no headless run can see is pixels. The look of the thing is
-her call, and always will be.
+**Verified, and how.** `godot --headless --path . --script res://tests/playthrough.gd` loads three panels by hand,
+checks the tow lets go when the fourth makes it too heavy, saves with a full cart, reloads it, then tows the cart round
+the wreck to the tower with real movement input, hands the haul over, carries the head up, checks the lamp, and reloads
+the finished world. What no headless run can see is pixels. The look of the thing is her call, and always will be.
 
 ### What it taught, in the order it bit
 
@@ -189,6 +202,14 @@ her call, and always will be.
 5. **A straight-line walk test is the wrong test for a diorama.** The wreck blocks the straight line from the field to
    the tower, which is correct behaviour, not a broken level. Measure the closest approach over time and walk a route a
    person would take.
+6. **A towed object with proportional follow will outrun its own physics.** The cart pulls at `7 × distance`, so a target
+   that jumps fifteen metres gives it a velocity of a hundred metres a second — and a body standing near it inherits
+   that, getting flung thirty metres sideways. A speed cap fixed it, and the cap was needed anyway: an uncapped cart
+   tunnels through walls.
+7. **Interaction priority is a promise the prompt makes.** The cart was first parked inside the scrap pile, so "E near
+   the cart" outranked "E pick up" and stole the pickup; the prompt said *take the tow* while the key took a panel.
+   Whichever verb the prompt shows has to be the verb the key runs, in the same order — and the cart belongs parked
+   clear of the pile anyway.
 
 ## Engine and toolchain, as installed on 2026-12-03
 

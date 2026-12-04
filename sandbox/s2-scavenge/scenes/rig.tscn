@@ -51,6 +51,7 @@ jump_velocity = 6.5
 sprint_multiplier = 1.35
 gravity = 20.0
 max_floor_angle_deg = 55.0
+hauls = true
 starts_in_first_person = false
 hide_body_in_first_person = true
 

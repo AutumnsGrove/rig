@@ -1,10 +1,11 @@
-[gd_scene load_steps=39 format=3]
+[gd_scene load_steps=40 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="2_main"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="3_hud"]
 [ext_resource type="PackedScene" path="res://scenes/plate.tscn" id="5_plate"]
 [ext_resource type="PackedScene" path="res://scenes/section.tscn" id="6_section"]
 [ext_resource type="PackedScene" path="res://scenes/tower.tscn" id="7_tower"]
+[ext_resource type="PackedScene" path="res://scenes/cart.tscn" id="8_cart"]
 [ext_resource type="PackedScene" path="res://scenes/rig.tscn" id="4_rig"]
 [ext_resource type="Script" path="res://scripts/walker_3d.gd" id="1_player"]
 
@@ -291,6 +292,9 @@ rotation = Vector3(0, -0.3, 0.05)
 position = Vector3(-8, 14.58, -82.5)
 rotation = Vector3(0, 1.1, 0)
 
+[node name="Cart" parent="." instance=ExtResource("8_cart")]
+position = Vector3(11, 14.4, -80)
+
 [node name="Section" parent="." instance=ExtResource("6_section")]
 position = Vector3(-11, 15.75, -97)
 rotation = Vector3(0, 0.35, 1.5708)
@@ -397,7 +401,7 @@ offset_right = 1268.0
 offset_bottom = 708.0
 theme_override_colors/font_color = Color(0.48, 0.53, 0.62, 1)
 theme_override_font_sizes/font_size = 13
-text = "F5 save   F9 load   F10 reset   V view"
+text = "E take / load   F in-out   V view   F5 save   F9 load   F10 reset"
 
 [node name="Coords" type="Label" parent="Hud"]
 offset_left = 22.0
