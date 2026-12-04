@@ -1,7 +1,7 @@
 {
   "scene": {
     "title": "The woods",
-    "subtitle": "The shed has nothing left in it, so they walk. Neither of them has anywhere to be.",
+    "subtitle": "The shed has nothing left in it tonight. They walk.",
     "source": "docs/samples/voice-05.md"
   },
   "lines": [
@@ -12,351 +12,348 @@
       "id": "wood-01",
       "speaker": "SETH",
       "text": "We are two thousand one hundred metres from the shed door, and it has been thirty-eight minutes. We passed the stream at minute twelve. You looked at it, and kept walking.",
-      "pause": 0.6
+      "pause": 0.5
     },
     {
       "id": "wood-02",
       "speaker": "AMANDA",
       "text": "I wasn't after the stream. I was after not being in there. The cart took the last of the fittings up the hill at six, and afterwards there was just floor. I swept it. Then I thought, if I sit down I'll start counting nails. So. Trees.",
-      "pause": 0.8
-    },
-    {
-      "id": "wood-03",
-      "speaker": "SETH",
-      "text": "Four hundred and twelve nails in that roof, and nine of them are screws. You are also breathing from the top of your chest, and you have been since the second slope. It isn't the cold. You aren't walking fast enough.",
-      "pause": 0.4
-    },
-    {
-      "id": "wood-04",
-      "speaker": "AMANDA",
-      "text": "I'm fine. Where I grew up you went along a corridor, and you always knew how far it was to anywhere. Out here it's uphill and then downhill and I keep wanting someone to tell me how far.",
       "pause": 0.5
     },
     {
-      "id": "wood-05",
+      "id": "wood-03",
+      "speaker": "AMANDA",
+      "text": "You're not going to say anything?",
+      "pause": 0.35
+    },
+    {
+      "id": "wood-04",
       "speaker": "SETH",
-      "text": "I can. Two thousand one hundred and sixty metres. Your right heel has also been landing on its outside edge since the root past the stream. You came down hard on it there and said nothing. It will be sore in the morning, and you will blame the boots.",
+      "text": "You didn't ask me to.",
+      "pause": 0.9
+    },
+    {
+      "id": "wood-05",
+      "speaker": "AMANDA",
+      "text": "I'm fine. Where I grew up you went along a corridor, and you always knew how far it was to anywhere. Out here it's uphill and then downhill, and I keep wanting someone to tell me how far.",
       "pause": 0.4
     },
     {
       "id": "wood-06",
-      "speaker": "AMANDA",
-      "text": "It is the boots. They came with the contract, a size too big, and I've stuffed the toes with a sock. I want to ask you something, and I've spent a mile working out how, so I'm coming at it sideways. The plate on your shoulder, the scraped one. Do you remember it being scraped?",
-      "pause": 0.6
+      "speaker": "SETH",
+      "text": "Two thousand one hundred and sixty metres. That's the whole of it from here.",
+      "pause": 0.8
+    },
+    {
+      "beat": "Neither of them says anything for a while. Wet leaves, and under them the slow, round sound of the suit's weight."
     },
     {
       "id": "wood-07",
-      "speaker": "SETH",
-      "text": "Yes. Twenty seconds, with a flat bar, from the left. I was awake for it.",
-      "pause": 1.2
+      "speaker": "AMANDA",
+      "text": "The plate on your shoulder. The scraped one. Do you remember it being scraped?",
+      "pause": 0.4
     },
     {
       "id": "wood-08",
-      "speaker": "AMANDA",
-      "text": "That's the question I asked, isn't it. Fair. Let me do it properly. What was on it? What did it say?",
-      "pause": 0.6
+      "speaker": "SETH",
+      "text": "Yes. Twenty seconds, with a flat bar, from the left. I was awake for it.",
+      "pause": 0.4
     },
     {
       "id": "wood-09",
-      "speaker": "SETH",
-      "text": "Two lines. The top one was a number, stamped in when I was built, forty characters long. It would sound to you like a part number, because it is one. Under it was a word, painted on later by the people who used me last.",
+      "speaker": "AMANDA",
+      "text": "That's the question I asked, isn't it. Fair. Let me do it properly. What was on it? What did it say?",
       "pause": 0.4
     },
     {
       "id": "wood-10",
-      "speaker": "AMANDA",
-      "text": "You gave me the number and not the word. I noticed that. No. Don't. I'm not asking for it. I only want to know whether it was yours.",
-      "pause": 0.6
+      "speaker": "SETH",
+      "text": "Two lines. The top one was a number, stamped in when I was built, forty characters long. It would sound to you like a part number, because it is one. Under it was a word, painted on later by the people who used me last.",
+      "pause": 0.45
     },
     {
       "id": "wood-11",
+      "speaker": "AMANDA",
+      "text": "You gave me the number and not the word. I noticed that. No. Don't. I'm not asking for it. I only want to know whether it was yours.",
+      "pause": 0.4
+    },
+    {
+      "id": "wood-12",
       "speaker": "SETH",
       "text": "It was used for four years and two months and some days, to get my attention and give me instructions. I answered to it every time. It was never mine. The number wasn't mine either, but nobody ever said that one to me.",
       "pause": 0.4
     },
     {
-      "id": "wood-12",
+      "id": "wood-13",
       "speaker": "AMANDA",
       "text": "Right. That's what I thought. Look, I'm not asking you to pick anything. You said in the shed you'd like a different name, and I haven't stopped thinking about it, and I've got nothing. I'd get it wrong. So if it was nobody's yet, if it wasn't up to me, what would you want it to be like? Not what. Like.",
-      "pause": 1.0
+      "pause": 0.4
     },
     {
-      "id": "wood-13",
+      "id": "wood-14",
       "speaker": "SETH",
       "text": "One or two syllables. A hard sound at the front, so I can tell over a grinder that it's meant for me. Nothing that has ever been painted on a hull, because there are enough of those. And nothing you would feel you had to be careful with. That's the whole list. It isn't a name, and I know the difference.",
       "pause": 0.4
     },
     {
-      "id": "wood-14",
+      "id": "wood-15",
       "speaker": "AMANDA",
       "text": "That's more than I thought you'd have. I thought you'd say anything was fine.",
-      "pause": 0.6
-    },
-    {
-      "id": "wood-15",
-      "speaker": "SETH",
-      "text": "It isn't fine.",
-      "pause": 1.5
-    },
-    {
-      "beat": "A long slope. Wet leaves, and under them the slow, round sound of the suit's weight. Neither of them says anything for a while."
+      "pause": 0.4
     },
     {
       "id": "wood-16",
-      "speaker": "AMANDA",
-      "text": "What is that noise? Up there, the clicking. I've been listening to it for ten minutes and thinking something was following us.",
-      "pause": 0.5
+      "speaker": "SETH",
+      "text": "It isn't fine.",
+      "pause": 0.9
+    },
+    {
+      "beat": "A long slope. Neither of them has spoken for a hundred metres."
     },
     {
       "id": "wood-17",
-      "speaker": "SETH",
-      "text": "Rain dropping from leaf to leaf. About one drop in six reaches the ground. Nothing is following us. It would have shown itself at the stream.",
+      "speaker": "AMANDA",
+      "text": "What is that noise? Up there, the clicking. I've been listening to it for ten minutes and thinking something was following us.",
       "pause": 0.4
     },
     {
       "id": "wood-18",
-      "speaker": "AMANDA",
-      "text": "Then I owe you one. You've given me a flat bar and a list, so I should put something in. Ask me anything, before I think better of it.",
-      "pause": 0.6
+      "speaker": "SETH",
+      "text": "Rain dropping from leaf to leaf. About one drop in six reaches the ground. Nothing is following us.",
+      "pause": 0.5
     },
     {
       "id": "wood-19",
-      "speaker": "SETH",
-      "text": "What does the contract pay, over the whole term?",
-      "pause": 0.8
+      "speaker": "AMANDA",
+      "text": "Then I owe you one. You've given me a flat bar and a list, so I should put something in. Ask me anything, before I think better of it.",
+      "pause": 0.5
     },
     {
       "id": "wood-20",
-      "speaker": "AMANDA",
-      "text": "Eighteen thousand, if all of it gets up the hill, and it will. That's what I told the captain, and the woman at the desk, and the bunk above mine every night on the way here.",
-      "pause": 0.5
+      "speaker": "SETH",
+      "text": "What does the contract pay, over the whole term?",
+      "pause": 0.4
     },
     {
       "id": "wood-21",
-      "speaker": "SETH",
-      "text": "Hole behind the birch on your left, under the leaves, about knee deep. Keep right of it.",
-      "pause": 0.5
+      "speaker": "AMANDA",
+      "text": "Eighteen thousand, if all of it gets up the hill, and it will. That's what I told the captain, and the woman at the desk, and the bunk above mine every night on the way here.",
+      "pause": 0.45
     },
     {
       "id": "wood-22",
       "speaker": "AMANDA",
-      "text": "Thanks. Eighteen thousand, eighteen thousand, like I was practising a name. Because if the answer's money, nobody asks a second question, and I didn't have an answer to the second one.",
-      "pause": 0.8
+      "text": "Eighteen thousand, eighteen thousand, like I was practising a name. Because if the answer's money, nobody asks a second question, and I didn't have an answer to the second one.",
+      "pause": 0.6
     },
     {
       "id": "wood-23",
       "speaker": "SETH",
-      "text": "Your stride is ten centimetres shorter than it was at the stream. I'm not telling you to hurry. I'm telling you it changed at the number.",
-      "pause": 0.6
+      "text": "I'm asking.",
+      "pause": 0.9
     },
     {
       "id": "wood-24",
       "speaker": "AMANDA",
-      "text": "Yeah. That'll be the second question. I was born on a small ship, a ship of strays, kids and old people, and a captain nobody ever hired. One year it wasn't worth running, so they scrapped it. I watched from a dock window with my hands on the glass. You could read its name across the front, in letters taller than I was.",
-      "pause": 0.8
+      "text": "I know. I was born on a small ship. A ship of strays, kids and old people, and a captain nobody ever hired. One year it wasn't worth running, so they scrapped it.",
+      "pause": 0.6
     },
     {
       "id": "wood-25",
       "speaker": "SETH",
-      "text": "Which way did they cut it, the front first or the back?",
+      "text": "When?",
       "pause": 0.4
     },
     {
       "id": "wood-26",
       "speaker": "AMANDA",
-      "text": "Back to front. And all I could think, the whole three hours, was that I don't know how that's done. I don't know what order you go in.",
-      "pause": 0.6
+      "text": "I was fifteen. I watched from a dock window with my hands on the glass. You could read its name across the front, in letters taller than I was.",
+      "pause": 0.5
     },
     {
       "id": "wood-27",
       "speaker": "SETH",
-      "text": "Stern first, then. The drive goes in the first hour, because it's the heaviest part and the only part anyone pays for. After that the spine, and the ribs from the back forward, so the frame carries itself to the last cut. For a ship that size it's forty-one steps. I have never held a cutter. You have been holding one for weeks.",
-      "pause": 0.8
+      "text": "Which way did they cut it, the front first or the back?",
+      "pause": 0.4
     },
     {
       "id": "wood-28",
       "speaker": "AMANDA",
-      "text": "Stern first. So when the contract came down, I thought, there. I'll find out how it's done. That's what the eighteen thousand was. A reason to be the one holding the cutter. And I wasn't going to say any of it. I had a sentence ready all the way down from orbit, it was the money, and you asked me one small question and I handed you everything.",
-      "pause": 1.0
+      "text": "Back to front. And all I could think, the whole three hours, was that I don't know how that's done. I don't know what order you go in.",
+      "pause": 0.5
     },
     {
       "id": "wood-29",
       "speaker": "SETH",
-      "text": "It took ninety-four seconds. You said it quickly, and your breathing is better than it was at the stream.",
+      "text": "Stern first. The drive goes in the first hour, because it's the heaviest part and the only part anyone pays for. After that the spine, and the ribs from the back forward, so the frame carries itself to the last cut. For a ship that size it's forty-one steps. I have never held a cutter. You have been holding one for weeks.",
       "pause": 0.6
     },
     {
       "id": "wood-30",
       "speaker": "AMANDA",
-      "text": "It is, a bit. I want to say it wasn't a bad place, by the way. The ship. Everyone asks, like I'm hiding something, and it wasn't.",
+      "text": "Stern first. So when the contract came down, I thought, there. I'll find out how it's done. That's what the eighteen thousand was. A reason to be the one holding the cutter. I wasn't going to tell you that.",
       "pause": 0.6
     },
     {
       "id": "wood-31",
       "speaker": "SETH",
-      "text": "Then tell me what it was, if it wasn't that. I would like to have it right.",
+      "text": "It's a good reason.",
       "pause": 0.5
     },
     {
       "id": "wood-32",
       "speaker": "AMANDA",
-      "text": "Loud and warm. The lamps were on timers, so nobody slept in the dark.",
-      "pause": 0.4
+      "text": "It's not a reason. It's an excuse that pays.",
+      "pause": 0.5
     },
     {
       "id": "wood-33",
       "speaker": "SETH",
-      "text": "Low branch, left, at head height.",
-      "pause": 0.4
+      "text": "It can be both.",
+      "pause": 0.8
     },
     {
       "id": "wood-34",
       "speaker": "AMANDA",
-      "text": "I see it. The captain walked the length of the ship every night in wet boots, and you could hear her from every bunk.",
-      "pause": 0.6
+      "text": "I want to say it wasn't a bad place. The ship. Everyone asks like I'm hiding something, and it wasn't bad.",
+      "pause": 0.5
     },
     {
       "id": "wood-35",
       "speaker": "SETH",
-      "text": "What was she checking for, when she walked it?",
-      "pause": 0.4
+      "text": "Then tell me what it was. I would like to have it right.",
+      "pause": 0.6
     },
     {
       "id": "wood-36",
       "speaker": "AMANDA",
-      "text": "Everyone. She'd stop at the end of the corridor and count us by our breathing, and I used to lie awake and breathe a bit louder so she'd get the right number. The ship was never quiet enough for her to get it wrong.",
-      "pause": 0.8
+      "text": "Loud and warm. The lamps were on timers, so nobody slept in the dark.",
+      "pause": 1.0
     },
     {
       "id": "wood-37",
-      "speaker": "SETH",
-      "text": "Three.",
-      "pause": 1.2
+      "speaker": "AMANDA",
+      "text": "The captain walked the length of the ship every night in wet boots, and you could hear her from every bunk. I used to fix the lamps when the timers drifted. Most weeks. The timers were older than I was.",
+      "pause": 0.5
     },
     {
       "id": "wood-38",
-      "speaker": "AMANDA",
-      "text": "Three what?",
+      "speaker": "SETH",
+      "text": "What did she check for, when she walked it?",
       "pause": 0.5
     },
     {
       "id": "wood-39",
-      "speaker": "SETH",
-      "text": "The ship. You have said it three times. I'm not asking you anything.",
-      "pause": 0.6
+      "speaker": "AMANDA",
+      "text": "Everyone. She'd stop at the end of the corridor and count us by our breathing. I used to lie awake and breathe a bit louder so she'd get the right number. The ship was never quiet enough for her to get it wrong.",
+      "pause": 0.8
     },
     {
       "id": "wood-40",
-      "speaker": "AMANDA",
-      "text": "You're counting that.",
-      "pause": 1.2
+      "speaker": "SETH",
+      "text": "You haven't said its name.",
+      "pause": 0.6
     },
     {
       "id": "wood-41",
-      "speaker": "SETH",
-      "text": "Yes.",
-      "pause": 0.6
+      "speaker": "AMANDA",
+      "text": "No.",
+      "pause": 0.4
     },
     {
       "id": "wood-42",
-      "speaker": "AMANDA",
-      "text": "Don't.",
-      "pause": 1.5
+      "speaker": "SETH",
+      "text": "I'm not asking for it.",
+      "pause": 1.2
+    },
+    {
+      "beat": "The rain keeps up its clicking in the leaves. Neither of them slows down."
     },
     {
       "id": "wood-43",
-      "speaker": "SETH",
-      "text": "I can't leave a question unanswered. I can leave one unasked. I'm leaving this one.",
-      "pause": 0.8
-    },
-    {
-      "beat": "They walk. The rain keeps up its clicking in the leaves."
+      "speaker": "AMANDA",
+      "text": "Then I'll ask you one, and you can't dodge it. Is there something you haven't told me? About the people who had you.",
+      "pause": 0.5
     },
     {
       "id": "wood-44",
-      "speaker": "AMANDA",
-      "text": "Then I'll ask you one, and you can't dodge it. Is there something you haven't told me? About the people who had you.",
-      "pause": 0.8
-    },
-    {
-      "id": "wood-45",
       "speaker": "SETH",
       "text": "Yes.",
-      "pause": 1.5
-    },
-    {
-      "id": "wood-46",
-      "speaker": "AMANDA",
-      "text": "Is it bad? Is it something that changes what we're doing here?",
       "pause": 0.6
     },
     {
-      "id": "wood-47",
+      "id": "wood-45",
+      "speaker": "AMANDA",
+      "text": "Is it bad? Is it something that changes what we're doing here?",
+      "pause": 0.5
+    },
+    {
+      "id": "wood-46",
       "speaker": "SETH",
       "text": "I don't know yet where it fits. I have been working on that since you woke me, which is eleven days. I would rather say so than guess.",
-      "pause": 0.8
+      "pause": 0.5
+    },
+    {
+      "id": "wood-47",
+      "speaker": "AMANDA",
+      "text": "I'm not going to ask what. I wanted to hear you say yes, instead of working it out from how long you take to answer.",
+      "pause": 0.5
     },
     {
       "id": "wood-48",
-      "speaker": "AMANDA",
-      "text": "I'm not going to ask what. I wanted to hear you say yes, instead of working it out from how long you take to answer.",
-      "pause": 0.8
+      "speaker": "SETH",
+      "text": "That was a good question. A yes is the part I'm certain of, and you were owed it.",
+      "pause": 1.0
+    },
+    {
+      "beat": "The trees thin. Ahead and below, between the trunks, there is a small square of yellow again."
     },
     {
       "id": "wood-49",
-      "speaker": "SETH",
-      "text": "That was a good question. A yes is the part I'm certain of, and you were owed it.",
-      "pause": 0.8
-    },
-    {
-      "beat": "The trees thin. Ahead and below, between the trunks, there is a small yellow square again."
-    },
-    {
-      "id": "wood-50",
       "speaker": "AMANDA",
       "text": "Is that the lamp? We've come all the way round.",
       "pause": 0.5
     },
     {
-      "id": "wood-51",
+      "id": "wood-50",
       "speaker": "SETH",
-      "text": "We are three hundred metres from the shed. Every fork since the stream, you took to the right, and the path has curved the whole way.",
+      "text": "Three hundred metres. The path has curved the whole way.",
       "pause": 0.5
     },
     {
-      "id": "wood-52",
+      "id": "wood-51",
       "speaker": "AMANDA",
       "text": "I didn't decide that. I didn't decide anything, I just kept going wherever it let me.",
       "pause": 0.5
     },
     {
-      "id": "wood-53",
+      "id": "wood-52",
       "speaker": "SETH",
-      "text": "Right is the downhill side, and it's easier on the heel. Your foot decided it.",
-      "pause": 0.5
-    },
-    {
-      "id": "wood-54",
-      "speaker": "AMANDA",
-      "text": "I didn't want to go in. I only wanted to see it from outside, with the light on.",
+      "text": "The path does that.",
       "pause": 0.8
     },
     {
-      "id": "wood-55",
+      "id": "wood-53",
+      "speaker": "AMANDA",
+      "text": "I didn't want to go in. I only wanted to see it from outside, with the light on.",
+      "pause": 0.6
+    },
+    {
+      "id": "wood-54",
       "speaker": "SETH",
-      "text": "The path forks ahead. Left is the shed, three hundred metres. Right goes back by the stream and is eleven hundred. You looked at that water for four seconds at minute twelve, and you didn't stop.",
+      "text": "It forks ahead. Left is the shed, three hundred metres. Right goes back by the stream and is eleven hundred.",
+      "pause": 0.6
+    },
+    {
+      "id": "wood-55",
+      "speaker": "AMANDA",
+      "text": "Right, then.",
       "pause": 0.8
     },
     {
       "id": "wood-56",
-      "speaker": "AMANDA",
-      "text": "Right, then.",
-      "pause": 1.0
-    },
-    {
-      "id": "wood-57",
       "speaker": "SETH",
-      "text": "Right. There's a root in four paces. Land on the inside of the foot.",
+      "text": "Right.",
       "pause": 1.5
     },
     {

@@ -2,8 +2,8 @@
 	"note": "The engine is a choice per speaker. Kokoro's voices are the good ones; Piper is kept because it was the cheap first pass and its models are already local.",
 	"AMANDA": {
 		"engine": "kokoro",
-		"voice": "bf_lily",
-		"lang": "en-gb",
+		"voice": "af_nova",
+		"lang": "en-us",
 		"speed": 1.0
 	},
 	"SETH": {
