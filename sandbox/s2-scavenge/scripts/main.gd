@@ -32,7 +32,8 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	hud.set_state("IN THE RIG" if driven == rig else "ON FOOT")
+	# Working names, not canon (D70): Amanda on foot, Seth in the machine.
+	hud.set_state("SETH" if driven == rig else "AMANDA")
 
 	if driven == rig:
 		hud.set_prompt("F   step out")
