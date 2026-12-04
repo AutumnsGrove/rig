@@ -7,6 +7,11 @@ extends CharacterBody3D
 @export var jump_velocity: float = 4.5
 @export var gravity: float = 18.0
 
+## Held sprint multiplies the walk. 1.0 means this body cannot sprint at all,
+## which is the honest answer for several tonnes of industrial hardware: it has
+## one speed, and it is that speed. The body is 1.7.
+@export var sprint_multiplier: float = 1.0
+
 ## False while nobody is at the controls. Gravity still applies, so a parked
 ## machine settles onto the ground instead of hanging where it was left.
 var driven := false
@@ -29,8 +34,14 @@ func _physics_process(delta: float) -> void:
 	# "Forward" is -Z in Godot, and get_vector's y is negative for the forward
 	# action, so this lands on the right axis without a sign to remember.
 	var direction := (transform.basis * Vector3(input.x, 0.0, input.y)).normalized()
-	velocity.x = direction.x * speed
-	velocity.z = direction.z * speed
+
+	# Sprint is a held state, not a verb, so it is polled rather than queued.
+	var moving := speed
+	if Input.is_action_pressed("sprint"):
+		moving *= sprint_multiplier
+
+	velocity.x = direction.x * moving
+	velocity.z = direction.z * moving
 
 	move_and_slide()
 
