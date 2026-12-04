@@ -4,7 +4,7 @@
     "godot": {
       "command": "~/.local/bin/gda-mcp",
       "env": {
-        "GDA_PROJECT": "/Users/autumn/Documents/Projects/rig/sandbox/s0-rehearsal",
+        "GDA_PROJECT": "/Users/autumn/Documents/Projects/rig/sandbox/s1-two-modes",
         "GDA_GODOT": "/opt/homebrew/bin/godot"
       },
       "exposure": "deferred",

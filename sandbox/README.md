@@ -7,7 +7,7 @@ Throwaway projects. **Nothing here is the game.** Each one exists to teach one t
 | Directory | What it teaches | Status |
 |---|---|---|
 | `s0-rehearsal/` | The engine and the agent workflow: scenes, scripts, signals, input, physics, UI, headless validation, export | **done** — built, played, exported |
-| `s1-two-modes/` | Two modes, one hill — the thesis in its smallest form | not started |
+| `s1-two-modes/` | Two modes, one hill — the thesis in its smallest form | **in progress** — grey ground, first person on foot |
 | `s2-scavenge/` | Gathering, inventory, carrying, one automatable machine | not started |
 | `s3-voice/` | Dialogue, TTS generation, subtitles, the suit's limits | not started |
 
