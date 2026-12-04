@@ -1,0 +1,58 @@
+extends CharacterBody3D
+## Anything you can drive: gravity, a walk, a jump, and the difference between
+## being driven and being parked. The camera is the subclass's problem, because
+## first person and third person are not the same animal.
+
+@export var speed: float = 4.5
+@export var jump_velocity: float = 4.5
+@export var gravity: float = 18.0
+
+## False while nobody is at the controls. Gravity still applies, so a parked
+## machine settles onto the ground instead of hanging where it was left.
+var driven := false
+
+var _jump_queued := false
+
+
+func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		velocity.y -= gravity * delta
+
+	if _jump_queued and driven and is_on_floor():
+		velocity.y = jump_velocity
+	_jump_queued = false
+
+	var input := Vector2.ZERO
+	if driven:
+		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+
+	# "Forward" is -Z in Godot, and get_vector's y is negative for the forward
+	# action, so this lands on the right axis without a sign to remember.
+	var direction := (transform.basis * Vector3(input.x, 0.0, input.y)).normalized()
+	velocity.x = direction.x * speed
+	velocity.z = direction.z * speed
+
+	move_and_slide()
+
+
+## A jump is a verb, so it arrives as an event and is consumed on the next
+## physics tick. Polling `is_action_just_pressed` reads more naturally and is
+## untestable: an injected press never produces an edge (the S0 lesson).
+func queue_jump() -> void:
+	_jump_queued = true
+
+
+func wake() -> void:
+	driven = true
+	velocity = Vector3.ZERO
+	show()
+	set_physics_process(true)
+
+
+## `in_world` true leaves it standing as scenery and lets it settle; false means
+## it is not there at all, because somebody is inside it.
+func park(in_world: bool) -> void:
+	driven = false
+	velocity = Vector3.ZERO
+	visible = in_world
+	set_physics_process(in_world)
