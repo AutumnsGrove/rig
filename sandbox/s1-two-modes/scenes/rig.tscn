@@ -49,6 +49,7 @@ script = ExtResource("1_rig")
 speed = 3.0
 jump_velocity = 6.5
 gravity = 20.0
+max_floor_angle_deg = 55.0
 
 [node name="Legs" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.75, 0)

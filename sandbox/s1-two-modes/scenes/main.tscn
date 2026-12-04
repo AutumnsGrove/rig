@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene load_steps=33 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="2_main"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="3_hud"]
@@ -74,6 +74,20 @@ size = Vector3(40, 20, 30)
 [sub_resource type="BoxMesh" id="Mesh_plateau"]
 material = SubResource("Mat_hill")
 size = Vector3(40, 20, 30)
+
+[sub_resource type="BoxShape3D" id="Shape_steep"]
+size = Vector3(24, 1, 14)
+
+[sub_resource type="BoxMesh" id="Mesh_steep"]
+material = SubResource("Mat_hill")
+size = Vector3(24, 1, 14)
+
+[sub_resource type="BoxShape3D" id="Shape_summit"]
+size = Vector3(24, 12, 14)
+
+[sub_resource type="BoxMesh" id="Mesh_summit"]
+material = SubResource("Mat_hill")
+size = Vector3(24, 12, 14)
 
 [sub_resource type="BoxShape3D" id="Shape_hull"]
 size = Vector3(10, 4, 6)
@@ -174,6 +188,25 @@ mesh = SubResource("Mesh_plateau")
 [node name="Collision" type="CollisionShape3D" parent="Plateau"]
 shape = SubResource("Shape_plateau")
 
+[node name="Steep" type="StaticBody3D" parent="."]
+position = Vector3(0, 19.44, -113.08)
+rotation = Vector3(0.8727, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Steep"]
+mesh = SubResource("Mesh_steep")
+
+[node name="Collision" type="CollisionShape3D" parent="Steep"]
+shape = SubResource("Shape_steep")
+
+[node name="Summit" type="StaticBody3D" parent="."]
+position = Vector3(0, 19.12, -124.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Summit"]
+mesh = SubResource("Mesh_summit")
+
+[node name="Collision" type="CollisionShape3D" parent="Summit"]
+shape = SubResource("Shape_summit")
+
 [node name="Wreck" type="StaticBody3D" parent="."]
 
 [node name="Hull" type="MeshInstance3D" parent="Wreck"]
@@ -214,6 +247,7 @@ collision_layer = 2
 collision_mask = 1
 position = Vector3(0, 1, 30)
 script = ExtResource("1_player")
+max_floor_angle_deg = 40.0
 sprint_multiplier = 1.7
 
 [node name="Collision" type="CollisionShape3D" parent="Player"]

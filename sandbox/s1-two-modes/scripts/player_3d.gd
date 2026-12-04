@@ -9,6 +9,7 @@ extends "res://scripts/walker_3d.gd"
 
 
 func _ready() -> void:
+	super()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 

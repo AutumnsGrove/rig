@@ -7,6 +7,11 @@ extends CharacterBody3D
 @export var jump_velocity: float = 4.5
 @export var gravity: float = 18.0
 
+## The steepest slope this body can stand on. Anything steeper is a wall to it,
+## which is the whole mechanism behind "the terrain decides" (D11): the hill is
+## the same hill, and what changes is what the legs can hold onto.
+@export var max_floor_angle_deg: float = 45.0
+
 ## Held sprint multiplies the walk. 1.0 means this body cannot sprint at all,
 ## which is the honest answer for several tonnes of industrial hardware: it has
 ## one speed, and it is that speed. The body is 1.7.
@@ -17,6 +22,10 @@ extends CharacterBody3D
 var driven := false
 
 var _jump_queued := false
+
+
+func _ready() -> void:
+	floor_max_angle = deg_to_rad(max_floor_angle_deg)
 
 
 func _physics_process(delta: float) -> void:
