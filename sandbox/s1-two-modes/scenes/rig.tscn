@@ -48,6 +48,7 @@ collision_mask = 1
 script = ExtResource("1_rig")
 speed = 3.0
 jump_velocity = 6.5
+sprint_multiplier = 1.35
 gravity = 20.0
 max_floor_angle_deg = 55.0
 

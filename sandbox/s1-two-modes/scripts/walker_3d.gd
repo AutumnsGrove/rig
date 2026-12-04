@@ -12,9 +12,10 @@ extends CharacterBody3D
 ## the same hill, and what changes is what the legs can hold onto.
 @export var max_floor_angle_deg: float = 45.0
 
-## Held sprint multiplies the walk. 1.0 means this body cannot sprint at all,
-## which is the honest answer for several tonnes of industrial hardware: it has
-## one speed, and it is that speed. The body is 1.7.
+## Held sprint multiplies the walk. A person goes to 1.7; the rig goes to 1.35,
+## which is 4.05 m/s - a lumbering run rather than a sprint. Her note: BT could
+## sprint, and a machine that cannot move faster when it decides to reads as
+## broken rather than as heavy.
 @export var sprint_multiplier: float = 1.0
 
 ## False while nobody is at the controls. Gravity still applies, so a parked
