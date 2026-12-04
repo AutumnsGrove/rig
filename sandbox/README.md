@@ -9,7 +9,7 @@ Throwaway projects. **Nothing here is the game.** Each one exists to teach one t
 | `s0-rehearsal/` | The engine and the agent workflow: scenes, scripts, signals, input, physics, UI, headless validation, export | **done** — built, played, exported |
 | `s1-two-modes/` | Two modes, one hill — the thesis in its smallest form | **done** — playable, and merged |
 | `s2-scavenge/` | Gathering, carrying, building one machine, saving | **done** — built, played, and called finished by her |
-| `s3-voice/` | The look and the voice: pixel-art assets, dialogue, TTS, subtitles | not started — planned in [`../docs/S3.md`](../docs/S3.md) |
+| `s3-look-and-voice/` | The look and the voice: pixel-art assets, dialogue, TTS, subtitles | **in progress** — twelve lines rendered with two local voices; no room yet |
 
 Then the first build (D34) — one hillside, one hazard, one suit-only obstacle — which is *not* a sandbox and lives
 somewhere else.
@@ -241,6 +241,26 @@ It got there by being played and disliked in specifics, which is the whole point
    the cart" outranked "E pick up" and stole the pickup; the prompt said *take the tow* while the key took a panel.
    Whichever verb the prompt shows has to be the verb the key runs, in the same order — and the cart belongs parked
    clear of the pile anyway.
+
+## S3 — the look and the voice, in progress
+
+Planned in [`../docs/S3.md`](../docs/S3.md). The room does not exist yet; the voice pipeline does.
+
+```bash
+# render every line, from lines.json, with the local voices
+uv run sandbox/s3-look-and-voice/tools/generate.py
+
+# build one file you can listen to: raw, and with the suit treated
+sandbox/s3-look-and-voice/tools/scene.sh
+open sandbox/s3-look-and-voice/audio/scene-shed-suit.wav
+```
+
+`lines.json` is the only hand-written input: id, speaker, text. `generate.py` writes one WAV per line plus
+`manifest.json` with each line's duration, which is all the game will ever read — so the voice can be swapped for a
+cloud one later without touching the game. Generated audio is gitignored; the text and the tooling are not.
+
+Voice models live **outside the repo** (`~/.local/share/rig/voices/`, plus Amanda's in `Projects/her-go`), because a
+public repo is the wrong home for 60 MB of weights. Absolute paths are in `voices.json` and only work on this machine.
 
 ## Engine and toolchain, as installed on 2026-12-03
 

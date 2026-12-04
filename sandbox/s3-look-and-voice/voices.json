@@ -1,0 +1,11 @@
+{
+	"note": "Piper models. Paths are this machine's; a throwaway sandbox may be absolute. AMANDA uses the voice Autumn already has in her-go.",
+	"AMANDA": {
+		"model": "/Users/autumn/Documents/Projects/her-go/scripts/piper-voices/en_GB-southern_english_female-low.onnx",
+		"length_scale": 1.02
+	},
+	"IT": {
+		"model": "/Users/autumn/.local/share/rig/voices/en_GB-northern_english_male-medium.onnx",
+		"length_scale": 1.08
+	}
+}

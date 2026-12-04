@@ -1,0 +1,17 @@
+{
+  "note": "Shed scene from docs/samples/voice-02.md. The first cheap render: does the register survive being spoken?",
+  "lines": [
+    { "id": "shed-01", "speaker": "AMANDA", "text": "Right. Let's see what killed you." },
+    { "id": "shed-02", "speaker": "AMANDA", "text": "There. That's what killed you." },
+    { "id": "shed-03", "speaker": "IT", "text": "Cold." },
+    { "id": "shed-04", "speaker": "IT", "text": "It's cold." },
+    { "id": "shed-05", "speaker": "AMANDA", "text": "You've been off a while. The seals went." },
+    { "id": "shed-06", "speaker": "IT", "text": "How long." },
+    { "id": "shed-07", "speaker": "AMANDA", "text": "I don't know. Long." },
+    { "id": "shed-08", "speaker": "IT", "text": "You're not the one who was here." },
+    { "id": "shed-09", "speaker": "AMANDA", "text": "No." },
+    { "id": "shed-10", "speaker": "IT", "text": "What should I call you?" },
+    { "id": "shed-11", "speaker": "AMANDA", "text": "That's the first thing you ask?" },
+    { "id": "shed-12", "speaker": "IT", "text": "It's the thing I don't know." }
+  ]
+}
