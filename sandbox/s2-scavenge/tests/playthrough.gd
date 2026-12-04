@@ -85,7 +85,9 @@ func _run() -> void:
 	var cart_start := cart.global_position
 	var first := await _walk_to(main, Vector3(13, 14.4, -86), 6.0)
 	check("the machine can get round the wreck with a cart", first < 4.0)
-	var second := await _walk_to(main, tower.global_position + Vector3(0, 0, 4.5), 6.0)
+	# Walk to the tower itself, not the edge of its reach: stopping on the
+	# boundary made the unload pass or fail on a few centimetres of drift.
+	var second := await _walk_to(main, tower.global_position + Vector3(0, 0, 3.4), 6.0)
 	check("it can reach the tower with the cart", second < 4.0)
 	check("the cart came with it", cart.global_position.distance_to(cart_start) > 8.0)
 

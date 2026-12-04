@@ -43,7 +43,7 @@ rings = 1
 size = Vector3(1.5, 0.62, 2.2)
 
 [node name="Cart" type="CharacterBody3D"]
-collision_layer = 1
+collision_layer = 4
 collision_mask = 1
 script = ExtResource("1_cart")
 

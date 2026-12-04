@@ -7,6 +7,12 @@ extends CharacterBody3D
 ## point behind whoever holds the drawbar, and it lands wherever it lands. That
 ## is enough to feel like hauling and cheap enough to throw away with the rest of
 ## the sandbox.
+##
+## It lives on its own collision layer, which nothing collides with, while still
+## colliding with the world itself. The bodies walk through the cart. That is
+## deliberate: a cart solid enough to stand on is also a cart that pins the body
+## towing it against a wall, and a body pinned inside a cart is a body whose
+## spring arm has nowhere to go but into its own head.
 
 @export var capacity: int = 5
 

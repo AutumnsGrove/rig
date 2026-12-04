@@ -201,7 +201,8 @@ the finished world. What no headless run can see is pixels. The look of the thin
    empty cells a grammar — you can see what finished looks like before you finish it.
 5. **A straight-line walk test is the wrong test for a diorama.** The wreck blocks the straight line from the field to
    the tower, which is correct behaviour, not a broken level. Measure the closest approach over time and walk a route a
-   person would take.
+   person would take — and stop on arrival, or the helper reports the best moment of an overshoot thirty metres past the
+   target.
 6. **A towed object with proportional follow will outrun its own physics.** The cart pulls at `7 × distance`, so a target
    that jumps fifteen metres gives it a velocity of a hundred metres a second — and a body standing near it inherits
    that, getting flung thirty metres sideways. A speed cap fixed it, and the cap was needed anyway: an uncapped cart
@@ -210,11 +211,15 @@ the finished world. What no headless run can see is pixels. The look of the thin
    and the result was a headless silhouette on the ground beside her — arms and legs with nothing above them. A mesh
    can be visible to the shadow pass and invisible to the camera (`SHADOW_CASTING_SETTING_SHADOWS_ONLY`), which is
    exactly the shape of the problem: hide it from the eye, keep it for the light.
-8. **A cart that chases a point behind you lurches; a cart that swings on a drawbar tows.** The first version moved
+8. **A thing you drag will pin you.** The cart was solid, so a body standing where it wanted to be got wedged
+   between it and the ground, slowed to a metre a second, and — because a `SpringArm3D` pulls in rather than
+   clipping — had its camera driven into the back of its own head. "Stuck, and I can't see" was one cause, not two.
+   The cart is now on a layer nothing collides with, while still colliding with the world itself.
+9. **A cart that chases a point behind you lurches; a cart that swings on a drawbar tows.** The first version moved
    toward `body + back × 2.6` and yawed toward its own velocity, so any turn made the target jump sideways and the cart
    snap after it — her words: "it feels really janky... its literally hitching onto their back". Pinning the drawbar's
    tip to a hitch behind the body and letting the cart pivot on it is both simpler and right.
-9. **Interaction priority is a promise the prompt makes.** The cart was first parked inside the scrap pile, so "E near
+10. **Interaction priority is a promise the prompt makes.** The cart was first parked inside the scrap pile, so "E near
    the cart" outranked "E pick up" and stole the pickup; the prompt said *take the tow* while the key took a panel.
    Whichever verb the prompt shows has to be the verb the key runs, in the same order — and the cart belongs parked
    clear of the pile anyway.
