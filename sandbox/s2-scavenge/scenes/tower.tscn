@@ -1,0 +1,220 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/tower.gd" id="1_tower"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_frame"]
+albedo_color = Color(0.28, 0.3, 0.32, 1)
+metallic = 0.55
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_rust"]
+albedo_color = Color(0.36, 0.27, 0.21, 1)
+metallic = 0.4
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_ghost"]
+transparency = 1
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(0.55, 0.72, 0.85, 0.16)
+emission_enabled = true
+emission = Color(0.45, 0.7, 0.9, 1)
+emission_energy_multiplier = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_post"]
+material = SubResource("Mat_frame")
+size = Vector3(0.16, 6.4, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_ring_long"]
+material = SubResource("Mat_frame")
+size = Vector3(2.66, 0.14, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_ring_short"]
+material = SubResource("Mat_frame")
+size = Vector3(0.14, 0.14, 2.66)
+
+[sub_resource type="BoxMesh" id="Mesh_pad"]
+material = SubResource("Mat_rust")
+size = Vector3(0.6, 0.14, 0.6)
+
+[sub_resource type="BoxMesh" id="Mesh_stay"]
+material = SubResource("Mat_rust")
+size = Vector3(0.09, 4.6, 0.09)
+
+[sub_resource type="BoxMesh" id="Mesh_ghost_panel"]
+material = SubResource("Mat_ghost")
+size = Vector3(1.22, 0.12, 0.92)
+
+[sub_resource type="BoxMesh" id="Mesh_ghost_head"]
+material = SubResource("Mat_ghost")
+size = Vector3(2.6, 3.2, 2.6)
+
+[sub_resource type="BoxShape3D" id="Shape_leg"]
+size = Vector3(0.24, 6.4, 0.24)
+
+[node name="Tower" type="StaticBody3D"]
+collision_mask = 0
+script = ExtResource("1_tower")
+
+[node name="PostNW" type="MeshInstance3D" parent="."]
+position = Vector3(-1.25, 3.2, -1.25)
+mesh = SubResource("Mesh_post")
+
+[node name="PostNE" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 3.2, -1.25)
+mesh = SubResource("Mesh_post")
+
+[node name="PostSW" type="MeshInstance3D" parent="."]
+position = Vector3(-1.25, 3.2, 1.25)
+mesh = SubResource("Mesh_post")
+
+[node name="PostSE" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 3.2, 1.25)
+mesh = SubResource("Mesh_post")
+
+[node name="PadNW" type="MeshInstance3D" parent="."]
+position = Vector3(-1.25, 0.07, -1.25)
+mesh = SubResource("Mesh_pad")
+
+[node name="PadNE" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 0.07, -1.25)
+mesh = SubResource("Mesh_pad")
+
+[node name="PadSW" type="MeshInstance3D" parent="."]
+position = Vector3(-1.25, 0.07, 1.25)
+mesh = SubResource("Mesh_pad")
+
+[node name="PadSE" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 0.07, 1.25)
+mesh = SubResource("Mesh_pad")
+
+[node name="RingLowN" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.18, -1.25)
+mesh = SubResource("Mesh_ring_long")
+
+[node name="RingLowS" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.18, 1.25)
+mesh = SubResource("Mesh_ring_long")
+
+[node name="RingLowW" type="MeshInstance3D" parent="."]
+position = Vector3(-1.25, 0.18, 0)
+mesh = SubResource("Mesh_ring_short")
+
+[node name="RingLowE" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 0.18, 0)
+mesh = SubResource("Mesh_ring_short")
+
+[node name="RingMidN" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.25, -1.25)
+mesh = SubResource("Mesh_ring_long")
+
+[node name="RingMidS" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.25, 1.25)
+mesh = SubResource("Mesh_ring_long")
+
+[node name="RingMidW" type="MeshInstance3D" parent="."]
+position = Vector3(-1.25, 2.25, 0)
+mesh = SubResource("Mesh_ring_short")
+
+[node name="RingMidE" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 2.25, 0)
+mesh = SubResource("Mesh_ring_short")
+
+[node name="RingHighN" type="MeshInstance3D" parent="."]
+position = Vector3(0, 4.35, -1.25)
+mesh = SubResource("Mesh_ring_long")
+
+[node name="RingHighS" type="MeshInstance3D" parent="."]
+position = Vector3(0, 4.35, 1.25)
+mesh = SubResource("Mesh_ring_long")
+
+[node name="RingHighW" type="MeshInstance3D" parent="."]
+position = Vector3(-1.25, 4.35, 0)
+mesh = SubResource("Mesh_ring_short")
+
+[node name="RingHighE" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 4.35, 0)
+mesh = SubResource("Mesh_ring_short")
+
+[node name="RingTopN" type="MeshInstance3D" parent="."]
+position = Vector3(0, 6.4, -1.25)
+mesh = SubResource("Mesh_ring_long")
+
+[node name="RingTopS" type="MeshInstance3D" parent="."]
+position = Vector3(0, 6.4, 1.25)
+mesh = SubResource("Mesh_ring_long")
+
+[node name="RingTopW" type="MeshInstance3D" parent="."]
+position = Vector3(-1.25, 6.4, 0)
+mesh = SubResource("Mesh_ring_short")
+
+[node name="RingTopE" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 6.4, 0)
+mesh = SubResource("Mesh_ring_short")
+
+[node name="StayW" type="MeshInstance3D" parent="."]
+position = Vector3(-1.25, 3.2, 0)
+rotation = Vector3(0, 0, 0.4)
+mesh = SubResource("Mesh_stay")
+
+[node name="StayN" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.2, -1.25)
+rotation = Vector3(-0.4, 0, 0)
+mesh = SubResource("Mesh_stay")
+
+[node name="Slot1" type="Node3D" parent="."]
+position = Vector3(-1.4, 0.75, 0)
+rotation = Vector3(-1.5708, 1.5708, 0)
+
+[node name="Ghost" type="MeshInstance3D" parent="Slot1"]
+mesh = SubResource("Mesh_ghost_panel")
+
+[node name="Slot2" type="Node3D" parent="."]
+position = Vector3(-1.4, 1.75, 0)
+rotation = Vector3(-1.5708, 1.5708, 0)
+
+[node name="Ghost" type="MeshInstance3D" parent="Slot2"]
+mesh = SubResource("Mesh_ghost_panel")
+
+[node name="Slot3" type="Node3D" parent="."]
+position = Vector3(0, 0.75, -1.4)
+rotation = Vector3(-1.5708, 0, 0)
+
+[node name="Ghost" type="MeshInstance3D" parent="Slot3"]
+mesh = SubResource("Mesh_ghost_panel")
+
+[node name="Slot4" type="Node3D" parent="."]
+position = Vector3(0, 1.75, -1.4)
+rotation = Vector3(-1.5708, 0, 0)
+
+[node name="Ghost" type="MeshInstance3D" parent="Slot4"]
+mesh = SubResource("Mesh_ghost_panel")
+
+[node name="Slot5" type="Node3D" parent="."]
+position = Vector3(-1.4, 2.95, 0)
+rotation = Vector3(-1.5708, 1.5708, 0)
+
+[node name="Ghost" type="MeshInstance3D" parent="Slot5"]
+mesh = SubResource("Mesh_ghost_panel")
+
+[node name="SlotHead" type="Node3D" parent="."]
+position = Vector3(0, 8.0, 0)
+
+[node name="Ghost" type="MeshInstance3D" parent="SlotHead"]
+mesh = SubResource("Mesh_ghost_head")
+
+[node name="LegNW" type="CollisionShape3D" parent="."]
+position = Vector3(-1.25, 3.2, -1.25)
+shape = SubResource("Shape_leg")
+
+[node name="LegNE" type="CollisionShape3D" parent="."]
+position = Vector3(1.25, 3.2, -1.25)
+shape = SubResource("Shape_leg")
+
+[node name="LegSW" type="CollisionShape3D" parent="."]
+position = Vector3(-1.25, 3.2, 1.25)
+shape = SubResource("Shape_leg")
+
+[node name="LegSE" type="CollisionShape3D" parent="."]
+position = Vector3(1.25, 3.2, 1.25)
+shape = SubResource("Shape_leg")

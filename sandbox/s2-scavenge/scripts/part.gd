@@ -16,3 +16,10 @@ func take(hands: Node3D) -> void:
 func drop(where: Node3D) -> void:
 	reparent(where)
 	$Collision.set_deferred("disabled", false)
+
+
+## Delivered, so it stops being salvage: it leaves the group the reach check
+## reads and its collider goes away, and it is scenery from here on.
+func lock() -> void:
+	remove_from_group("parts")
+	$Collision.set_deferred("disabled", true)

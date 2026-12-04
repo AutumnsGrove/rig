@@ -13,9 +13,15 @@ const Walker := preload("res://scripts/walker_3d.gd")
 ## How long the view takes to travel between the two cameras.
 @export var transfer_seconds: float = 0.55
 
+## How close to the tower counts as handing a piece over to it.
+@export var build_reach: float = 5.0
+
+const SAVE_PATH := "user://s2-save.json"
+
 @onready var player: Walker = $Player
 @onready var rig: Walker = $Rig
 @onready var hud: CanvasLayer = $Hud
+@onready var tower: StaticBody3D = $Tower
 
 var driven: Walker
 var carried: Node3D = null
@@ -29,10 +35,15 @@ func _ready() -> void:
 	rig.park(true)
 	player.use_view()
 	hud.track(player)
+	_restore()
 
 
 func _process(_delta: float) -> void:
-	hud.set_state(_name_of(driven) + ("   carrying" if carried != null else ""))
+	hud.set_state(
+		_name_of(driven)
+		+ ("   carrying" if carried != null else "")
+		+ "   tower %d/%d" % [tower.done(), tower.total()]
+	)
 
 	var bits: PackedStringArray = []
 
@@ -42,7 +53,10 @@ func _process(_delta: float) -> void:
 		bits.append("F   step in")
 
 	if carried != null:
-		bits.append("E   put down")
+		if _tower_in_reach() and tower.can_take(carried):
+			bits.append("E   deliver")
+		else:
+			bits.append("E   put down")
 	else:
 		var part := _nearest_part()
 		if part != null:
@@ -61,6 +75,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("interact"):
 		_interact()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("save"):
+		_save()
+		print("saved ", SAVE_PATH)
+	elif event.is_action_pressed("load"):
+		_restore()
+		print("loaded ", SAVE_PATH)
+
+
+func _tower_in_reach() -> bool:
+	return driven.global_position.distance_to(tower.global_position) <= build_reach
 
 
 func _name_of(who: Walker) -> String:
@@ -90,7 +114,12 @@ func _nearest_part() -> Node3D:
 
 func _interact() -> void:
 	if carried != null:
-		_drop()
+		if _tower_in_reach() and tower.deliver(carried):
+			carried = null
+			driven.carrying = false
+			_save()
+		else:
+			_drop()
 		return
 
 	var part := _nearest_part()
@@ -167,3 +196,66 @@ func carry_view(from: Camera3D, to: Camera3D) -> void:
 		flying.queue_free()
 		_transferring = false
 	)
+
+
+## Save and load (D67). One JSON file in the user directory: which slot each
+## delivered piece reached, who is being driven, and where both bodies stand.
+## The last two are exactly what `game get` cannot read, which is half the
+## reason this exists.
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_save()
+
+
+func _save() -> void:
+	var data := {
+		"version": 1,
+		"delivered": tower.filled,
+		"driven": "rig" if driven == rig else "player",
+		"player": _pose_of(player),
+		"rig": _pose_of(rig),
+	}
+
+	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if file == null:
+		push_warning("could not write %s" % SAVE_PATH)
+		return
+
+	file.store_string(JSON.stringify(data, "\t"))
+	file.close()
+
+
+func _restore() -> bool:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return false
+
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+	if typeof(data) != TYPE_DICTIONARY:
+		push_warning("save at %s is not a dictionary" % SAVE_PATH)
+		return false
+
+	tower.restore(data.get("delivered", {}), self)
+	_place(player, data.get("player", []))
+	_place(rig, data.get("rig", []))
+
+	if data.get("driven", "player") == "rig":
+		player.park(false)
+		rig.wake()
+		driven = rig
+		hud.track(rig)
+
+	return true
+
+
+func _pose_of(body: Node3D) -> Array:
+	var at := body.global_position
+	return [at.x, at.y, at.z, body.rotation.y]
+
+
+func _place(body: Node3D, pose: Array) -> void:
+	if pose.size() != 4:
+		return
+
+	body.global_position = Vector3(pose[0], pose[1], pose[2])
+	body.rotation.y = pose[3]

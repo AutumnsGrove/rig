@@ -1,24 +1,97 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/part.gd" id="1_part"]
 
-[sub_resource type="StandardMaterial3D" id="Mat_plate"]
-albedo_color = Color(0.36, 0.37, 0.34, 1)
-metallic = 0.4
-roughness = 0.7
+[sub_resource type="StandardMaterial3D" id="Mat_hull"]
+albedo_color = Color(0.37, 0.29, 0.23, 1)
+metallic = 0.5
+roughness = 0.72
 
-[sub_resource type="BoxMesh" id="Mesh_plate"]
-material = SubResource("Mat_plate")
-size = Vector3(0.8, 0.08, 0.6)
+[sub_resource type="StandardMaterial3D" id="Mat_edge"]
+albedo_color = Color(0.23, 0.18, 0.15, 1)
+metallic = 0.6
+roughness = 0.6
 
-[sub_resource type="BoxShape3D" id="Shape_plate"]
-size = Vector3(0.8, 0.08, 0.6)
+[sub_resource type="StandardMaterial3D" id="Mat_bolt"]
+albedo_color = Color(0.62, 0.56, 0.44, 1)
+metallic = 0.85
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="Mesh_panel"]
+material = SubResource("Mat_hull")
+size = Vector3(1.2, 0.07, 0.9)
+
+[sub_resource type="BoxMesh" id="Mesh_lip"]
+material = SubResource("Mat_hull")
+size = Vector3(1.2, 0.16, 0.05)
+
+[sub_resource type="BoxMesh" id="Mesh_rib"]
+material = SubResource("Mat_edge")
+size = Vector3(0.07, 0.15, 0.8)
+
+[sub_resource type="BoxMesh" id="Mesh_bolt"]
+material = SubResource("Mat_bolt")
+size = Vector3(0.08, 0.05, 0.08)
+
+[sub_resource type="CylinderMesh" id="Mesh_stub"]
+material = SubResource("Mat_edge")
+top_radius = 0.05
+bottom_radius = 0.06
+height = 0.3
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="Mesh_tear"]
+material = SubResource("Mat_edge")
+size = Vector3(0.26, 0.09, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_panel"]
+size = Vector3(1.24, 0.34, 0.94)
 
 [node name="Plate" type="StaticBody3D" groups=["parts"]]
 script = ExtResource("1_part")
 
-[node name="Mesh" type="MeshInstance3D" parent="."]
-mesh = SubResource("Mesh_plate")
+[node name="Panel" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_panel")
+
+[node name="Lip" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.05, -0.44)
+mesh = SubResource("Mesh_lip")
+
+[node name="RibLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.4, -0.075, 0)
+mesh = SubResource("Mesh_rib")
+
+[node name="RibRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.4, -0.075, 0)
+mesh = SubResource("Mesh_rib")
+
+[node name="Bolt1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.5, 0.06, -0.34)
+mesh = SubResource("Mesh_bolt")
+
+[node name="Bolt2" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.06, -0.34)
+mesh = SubResource("Mesh_bolt")
+
+[node name="Bolt3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.5, 0.06, 0.34)
+mesh = SubResource("Mesh_bolt")
+
+[node name="Bolt4" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.06, 0.34)
+mesh = SubResource("Mesh_bolt")
+
+[node name="Tear" type="MeshInstance3D" parent="."]
+position = Vector3(0.54, 0.01, 0.4)
+rotation = Vector3(0.1, 0.55, 0.08)
+mesh = SubResource("Mesh_tear")
+
+[node name="Stub" type="MeshInstance3D" parent="."]
+position = Vector3(-0.32, 0.1, 0.26)
+rotation = Vector3(0.3, 0.4, 0.15)
+mesh = SubResource("Mesh_stub")
 
 [node name="Collision" type="CollisionShape3D" parent="."]
-shape = SubResource("Shape_plate")
+position = Vector3(0, -0.01, 0)
+shape = SubResource("Shape_panel")

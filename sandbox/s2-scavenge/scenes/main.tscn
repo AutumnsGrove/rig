@@ -3,8 +3,8 @@
 [ext_resource type="Script" path="res://scripts/main.gd" id="2_main"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="3_hud"]
 [ext_resource type="PackedScene" path="res://scenes/plate.tscn" id="5_plate"]
-[ext_resource type="PackedScene" path="res://scenes/beam.tscn" id="6_beam"]
-[ext_resource type="PackedScene" path="res://scenes/housing.tscn" id="7_housing"]
+[ext_resource type="PackedScene" path="res://scenes/section.tscn" id="6_section"]
+[ext_resource type="PackedScene" path="res://scenes/tower.tscn" id="7_tower"]
 [ext_resource type="PackedScene" path="res://scenes/rig.tscn" id="4_rig"]
 [ext_resource type="Script" path="res://scripts/walker_3d.gd" id="1_player"]
 
@@ -268,32 +268,31 @@ rotation = Vector3(0, -0.5, 0.2)
 shape = SubResource("Shape_nose")
 
 [node name="Plate1" parent="." instance=ExtResource("5_plate")]
-position = Vector3(-6, 14.6, -79)
+position = Vector3(-6, 14.58, -79)
 rotation = Vector3(0, 0.4, 0)
 
 [node name="Plate2" parent="." instance=ExtResource("5_plate")]
-position = Vector3(3.5, 14.6, -81)
+position = Vector3(3.5, 14.58, -81)
 rotation = Vector3(0, -0.9, 0)
 
 [node name="Plate3" parent="." instance=ExtResource("5_plate")]
-position = Vector3(-5.5, 14.6, -80)
+position = Vector3(-5.5, 14.58, -80)
 rotation = Vector3(0, 1.2, 0)
 
 [node name="Plate4" parent="." instance=ExtResource("5_plate")]
-position = Vector3(5.5, 14.6, -79.5)
+position = Vector3(5.5, 14.58, -79.5)
 rotation = Vector3(0, -0.3, 0.05)
 
 [node name="Plate5" parent="." instance=ExtResource("5_plate")]
-position = Vector3(-8, 14.6, -82.5)
+position = Vector3(-8, 14.58, -82.5)
 rotation = Vector3(0, 1.1, 0)
 
-[node name="Beam" parent="." instance=ExtResource("6_beam")]
-position = Vector3(0.5, 14.65, -84.5)
-rotation = Vector3(0, 0.7, 0)
+[node name="Section" parent="." instance=ExtResource("6_section")]
+position = Vector3(-11, 15.75, -97)
+rotation = Vector3(0, 0.35, 1.5708)
 
-[node name="Housing" parent="." instance=ExtResource("7_housing")]
-position = Vector3(-3.5, 14.95, -83)
-rotation = Vector3(0, -0.4, 0)
+[node name="Tower" parent="." instance=ExtResource("7_tower")]
+position = Vector3(12.5, 14.4, -100)
 
 [node name="Rig" parent="." instance=ExtResource("4_rig")]
 position = Vector3(8.5, 15.4, -83)
@@ -382,6 +381,15 @@ offset_right = 320.0
 offset_bottom = 662.0
 theme_override_colors/font_color = Color(0.72, 0.77, 0.85, 1)
 theme_override_font_sizes/font_size = 14
+
+[node name="Keys" type="Label" parent="Hud"]
+offset_left = 1010.0
+offset_top = 682.0
+offset_right = 1268.0
+offset_bottom = 708.0
+theme_override_colors/font_color = Color(0.48, 0.53, 0.62, 1)
+theme_override_font_sizes/font_size = 13
+text = "F5 save    F9 load    V view    Esc cursor"
 
 [node name="Coords" type="Label" parent="Hud"]
 offset_left = 22.0
