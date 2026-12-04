@@ -19,6 +19,10 @@ extends CharacterBody3D
 ## which is the mechanism behind "the terrain decides" (D11).
 @export var max_floor_angle_deg: float = 45.0
 
+## What carrying a piece of salvage costs. Hands-only means one thing at a time
+## (D65), and the cost is being slower with it.
+@export var carry_slowdown: float = 0.65
+
 ## Which way it looks when it is first driven. The body starts in its own eyes,
 ## the rig starts wide (D64) — but either can be toggled (D68).
 @export var starts_in_first_person: bool = true
@@ -36,12 +40,14 @@ extends CharacterBody3D
 
 var driven := false
 var first_person := true
+var carrying := false
 
 @onready var head: Node3D = $Head
 @onready var arm: SpringArm3D = $SpringArm
 @onready var eye: Camera3D = $Head/Camera
 @onready var chase: Camera3D = $SpringArm/Camera
 @onready var shell: Node3D = get_node_or_null("Shell")
+@onready var hands: Node3D = $Hands
 
 var _jump_queued := false
 
@@ -141,6 +147,8 @@ func _physics_process(delta: float) -> void:
 	var moving := speed
 	if Input.is_action_pressed("sprint"):
 		moving *= sprint_multiplier
+	if carrying:
+		moving *= carry_slowdown
 
 	velocity.x = direction.x * moving
 	velocity.z = direction.z * moving

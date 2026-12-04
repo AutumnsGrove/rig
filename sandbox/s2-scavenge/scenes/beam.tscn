@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/part.gd" id="1_part"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_beam"]
+albedo_color = Color(0.27, 0.28, 0.27, 1)
+metallic = 0.5
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="Mesh_beam"]
+material = SubResource("Mat_beam")
+size = Vector3(2.6, 0.3, 0.3)
+
+[sub_resource type="BoxShape3D" id="Shape_beam"]
+size = Vector3(2.6, 0.3, 0.3)
+
+[node name="Beam" type="StaticBody3D" groups=["parts"]]
+script = ExtResource("1_part")
+needs_machine = true
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_beam")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_beam")

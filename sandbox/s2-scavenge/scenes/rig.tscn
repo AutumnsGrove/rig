@@ -81,6 +81,9 @@ mesh = SubResource("Mesh_head")
 position = Vector3(0, 0, -0.36)
 mesh = SubResource("Mesh_eye")
 
+[node name="Hands" type="Node3D" parent="."]
+position = Vector3(0, 1.9, -1.5)
+
 [node name="Collision" type="CollisionShape3D" parent="."]
 position = Vector3(0, 1.8, 0)
 shape = SubResource("Shape_rig")

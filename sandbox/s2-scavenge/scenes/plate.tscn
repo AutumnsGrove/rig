@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/part.gd" id="1_part"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_plate"]
+albedo_color = Color(0.36, 0.37, 0.34, 1)
+metallic = 0.4
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="Mesh_plate"]
+material = SubResource("Mat_plate")
+size = Vector3(0.8, 0.08, 0.6)
+
+[sub_resource type="BoxShape3D" id="Shape_plate"]
+size = Vector3(0.8, 0.08, 0.6)
+
+[node name="Plate" type="StaticBody3D" groups=["parts"]]
+script = ExtResource("1_part")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_plate")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_plate")

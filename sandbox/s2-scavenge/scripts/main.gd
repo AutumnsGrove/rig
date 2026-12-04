@@ -1,25 +1,25 @@
 extends Node3D
-## Owns the switch. Two bodies, one person, and neither body knows the other
-## exists — same shape as S0, with more headroom.
+## Owns the switch, the reach check and what Amanda and Seth are holding.
 
 const Walker := preload("res://scripts/walker_3d.gd")
 
-## How close the body has to be to climb in. The rig is three and a half metres
-## tall, so "at" it means within a few metres of that much steel.
+## How close the body has to be to climb in.
 @export var reach: float = 7.0
+## How close to a piece of salvage to get your hands on it. Arms are shorter
+## than a machine's.
+@export var take_reach: float = 3.2
 ## Where she reappears when she steps out, in metres to the machine's left.
 @export var step_out: float = 2.8
+## How long the view takes to travel between the two cameras.
+@export var transfer_seconds: float = 0.55
 
 @onready var player: Walker = $Player
 @onready var rig: Walker = $Rig
 @onready var hud: CanvasLayer = $Hud
 
-## How long the view takes to travel between the two cameras, in seconds. The
-## body appears or disappears at once; it is the view that has to catch up,
-## because that is the half of the switch a player actually watches.
-@export var transfer_seconds: float = 0.55
-
 var driven: Walker
+var carried: Node3D = null
+
 var _transferring := false
 
 
@@ -32,24 +32,91 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	# Working names, not canon (D70): Amanda on foot, Seth in the machine.
-	hud.set_state("SETH" if driven == rig else "AMANDA")
+	hud.set_state(_name_of(driven) + ("   carrying" if carried != null else ""))
+
+	var bits: PackedStringArray = []
 
 	if driven == rig:
-		hud.set_prompt("F   step out")
+		bits.append("F   step out")
 	elif player.global_position.distance_to(rig.global_position) <= reach:
-		hud.set_prompt("F   step in")
+		bits.append("F   step in")
+
+	if carried != null:
+		bits.append("E   put down")
 	else:
-		hud.set_prompt("")
+		var part := _nearest_part()
+		if part != null:
+			if part.needs_machine and driven != rig:
+				bits.append("too heavy for Amanda")
+			else:
+				bits.append("E   pick up")
+
+	hud.set_prompt("     ".join(bits))
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("switch"):
 		_switch()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("interact"):
+		_interact()
+		get_viewport().set_input_as_handled()
+
+
+func _name_of(who: Walker) -> String:
+	return "SETH" if who == rig else "AMANDA"
+
+
+## The handle that is being driven, and the arm's length it has.
+func _can_reach(part: Node3D) -> bool:
+	return driven.global_position.distance_to(part.global_position) <= take_reach
+
+
+func _nearest_part() -> Node3D:
+	var best: Node3D = null
+	var best_distance := INF
+
+	for node in get_tree().get_nodes_in_group("parts"):
+		var part := node as Node3D
+		if part == null:
+			continue
+		var distance := driven.global_position.distance_to(part.global_position)
+		if distance <= take_reach and distance < best_distance:
+			best = part
+			best_distance = distance
+
+	return best
+
+
+func _interact() -> void:
+	if carried != null:
+		_drop()
+		return
+
+	var part := _nearest_part()
+	if part == null:
+		return
+	if part.needs_machine and driven != rig:
+		return
+
+	carried = part
+	part.take(driven.hands)
+	driven.carrying = true
+
+
+func _drop() -> void:
+	if carried == null:
+		return
+
+	carried.drop(self)
+	carried = null
+	driven.carrying = false
 
 
 func _switch() -> void:
+	# Nobody climbs into a machine holding a beam.
+	_drop()
+
 	if driven == player:
 		if player.global_position.distance_to(rig.global_position) > reach:
 			return
