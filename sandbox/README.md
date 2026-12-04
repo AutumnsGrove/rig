@@ -253,6 +253,11 @@ uv run sandbox/s3-look-and-voice/tools/generate.py
 # build one file you can listen to: raw, and with the suit treated
 sandbox/s3-look-and-voice/tools/scene.sh
 open sandbox/s3-look-and-voice/audio/scene-shed-suit.wav
+
+# or build the page: the script, a player on every line, and a switch for the
+# suit's treatment. Self-contained, opens from disk, no server.
+uv run sandbox/s3-look-and-voice/tools/demo.py
+open sandbox/s3-look-and-voice/demo.html
 ```
 
 `lines.json` is the only hand-written input: id, speaker, text. `generate.py` writes one WAV per line plus

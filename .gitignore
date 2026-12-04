@@ -35,6 +35,7 @@ screenshots/
 # S3 audio is generated from lines.json and local voice models, not authored
 sandbox/s3-look-and-voice/audio/
 sandbox/s3-look-and-voice/manifest.json
+sandbox/s3-look-and-voice/demo.html
 
 # Handoffs are written for one session and deleted after reading.
 HANDOFF.md

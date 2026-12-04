@@ -32,9 +32,7 @@ print(m.get('$id','AMANDA'))")"
   ffmpeg -loglevel error -y -i "$raw" -ar $rate -ac 1 "$work/$id.plain.wav"
 
   if [ "$speaker" = "IT" ]; then
-    ffmpeg -loglevel error -y -i "$raw" -ar $rate -ac 1 -af "$suit_filter" "$work/$id.suit.wav"
-  else
-    cp "$work/$id.plain.wav" "$work/$id.suit.wav"
+    ffmpeg -loglevel error -y -i "$raw" -ar $rate -ac 1 -af "$suit_filter" "audio/$id.suit.wav"
   fi
 done
 
@@ -42,7 +40,11 @@ build() {
   local flavour="$1" out="$2" list="$work/list-$1.txt"
   : > "$list"
   for id in $(python3 -c "import json;print('\n'.join(x['id'] for x in json.load(open('manifest.json'))))"); do
-    echo "file '$work/$id.$flavour.wav'" >> "$list"
+    local line="$work/$id.plain.wav"
+    if [ "$flavour" = "suit" ] && [ -f "audio/$id.suit.wav" ]; then
+      line="$root/audio/$id.suit.wav"
+    fi
+    echo "file '$line'" >> "$list"
     echo "file '$work/gap.wav'" >> "$list"
   done
   ffmpeg -loglevel error -y -f concat -safe 0 -i "$list" -c:a pcm_s16le "audio/$out"
