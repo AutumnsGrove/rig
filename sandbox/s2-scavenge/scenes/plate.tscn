@@ -3,14 +3,14 @@
 [ext_resource type="Script" path="res://scripts/part.gd" id="1_part"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_hull"]
-albedo_color = Color(0.37, 0.29, 0.23, 1)
-metallic = 0.5
-roughness = 0.72
+albedo_color = Color(0.32, 0.31, 0.3, 1)
+metallic = 0.65
+roughness = 0.48
 
 [sub_resource type="StandardMaterial3D" id="Mat_edge"]
-albedo_color = Color(0.23, 0.18, 0.15, 1)
-metallic = 0.6
-roughness = 0.6
+albedo_color = Color(0.34, 0.25, 0.19, 1)
+metallic = 0.35
+roughness = 0.8
 
 [sub_resource type="StandardMaterial3D" id="Mat_bolt"]
 albedo_color = Color(0.62, 0.56, 0.44, 1)
@@ -37,7 +37,7 @@ size = Vector3(0.08, 0.05, 0.08)
 material = SubResource("Mat_edge")
 top_radius = 0.05
 bottom_radius = 0.06
-height = 0.3
+height = 0.18
 radial_segments = 8
 rings = 1
 

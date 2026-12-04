@@ -81,6 +81,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("load"):
 		_restore()
 		print("loaded ", SAVE_PATH)
+	elif event.is_action_pressed("wipe"):
+		_wipe()
+		get_tree().reload_current_scene()
 
 
 func _tower_in_reach() -> bool:
@@ -206,6 +209,14 @@ func carry_view(from: Camera3D, to: Camera3D) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		_save()
+
+
+## A sandbox needs a way back to an empty tower without finding a file in a
+## hidden directory. F10 throws the save away and reloads the scene.
+func _wipe() -> void:
+	if FileAccess.file_exists(SAVE_PATH):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
+	print("save wiped")
 
 
 func _save() -> void:

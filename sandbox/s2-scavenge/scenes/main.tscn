@@ -389,7 +389,7 @@ offset_right = 1268.0
 offset_bottom = 708.0
 theme_override_colors/font_color = Color(0.48, 0.53, 0.62, 1)
 theme_override_font_sizes/font_size = 13
-text = "F5 save    F9 load    V view    Esc cursor"
+text = "F5 save   F9 load   F10 reset   V view"
 
 [node name="Coords" type="Label" parent="Hud"]
 offset_left = 22.0

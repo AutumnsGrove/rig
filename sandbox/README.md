@@ -8,7 +8,7 @@ Throwaway projects. **Nothing here is the game.** Each one exists to teach one t
 |---|---|---|
 | `s0-rehearsal/` | The engine and the agent workflow: scenes, scripts, signals, input, physics, UI, headless validation, export | **done** — built, played, exported |
 | `s1-two-modes/` | Two modes, one hill — the thesis in its smallest form | **done** — playable, and merged |
-| `s2-scavenge/` | Gathering, carrying, building one machine, saving | **in progress** — dusk palette, one body script, view toggle |
+| `s2-scavenge/` | Gathering, carrying, building one machine, saving | **in progress** — the loop closes: gather, deliver, light, save |
 | `s3-voice/` | Dialogue, TTS generation, subtitles, the suit's limits | not started |
 
 Then the first build (D34) — one hillside, one hazard, one suit-only obstacle — which is *not* a sandbox and lives
@@ -131,6 +131,65 @@ would have saved it.
 5. **A grey box has no scale until something else is in frame**, again. The wreck and the mast fixed the emptiness of a
    plane; the rig fixed the emptiness of the hill.
 
+## S2 — the scavenge loop, as built
+
+```bash
+godot --path sandbox/s2-scavenge
+```
+
+**Controls:** WASD, mouse to look, Shift to sprint, Space to jump, **F** in and out of Seth, **V** to change view (D68),
+**E** to take, put down or deliver, **F5** save, **F9** load, **F10** throw the save away and reset, Esc to release the
+cursor.
+
+Five hull panels lie in the wreck's field. One prefab head section lies apart from them. One tower stands at the far
+edge of the plateau with six cells in its face — one already patched, five empty — and its top missing.
+
+| | Amanda | Seth |
+|---|---|---|
+| carries | one panel at a time (D65) | the head, and only the head |
+| carrying costs | 35% of her speed | 35% of its speed |
+| gets to the tower by | walking | walking |
+
+A delivered piece snaps into its cell and stops being salvage; the cell's faint outline goes out. The head goes on
+last, and when it does the lamp comes on over 1.4 s and throws a shaft that reads from the hill above.
+
+`user://s2-save.json` (D67) holds which cell each piece reached, who is being driven and where both bodies stand. It
+autoloads at boot and autosaves on delivery and on quit — so without a reset, the second run is the first run's world.
+**F10 is the way back.**
+
+**The shape worth carrying forward:**
+
+| File | What it is |
+|---|---|
+| `scripts/part.gd` | A piece of salvage: take it, put it down, lock it in. `needs_machine` is a flag on the part, not a rule in the code |
+| `scripts/section.gd` | The one heavy assembly, and the only thing that knows how "lit" looks |
+| `scripts/tower.gd` | Which cell is next, whether it is complete, what gets saved. The tower owns *when* the light comes on; the head owns *how* |
+| `scripts/main.gd` | The reach check, the switch, save and load, and a readout that says where you are in metres |
+| `scenes/tower.tscn` | Six cells, one pre-fitted and five ghosted |
+| `tests/playthrough.gd` | A headless walk of the entire loop, 28 checks |
+
+**Verified, and how.** `godot --headless --path . --script res://tests/playthrough.gd` carries and delivers all six
+pieces, checks the tower is dark at five of six and lit at six, walks the plateau with real movement input, saves, frees
+the scene, reloads it and asserts the world came back. What no headless run can see is pixels. The look of the thing is
+her call, and always will be.
+
+### What it taught, in the order it bit
+
+1. **A save file makes every later run a different game.** A screenshot harness crashed on `Node not found: "Plate1"`,
+   because the plates had already been delivered and reparented into the tower by an earlier run's save. It then hung
+   with its window open on her desktop, because a runtime error inside an awaited coroutine means `quit()` is never
+   reached. Wipe state in anything automated, and give a sandbox a visible reset.
+2. **An unbounded windowed capture is a window on somebody's desktop.** The screenshots are worth it; leaving one
+   running is not. Bound it (`--quit-after`, a timeout) before starting it, every time.
+3. **A translucent ghost with emission is not translucent.** The first empty slots were glowing unshaded boxes at
+   alpha 0.16, and they rendered as pale solid slabs that dominated the tower. A hint has to be fainter than a thing.
+4. **A build site has to look like one.** The first tower was four posts and some rings: delivered panels read as
+   planks stacked inside a ladder. It became a solid pylon with a six-cell face and one cell pre-fitted, which gives the
+   empty cells a grammar — you can see what finished looks like before you finish it.
+5. **A straight-line walk test is the wrong test for a diorama.** The wreck blocks the straight line from the field to
+   the tower, which is correct behaviour, not a broken level. Measure the closest approach over time and walk a route a
+   person would take.
+
 ## Engine and toolchain, as installed on 2026-12-03
 
 | | Version | Where |
@@ -208,5 +267,11 @@ no GUI, and both engines run fully headless, so an agent can drive the whole cha
   fine — it is the point of a text format — but do not expect gda to author art.
 - **A windowed daemon session is a second copy of the game.** If somebody plays it while the daemon is stopped, held
   injected input can make the world look broken. Start it, capture, stop it, and say so when a window will appear.
+- **A filled slot holds its own ghost first.** `get_child(0)` on an occupied build slot returns the outline mesh, not
+  the delivered piece, so anything that goes looking for the piece has to ask which child can do the thing rather than
+  trusting an index. This cost a "the tower is complete but dark" failure that every other check passed through.
+- **Piping a long-running process through `tail` hides its output until it exits.** A hung windowed run therefore looks
+  exactly like a run that has not printed yet, which is how one sat open on her desktop. Write to a file and read it,
+  or bound the process first.
 - **Blender's FBX exporter writes at 100× scale** unless `Apply Scalings` is `FBX Units Scale`, and Godot is 1 unit =
   1 metre. This will bite on the first imported model and looks like a Godot bug.
