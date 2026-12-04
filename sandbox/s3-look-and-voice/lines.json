@@ -1,65 +1,336 @@
 {
-  "note": "Shed scene from docs/samples/voice-02.md. The first cheap render: does the register survive being spoken?",
+  "scene": {
+    "title": "The ledge",
+    "subtitle": "Night, above a long fall. Wren is over the edge. Seth holds; Amanda talks.",
+    "source": "docs/samples/voice-03.md"
+  },
   "lines": [
     {
-      "id": "shed-01",
+      "beat": "Night. Wind. Something on the wreck is still burning, low and orange."
+    },
+    {
+      "id": "drop-01",
       "speaker": "AMANDA",
-      "text": "Right. Let's see what killed you."
+      "text": "She's slipping. Seth. Seth.",
+      "pause": 0.25
     },
     {
-      "id": "shed-02",
+      "id": "drop-02",
+      "speaker": "SETH",
+      "text": "I have you.",
+      "pause": 0.3
+    },
+    {
+      "id": "drop-03",
       "speaker": "AMANDA",
-      "text": "There. That's what killed you."
+      "text": "Not me. Her.",
+      "pause": 0.3
     },
     {
-      "id": "shed-03",
+      "id": "drop-04",
       "speaker": "SETH",
-      "text": "Cold."
+      "text": "Both. I have both.",
+      "pause": 0.4
     },
     {
-      "id": "shed-04",
-      "speaker": "SETH",
-      "text": "It's cold."
-    },
-    {
-      "id": "shed-05",
+      "id": "drop-05",
       "speaker": "AMANDA",
-      "text": "You've been off a while. The seals went."
+      "text": "I can't reach her. I can't — my arm's not long enough.",
+      "pause": 0.3
     },
     {
-      "id": "shed-06",
+      "id": "drop-06",
       "speaker": "SETH",
-      "text": "How long."
+      "text": "Then stop reaching with your arm.",
+      "pause": 0.35
     },
     {
-      "id": "shed-07",
+      "id": "drop-07",
       "speaker": "AMANDA",
-      "text": "I don't know. Long."
+      "text": "What?",
+      "pause": 0.3
     },
     {
-      "id": "shed-08",
+      "id": "drop-08",
       "speaker": "SETH",
-      "text": "You're not the one who was here."
+      "text": "Lie down. Both hands. I'll hold your ankles.",
+      "pause": 0.4
     },
     {
-      "id": "shed-09",
+      "id": "drop-09",
       "speaker": "AMANDA",
-      "text": "No."
+      "text": "If I go over—",
+      "pause": 0.2
     },
     {
-      "id": "shed-10",
+      "id": "drop-10",
       "speaker": "SETH",
-      "text": "What should I call you?"
+      "text": "You won't.",
+      "pause": 0.25
     },
     {
-      "id": "shed-11",
+      "id": "drop-11",
       "speaker": "AMANDA",
-      "text": "That's the first thing you ask?"
+      "text": "You don't know that.",
+      "pause": 0.3
     },
     {
-      "id": "shed-12",
+      "id": "drop-12",
       "speaker": "SETH",
-      "text": "It's the thing I don't know."
+      "text": "I know what I weigh.",
+      "pause": 0.9
+    },
+    {
+      "id": "drop-13",
+      "speaker": "AMANDA",
+      "text": "Okay. Okay. Wren. Wren, look at me. Don't look down.",
+      "pause": 0.8
+    },
+    {
+      "beat": "The wind."
+    },
+    {
+      "id": "drop-14",
+      "speaker": "SETH",
+      "text": "Her hands are closing.",
+      "pause": 0.35
+    },
+    {
+      "id": "drop-15",
+      "speaker": "AMANDA",
+      "text": "Is that good?",
+      "pause": 0.3
+    },
+    {
+      "id": "drop-16",
+      "speaker": "SETH",
+      "text": "It's better than the alternative.",
+      "pause": 0.35
+    },
+    {
+      "id": "drop-17",
+      "speaker": "AMANDA",
+      "text": "Seth.",
+      "pause": 0.3
+    },
+    {
+      "id": "drop-18",
+      "speaker": "SETH",
+      "text": "It's good.",
+      "pause": 0.9
+    },
+    {
+      "id": "drop-19",
+      "speaker": "AMANDA",
+      "text": "She's not talking.",
+      "pause": 0.35
+    },
+    {
+      "id": "drop-20",
+      "speaker": "SETH",
+      "text": "She's breathing.",
+      "pause": 0.3
+    },
+    {
+      "id": "drop-21",
+      "speaker": "AMANDA",
+      "text": "How can you tell?",
+      "pause": 0.3
+    },
+    {
+      "id": "drop-22",
+      "speaker": "SETH",
+      "text": "The light on her back. It moves.",
+      "pause": 0.5
+    },
+    {
+      "id": "drop-23",
+      "speaker": "AMANDA",
+      "text": "God. Wren, come on. Come on, grab on. Grab on.",
+      "pause": 1.6
+    },
+    {
+      "id": "drop-24",
+      "speaker": "SETH",
+      "text": "Amanda.",
+      "pause": 0.35
+    },
+    {
+      "id": "drop-25",
+      "speaker": "AMANDA",
+      "text": "Not now.",
+      "pause": 0.3
+    },
+    {
+      "id": "drop-26",
+      "speaker": "SETH",
+      "text": "Her left hand has let go.",
+      "pause": 0.25
+    },
+    {
+      "id": "drop-27",
+      "speaker": "AMANDA",
+      "text": "THEN PULL.",
+      "pause": 0.25
+    },
+    {
+      "id": "drop-28",
+      "speaker": "SETH",
+      "text": "If I pull now I pull you both over.",
+      "pause": 0.35
+    },
+    {
+      "id": "drop-29",
+      "speaker": "AMANDA",
+      "text": "So what do I do?",
+      "pause": 0.4
+    },
+    {
+      "id": "drop-30",
+      "speaker": "SETH",
+      "text": "You give her a reason.",
+      "pause": 0.9
+    },
+    {
+      "id": "drop-31",
+      "speaker": "AMANDA",
+      "text": "Wren. Wren, listen. There's a heater in the shed and it's on and it's stupid and it's warm and it's going to be there when you get up. Do you hear me? It's going to be there.",
+      "pause": 1.0
+    },
+    {
+      "beat": "The wind."
+    },
+    {
+      "id": "drop-32",
+      "speaker": "SETH",
+      "text": "She's coming up.",
+      "pause": 0.35
+    },
+    {
+      "id": "drop-33",
+      "speaker": "AMANDA",
+      "text": "She's — ?",
+      "pause": 0.3
+    },
+    {
+      "id": "drop-34",
+      "speaker": "SETH",
+      "text": "Her right hand is on your wrist. Take her.",
+      "pause": 0.4
+    },
+    {
+      "id": "drop-35",
+      "speaker": "AMANDA",
+      "text": "I've got her. I've got her.",
+      "pause": 0.4
+    },
+    {
+      "id": "drop-36",
+      "speaker": "SETH",
+      "text": "Then I'll take you.",
+      "pause": 2.0
+    },
+    {
+      "beat": "A long pause. Three people not falling."
+    },
+    {
+      "id": "drop-37",
+      "speaker": "AMANDA",
+      "text": "You said you knew what you weighed.",
+      "pause": 0.5
+    },
+    {
+      "id": "drop-38",
+      "speaker": "SETH",
+      "text": "I did.",
+      "pause": 0.35
+    },
+    {
+      "id": "drop-39",
+      "speaker": "AMANDA",
+      "text": "You could have been wrong.",
+      "pause": 0.35
+    },
+    {
+      "id": "drop-40",
+      "speaker": "SETH",
+      "text": "I could have been.",
+      "pause": 0.6
+    },
+    {
+      "id": "drop-41",
+      "speaker": "AMANDA",
+      "text": "That's — Seth, that's terrifying.",
+      "pause": 0.4
+    },
+    {
+      "id": "drop-42",
+      "speaker": "SETH",
+      "text": "Yes.",
+      "pause": 0.9
+    },
+    {
+      "id": "drop-43",
+      "speaker": "AMANDA",
+      "text": "You didn't sound scared.",
+      "pause": 0.35
+    },
+    {
+      "id": "drop-44",
+      "speaker": "SETH",
+      "text": "I was busy.",
+      "pause": 0.35
+    },
+    {
+      "id": "drop-45",
+      "speaker": "AMANDA",
+      "text": "Doing what?",
+      "pause": 0.3
+    },
+    {
+      "id": "drop-46",
+      "speaker": "SETH",
+      "text": "Deciding which of you to hold with what.",
+      "pause": 0.6
+    },
+    {
+      "id": "drop-47",
+      "speaker": "AMANDA",
+      "text": "And if you couldn't hold both?",
+      "pause": 1.0
+    },
+    {
+      "id": "drop-48",
+      "speaker": "SETH",
+      "text": "I'd have held you.",
+      "pause": 0.5
+    },
+    {
+      "id": "drop-49",
+      "speaker": "AMANDA",
+      "text": "…You can't say that.",
+      "pause": 0.4
+    },
+    {
+      "id": "drop-50",
+      "speaker": "SETH",
+      "text": "I know.",
+      "pause": 0.35
+    },
+    {
+      "id": "drop-51",
+      "speaker": "AMANDA",
+      "text": "Seth.",
+      "pause": 0.9
+    },
+    {
+      "id": "drop-52",
+      "speaker": "SETH",
+      "text": "I know.",
+      "pause": 1.4
+    },
+    {
+      "beat": "The wind."
     }
   ]
 }

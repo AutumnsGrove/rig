@@ -212,7 +212,11 @@ It got there by being played and disliked in specifics, which is the whole point
    reached. Wipe state in anything automated, and give a sandbox a visible reset.
 2. **An unbounded windowed capture is a window on somebody's desktop.** The screenshots are worth it; leaving one
    running is not. Bound it (`--quit-after`, a timeout) before starting it, every time.
-3. **A translucent ghost with emission is not translucent.** The first empty slots were glowing unshaded boxes at
+3. **A filter chain takes level out, and the ear hears that as character.** "In the machine" was judged as "just
+   quieter" — rightly, because a band-limit, a compressor and a comb filter had all removed energy and nothing had put
+   it back. Every rendering is now measured and normalised to the same integrated loudness, so a difference that
+   survives is a real one. Match before you argue.
+4. **A translucent ghost with emission is not translucent.** The first empty slots were glowing unshaded boxes at
    alpha 0.16, and they rendered as pale solid slabs that dominated the tower. A hint has to be fainter than a thing.
 4. **A build site has to look like one.** The first tower was four posts and some rings: delivered panels read as
    planks stacked inside a ladder. It became a solid pylon with a six-cell face and one cell pre-fitted, which gives the

@@ -1,107 +1,138 @@
 #!/usr/bin/env python3
-"""Build a self-contained listening page from the rendered lines.
+"""Build a self-contained listening page for the scene in lines.json.
 
     uv run sandbox/s3-look-and-voice/tools/demo.py
     open sandbox/s3-look-and-voice/demo.html
 
-One HTML file with the audio embedded as data URIs, so it opens from disk with
-no server and no command line: the script you can read, each line playable where
-it sits, and a switch to hear the suit dry or in the machine.
+One HTML file, audio inlined, so it opens from disk with no server and no
+command line: the script laid out as a script, each line playable where it sits,
+stage directions in place, and the silences actually timed.
 """
 
 import base64
 import html
 import json
+import subprocess
 import wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def duration(path: Path) -> float:
+def seconds(path: Path) -> float:
     with wave.open(str(path), "rb") as wav:
         return wav.getnframes() / float(wav.getframerate())
 
 
-def data_uri(path: Path) -> str:
-    return "data:audio/wav;base64," + base64.b64encode(path.read_bytes()).decode()
+def audio_uri(path: Path, cache: dict) -> str:
+    """MP3 rather than WAV: same speech, a tenth of the page."""
+    if path in cache:
+        return cache[path]
+
+    result = subprocess.run(
+        [
+            "ffmpeg", "-loglevel", "error", "-i", str(path),
+            "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "64k",
+            "-f", "mp3", "-",
+        ],
+        capture_output=True,
+    )
+    if result.returncode != 0:
+        raise SystemExit(f"ffmpeg could not encode {path.name}:\n{result.stderr.decode()}")
+
+    uri = "data:audio/mpeg;base64," + base64.b64encode(result.stdout).decode()
+    cache[path] = uri
+    return uri
 
 
 def main() -> None:
-    lines = json.loads((ROOT / "lines.json").read_text())["lines"]
+    data = json.loads((ROOT / "lines.json").read_text())
+    scene = data.get("scene", {})
+    lines = data["lines"]
     manifest = {m["id"]: m for m in json.loads((ROOT / "manifest.json").read_text())}
 
+    cache: dict = {}
     rows = []
+    spoken = 0
     total = 0.0
-    for line in lines:
-        entry = manifest[line["id"]]
-        plain = ROOT / entry["file"]
-        seconds = entry["seconds"]
-        total += seconds
 
-        speaker = line["speaker"]
+    for line in lines:
+        if "beat" in line:
+            rows.append(f'      <div class="beat">{html.escape(line["beat"])}</div>')
+            continue
+
+        entry = manifest.get(line["id"])
+        if not entry:
+            continue
+
+        base = ROOT / entry["file"]
+        base = base.with_suffix("")
 
         def variant(suffix: str) -> str:
-            path = ROOT / "audio" / f"{line['id']}.{suffix}.wav"
-            return data_uri(path) if path.exists() else ""
+            path = Path(f"{base}.{suffix}.wav")
+            return audio_uri(path, cache) if path.exists() else ""
 
+        plain = Path(f"{base}.norm.wav")
+        if not plain.exists():
+            plain = ROOT / entry["file"]
+
+        length = seconds(plain)
+        total += length
+        spoken += 1
+
+        speaker = line["speaker"]
         cls = "amanda" if speaker == "AMANDA" else "seth"
+        pause = line.get("pause", 0.35)
 
         rows.append(
-            f"""      <div class="line {cls}" data-id="{line['id']}" data-seconds="{seconds}"
-           data-plain="{data_uri(plain)}" data-speaker="{variant('speaker')}"
+            f"""      <div class="line {cls}" data-id="{line['id']}" data-pause="{pause}"
+           data-plain="{audio_uri(plain, cache)}" data-speaker="{variant('speaker')}"
            data-machine="{variant('machine')}">
         <div class="who">{html.escape(speaker)}</div>
         <div class="said">{html.escape(line['text'])}</div>
         <div class="control">
           <button class="play" aria-label="play this line">play</button>
-          <span class="dur">{seconds:.2f}s</span>
+          <span class="dur">{length:.2f}s</span>
         </div>
       </div>"""
         )
+
+    title = html.escape(scene.get("title", "voice test"))
+    subtitle = html.escape(scene.get("subtitle", ""))
+    source = scene.get("source")
 
     page = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>S3 — the shed</title>
+<title>{title} — voice test</title>
 <style>
   :root {{
-    --night: #10131a;
-    --panel: #171b24;
-    --edge: #262c38;
-    --ink: #d6dbe4;
-    --dim: #7b8496;
-    --warm: #d9a35e;
-    --steel: #8fb3c9;
+    --night: #10131a; --panel: #171b24; --edge: #262c38;
+    --ink: #d6dbe4; --dim: #7b8496; --warm: #d9a35e; --steel: #8fb3c9;
   }}
   * {{ box-sizing: border-box; }}
   body {{
-    margin: 0;
-    background: var(--night);
-    color: var(--ink);
-    font: 15px/1.55 ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
+    margin: 0; background: var(--night); color: var(--ink);
+    font: 15px/1.6 ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
   }}
-  main {{ max-width: 760px; margin: 0 auto; padding: 48px 24px 96px; }}
-  header {{ border-bottom: 1px solid var(--edge); padding-bottom: 20px; margin-bottom: 8px; }}
-  h1 {{ font-size: 19px; font-weight: 600; letter-spacing: .01em; margin: 0 0 6px; }}
-  .sub {{ color: var(--dim); font-size: 13px; }}
+  main {{ max-width: 780px; margin: 0 auto; padding: 44px 24px 120px; }}
+  header {{ border-bottom: 1px solid var(--edge); padding-bottom: 18px; }}
+  h1 {{ font-size: 20px; font-weight: 600; margin: 0 0 6px; letter-spacing: .01em; }}
+  .sub {{ color: var(--dim); font-size: 13.5px; }}
   .bar {{
-    position: sticky; top: 0; z-index: 2;
-    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
-    background: linear-gradient(var(--night) 78%, transparent);
-    padding: 16px 0 18px;
+    position: sticky; top: 0; z-index: 3; display: flex; gap: 12px; align-items: center;
+    background: linear-gradient(var(--night) 80%, transparent); padding: 14px 0 16px;
   }}
   button {{
-    font: inherit; color: var(--ink);
-    background: var(--panel); border: 1px solid var(--edge); border-radius: 7px;
-    padding: 7px 13px; cursor: pointer;
+    font: inherit; color: var(--ink); background: var(--panel);
+    border: 1px solid var(--edge); border-radius: 7px; padding: 7px 13px; cursor: pointer;
   }}
   button:hover {{ border-color: #3b4557; }}
   button.primary {{ background: var(--warm); border-color: var(--warm); color: #1a1409; font-weight: 600; }}
-  .toggle {{ display: flex; gap: 0; }}
-  .toggle button {{ border-radius: 0; }}
+  .toggle {{ display: flex; }}
+  .toggle button {{ border-radius: 0; padding: 6px 11px; font-size: 13px; }}
   .toggle button:first-child {{ border-radius: 7px 0 0 7px; }}
   .toggle button:last-child {{ border-radius: 0 7px 7px 0; border-left: none; }}
   .toggle button.on {{ background: #2b3342; border-color: #3b4557; }}
@@ -109,58 +140,63 @@ def main() -> None:
   .note {{
     display: flex; gap: 18px; align-items: center; justify-content: space-between;
     background: var(--panel); border: 1px solid var(--edge); border-radius: 9px;
-    padding: 13px 15px; margin: 0 0 14px; color: var(--dim); font-size: 13px; max-width: 100%;
+    padding: 12px 15px; margin: 4px 0 22px; color: var(--dim); font-size: 12.5px;
   }}
   .note .label {{
-    display: block; color: var(--ink); font-size: 12px; letter-spacing: .08em;
+    display: block; color: var(--ink); font-size: 11.5px; letter-spacing: .08em;
     text-transform: uppercase; margin-bottom: 3px;
   }}
-  .note .toggle {{ flex: 0 0 auto; }}
   .note strong {{ color: var(--ink); font-weight: 600; }}
   .line {{
-    display: grid; grid-template-columns: 84px 1fr 132px; gap: 14px; align-items: baseline;
-    padding: 13px 12px; border-radius: 9px; border: 1px solid transparent;
+    display: grid; grid-template-columns: 84px 1fr 128px; gap: 14px; align-items: baseline;
+    padding: 11px 12px; border-radius: 9px; border: 1px solid transparent;
   }}
   .line.playing {{ background: var(--panel); border-color: var(--edge); }}
-  .who {{ font-size: 11.5px; letter-spacing: .09em; color: var(--dim); }}
+  .who {{ font-size: 11px; letter-spacing: .09em; color: var(--dim); }}
   .amanda .who {{ color: var(--warm); }}
   .seth .who {{ color: var(--steel); }}
   .said {{ font-size: 16px; }}
   .seth .said {{ font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14.5px; color: #c3d3dd; }}
   .control {{ display: flex; align-items: center; gap: 9px; justify-content: flex-end; }}
-  .dur {{ color: var(--dim); font-size: 12px; font-variant-numeric: tabular-nums; }}
-  .play {{ padding: 4px 10px; font-size: 12px; }}
-  footer {{ margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--edge); color: var(--dim); font-size: 12.5px; }}
-  @media (max-width: 620px) {{
-    .line {{ grid-template-columns: 1fr; gap: 6px; }}
+  .dur {{ color: var(--dim); font-size: 11.5px; font-variant-numeric: tabular-nums; }}
+  .play {{ padding: 3px 9px; font-size: 11.5px; }}
+  .beat {{
+    color: #6a7488; font-style: italic; font-size: 13.5px;
+    padding: 4px 12px 4px 98px; margin: 2px 0;
+  }}
+  .beat::before {{ content: "("; }}
+  .beat::after {{ content: ")"; }}
+  footer {{ margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--edge); color: var(--dim); font-size: 12.5px; }}
+  @media (max-width: 640px) {{
+    .line {{ grid-template-columns: 1fr; gap: 5px; }}
     .control {{ justify-content: flex-start; }}
+    .beat {{ padding-left: 12px; }}
   }}
 </style>
 </head>
 <body>
 <main>
   <header>
-    <h1>The shed — voice test</h1>
-    <div class="sub">Piper, local. Amanda: southern English female. The suit: northern English male.</div>
+    <h1>{title}</h1>
+    <div class="sub">{subtitle}</div>
   </header>
 
   <div class="bar">
     <button class="primary" id="all">Play the scene</button>
-    <div class="meta">{len(lines)} lines · {total:.1f}s</div>
+    <div class="meta">{spoken} lines · {total:.0f}s{f" · from {html.escape(source)}" if source else ""}</div>
   </div>
 
   <div class="note">
     <div>
       <span class="label">Seth's voice, three ways</span>
-      <strong>Dry</strong>: as the model made it. <strong>Small speaker</strong>: only what a 3&Prime; driver in a
-      chassis can reproduce — narrow band, working hard, breaking up slightly. <strong>In the machine</strong>: the
-      same, plus the short bright reflections of a metal body, which is a comb rather than a room.
-      No motor hum — that is the game's ambience, not part of a line.
+      <strong>Dry</strong> as the model made it · <strong>Small speaker</strong> what a 3&Prime; driver in a chassis can
+      reproduce · <strong>In the machine</strong> the same, plus the short bright reflections of a metal body.
+      All three are matched to the same loudness, so a difference you hear is character, not volume.
     </div>
     <div class="toggle" id="suit">
       <button data-mode="plain" class="on">dry</button>
-      <button data-mode="speaker">small speaker</button>
-      <button data-mode="machine">in the machine</button>
+      <button data-mode="speaker">speaker</button>
+      <button data-mode="machine">machine</button>
     </div>
   </div>
 
@@ -169,8 +205,8 @@ def main() -> None:
   </div>
 
   <footer>
-    Generated by <code>tools/demo.py</code> from <code>lines.json</code> and the renders.
-    One scene, one script. The toggle swaps only Seth's audio; nobody else changes.
+    Generated by <code>tools/demo.py</code> from <code>lines.json</code>. Pauses are the script's own.
+    Space plays or stops the scene.
   </footer>
 </main>
 
@@ -180,12 +216,13 @@ def main() -> None:
   let playing = false;
   const audio = new Audio();
 
-  document.querySelectorAll(".line").forEach((el) => {{
-    el.querySelector(".play").addEventListener("click", () => {{
-      stop();
-      play(el);
-    }});
-  }});
+  const lines = () => [...document.querySelectorAll(".line")];
+  const srcFor = (el) => el.dataset[mode.value] || el.dataset.plain;
+
+  lines().forEach((el) => el.querySelector(".play").addEventListener("click", () => {{
+    stop();
+    play(el);
+  }}));
 
   document.querySelectorAll("#suit button").forEach((b) => {{
     b.addEventListener("click", () => {{
@@ -193,24 +230,21 @@ def main() -> None:
       document.querySelectorAll("#suit button").forEach((x) => x.classList.toggle("on", x === b));
       if (current) {{
         const at = audio.currentTime;
-        audio.src = current.dataset[mode.value];
+        audio.src = srcFor(current);
         audio.currentTime = at;
         if (playing) audio.play();
       }}
     }});
   }});
 
-  function srcFor(el) {{
-    return el.dataset[mode.value] || el.dataset.plain;
-  }}
-
   function play(el) {{
     current = el;
     el.classList.add("playing");
+    el.scrollIntoView({{ block: "nearest", behavior: "smooth" }});
     audio.src = srcFor(el);
     audio.play();
     playing = true;
-    audio.onended = () => setTimeout(next, 340);
+    audio.onended = () => setTimeout(next, (parseFloat(el.dataset.pause) || 0.35) * 1000);
   }}
 
   function stop() {{
@@ -223,21 +257,21 @@ def main() -> None:
 
   function next() {{
     if (!playing) return;
-    const lines = [...document.querySelectorAll(".line")];
-    const i = lines.indexOf(current);
-    if (i === -1 || i + 1 >= lines.length) {{ stop(); return; }}
+    const all = lines();
+    const i = all.indexOf(current);
     current.classList.remove("playing");
-    play(lines[i + 1]);
+    if (i === -1 || i + 1 >= all.length) {{ stop(); return; }}
+    play(all[i + 1]);
   }}
 
   document.getElementById("all").addEventListener("click", () => {{
     if (playing) {{ stop(); return; }}
-    const first = document.querySelector(".line");
-    if (first) {{ document.querySelectorAll(".line").forEach((el) => el.classList.remove("playing")); play(first); }}
+    const first = lines()[0];
+    if (first) play(first);
   }});
 
   window.addEventListener("keydown", (e) => {{
-    if (e.code === "Space") {{
+    if (e.code === "Space" && e.target.tagName !== "BUTTON") {{
       e.preventDefault();
       document.getElementById("all").click();
     }}
@@ -249,12 +283,7 @@ def main() -> None:
 
     out = ROOT / "demo.html"
     out.write_text(page)
-    print(f"{out.relative_to(ROOT.parent.parent)}  ({out.stat().st_size / 1024:.0f} KB, {len(lines)} lines)")
-
-    quiet = [line["id"] for line in lines if not (ROOT / "audio" / f"{line['id']}.suit.wav").exists()
-             and line["speaker"] == "IT"]
-    if quiet:
-        print(f"note: no treated render for {', '.join(quiet)} — run tools/scene.sh first")
+    print(f"{out.relative_to(ROOT.parent.parent)}  ({out.stat().st_size / 1024 / 1024:.1f} MB, {spoken} lines, {total:.0f}s)")
 
 
 if __name__ == "__main__":

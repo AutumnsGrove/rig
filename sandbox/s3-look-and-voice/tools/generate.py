@@ -101,6 +101,10 @@ def main() -> None:
     loaded: dict[str, object] = {}
 
     for line in lines:
+        # Stage directions are part of the script and not part of the audio.
+        if "speaker" not in line:
+            continue
+
         speaker = line["speaker"]
         if args.speaker and speaker != args.speaker:
             continue
@@ -135,6 +139,15 @@ def main() -> None:
         manifest = [m for m in manifest if m["id"] != line["id"]] + [entry]
         manifest.sort(key=lambda m: m["id"])
         print(f"{line['id']}  {speaker:7} {seconds:5.2f}s  {line['text']}")
+
+    # The manifest describes the scene that exists now: entries for lines that
+    # have been cut, or whose audio is gone, would be lies the game would play.
+    wanted = {line["id"] for line in lines if "speaker" in line}
+    manifest = [
+        m for m in manifest
+        if m["id"] in wanted and (ROOT / m["file"]).exists()
+    ]
+    manifest.sort(key=lambda m: m["id"])
 
     manifest_path.write_text(json.dumps(manifest, indent="\t") + "\n")
     print(f"\n{len(manifest)} lines in {manifest_path.relative_to(ROOT)}")
