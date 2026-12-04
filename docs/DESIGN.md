@@ -424,6 +424,9 @@ week instead of a year.
 | D56 | **A suit-only obstacle announces itself three ways:** the shape of the thing, the machine naming it, and somebody showing you first. **Not** by failure — she did not pick it. It answers the S0 finding that nothing in the rehearsal said the bulkhead needed the rig | 2026-12-03 |
 | D57 | **Loss is real, but gentler than EVE's.** Consequence is wanted; destruction-as-meaning is not. What gentleness costs is undecided | 2026-12-03 |
 | D61 | **The salvage is not hers.** The claim belongs to her employer, so building a way off the planet means taking what is legally theirs | 2026-12-03 |
+| D64 | **The rig's camera sits wide** — about 10 m back and 4 m up, so it reads scale against the terrain rather than filling the frame | 2026-12-03 |
+| D63 | **S1 starts on foot with the wreck in sight.** She begins at the bottom of the hill and the thing she was sent to recover is visible above her — D6's "maybe you don't even start with one", with a goal in view | 2026-12-03 |
+| D62 | **S1's world is grey-box; the two bodies are styled** — silhouette, colour and scale, because reading which body you are is the thesis. The terrain is allowed to be ugly | 2026-12-03 |
 | D60 | **The ship she was born on was scrapped, and she watched it go.** It outlived its use before she did | 2026-12-03 |
 | D59 | **A contractor above sent her, not the captain.** The job arrives down a chain on the orbital ship; whoever signed it she may never meet | 2026-12-03 |
 | D58 | **The job is recovering a wreck.** An earlier crew's ship or machine went down and she is sent to strip it — salvage's first object, and how she comes to find somebody else's broken suit | 2026-12-03 |
