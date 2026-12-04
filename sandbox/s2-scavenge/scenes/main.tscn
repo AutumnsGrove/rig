@@ -292,6 +292,7 @@ position = Vector3(0, 1, 30)
 script = ExtResource("1_player")
 max_floor_angle_deg = 40.0
 sprint_multiplier = 1.7
+hidden_in_first_person = PackedStringArray("Head", "Torso")
 
 [node name="Collision" type="CollisionShape3D" parent="Player"]
 position = Vector3(0, 0.85, 0)

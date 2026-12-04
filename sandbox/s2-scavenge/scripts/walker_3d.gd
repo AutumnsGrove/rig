@@ -29,10 +29,14 @@ extends CharacterBody3D
 @export var mouse_sensitivity: float = 0.0022
 
 ## How the body handles being looked out of. A machine hides all of itself,
-## because the view would otherwise be the inside of a box; a person hides only
-## her head and keeps her arms, so first person has hands in it (D68).
+## because the view would otherwise be the inside of a box (D68).
 @export var hide_body_in_first_person: bool = false
-@export var hide_head_in_first_person: bool = true
+
+## Parts to hide in first person, by name under Shell. A person hides her head
+## and her torso: the torso's top face sits three centimetres under the eye and
+## is wide enough to fill the frame, which reads as a bar across the world. Her
+## arms and legs stay, so first person still has hands in it.
+@export var hidden_in_first_person: PackedStringArray = PackedStringArray(["Head"])
 
 @export var arm_height: float = 1.2
 @export var arm_length: float = 4.5
@@ -78,9 +82,10 @@ func use_view() -> void:
 	if shell != null:
 		shell.visible = not (first_person and hide_body_in_first_person)
 
-		var head_mesh := shell.get_node_or_null("Head") as Node3D
-		if head_mesh != null:
-			head_mesh.visible = not (first_person and hide_head_in_first_person)
+		for name in hidden_in_first_person:
+			var part := shell.get_node_or_null(name) as Node3D
+			if part != null:
+				part.visible = not first_person
 
 	active_camera().make_current()
 
