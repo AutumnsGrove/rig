@@ -24,6 +24,12 @@ extends CharacterBody3D
 @export var starts_in_first_person: bool = true
 @export var mouse_sensitivity: float = 0.0022
 
+## How the body handles being looked out of. A machine hides all of itself,
+## because the view would otherwise be the inside of a box; a person hides only
+## her head and keeps her arms, so first person has hands in it (D68).
+@export var hide_body_in_first_person: bool = false
+@export var hide_head_in_first_person: bool = true
+
 @export var arm_height: float = 1.2
 @export var arm_length: float = 4.5
 @export var arm_pitch: float = -0.12
@@ -61,11 +67,14 @@ func active_camera() -> Camera3D:
 	return eye if first_person else chase
 
 
-## Point the right camera and hide your own hide when you are inside it looking
-## out, which the rig has to do or the view is the inside of a box.
+## Point the right camera, and decide how much of your own body to draw.
 func use_view() -> void:
 	if shell != null:
-		shell.visible = not first_person
+		shell.visible = not (first_person and hide_body_in_first_person)
+
+		var head_mesh := shell.get_node_or_null("Head") as Node3D
+		if head_mesh != null:
+			head_mesh.visible = not (first_person and hide_head_in_first_person)
 
 	active_camera().make_current()
 
