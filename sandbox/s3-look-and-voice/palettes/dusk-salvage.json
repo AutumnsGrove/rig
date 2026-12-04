@@ -1,0 +1,70 @@
+{
+  "name": "dusk-salvage",
+  "note": "The sandbox's own dusk. Cool steel and shadow, warmed only where rust and the eye are.",
+  "colours": [
+    {
+      "name": "night",
+      "hex": "#0B0E14"
+    },
+    {
+      "name": "deep",
+      "hex": "#151A24"
+    },
+    {
+      "name": "shadow",
+      "hex": "#232A38"
+    },
+    {
+      "name": "cool",
+      "hex": "#333D4E"
+    },
+    {
+      "name": "steel",
+      "hex": "#4A5568"
+    },
+    {
+      "name": "steel-lit",
+      "hex": "#6B7688"
+    },
+    {
+      "name": "pale",
+      "hex": "#8C97A6"
+    },
+    {
+      "name": "bone",
+      "hex": "#C3CAD3"
+    },
+    {
+      "name": "warm-white",
+      "hex": "#E8E2D6"
+    },
+    {
+      "name": "rust-dark",
+      "hex": "#3A2E28"
+    },
+    {
+      "name": "rust",
+      "hex": "#5C4033"
+    },
+    {
+      "name": "rust-lit",
+      "hex": "#8A5A3B"
+    },
+    {
+      "name": "copper",
+      "hex": "#B07C4A"
+    },
+    {
+      "name": "amber",
+      "hex": "#D9A35E"
+    },
+    {
+      "name": "oxide",
+      "hex": "#7A4A3A"
+    },
+    {
+      "name": "moss",
+      "hex": "#2E3B33"
+    }
+  ]
+}

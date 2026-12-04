@@ -1,0 +1,70 @@
+{
+  "name": "cold-salvage",
+  "note": "Pushed cold and green. Reads more alien, more machine, less friendly \u2014 and loses the dusk.",
+  "colours": [
+    {
+      "name": "black",
+      "hex": "#070A0C"
+    },
+    {
+      "name": "night",
+      "hex": "#101619"
+    },
+    {
+      "name": "deep",
+      "hex": "#1A2428"
+    },
+    {
+      "name": "slate",
+      "hex": "#25343A"
+    },
+    {
+      "name": "teal",
+      "hex": "#354A52"
+    },
+    {
+      "name": "teal-lit",
+      "hex": "#4C666E"
+    },
+    {
+      "name": "grey",
+      "hex": "#6B878F"
+    },
+    {
+      "name": "pale",
+      "hex": "#8FA9B0"
+    },
+    {
+      "name": "bone",
+      "hex": "#C2D2D6"
+    },
+    {
+      "name": "brown-dark",
+      "hex": "#2A2320"
+    },
+    {
+      "name": "brown",
+      "hex": "#463229"
+    },
+    {
+      "name": "rust",
+      "hex": "#6B4A38"
+    },
+    {
+      "name": "copper",
+      "hex": "#8E6A45"
+    },
+    {
+      "name": "orange",
+      "hex": "#C08A52"
+    },
+    {
+      "name": "sand",
+      "hex": "#E0B070"
+    },
+    {
+      "name": "moss",
+      "hex": "#43563F"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "name": "warm-dusk",
+  "note": "Pushed warm. Softer, more fireside; risks looking like a different game to the one S2 played.",
+  "colours": [
+    {
+      "name": "black",
+      "hex": "#120D0A"
+    },
+    {
+      "name": "umber",
+      "hex": "#1E1512"
+    },
+    {
+      "name": "brown",
+      "hex": "#2C201A"
+    },
+    {
+      "name": "brown-lit",
+      "hex": "#3D2C23"
+    },
+    {
+      "name": "leather",
+      "hex": "#52392C"
+    },
+    {
+      "name": "rust",
+      "hex": "#6B4A37"
+    },
+    {
+      "name": "copper",
+      "hex": "#8A6244"
+    },
+    {
+      "name": "tan",
+      "hex": "#A87A52"
+    },
+    {
+      "name": "sand",
+      "hex": "#C79A6B"
+    },
+    {
+      "name": "cream",
+      "hex": "#E0B98A"
+    },
+    {
+      "name": "paper",
+      "hex": "#F0DCC0"
+    },
+    {
+      "name": "stone",
+      "hex": "#5A4A3F"
+    },
+    {
+      "name": "grey-green",
+      "hex": "#47504A"
+    },
+    {
+      "name": "sage",
+      "hex": "#8A8F7E"
+    },
+    {
+      "name": "red",
+      "hex": "#B03A2E"
+    },
+    {
+      "name": "amber",
+      "hex": "#D98E3C"
+    }
+  ]
+}
