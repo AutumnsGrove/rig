@@ -88,6 +88,10 @@ func _run() -> void:
 	var second := await _walk_to(main, tower.global_position + Vector3(0, 0, 4.5), 6.0)
 	check("it can reach the tower with the cart", second < 4.0)
 	check("the cart came with it", cart.global_position.distance_to(cart_start) > 8.0)
+
+	# Stop walking and let it catch up, the way it does when you arrive.
+	await _frames(90)
+	print("      cart is %.1f m behind" % main.rig.global_position.distance_to(cart.global_position))
 	check("the cart is close enough to hand over", main._cart_in_reach())
 
 	main._interact()
@@ -160,7 +164,13 @@ func _fetch_to_cart(main: Node3D, cart: Node3D, part_name: String, expected: int
 func _walk_to(main: Node3D, target: Vector3, seconds: float) -> float:
 	var body: CharacterBody3D = main.driven
 	var offset := target - body.global_position
-	body.rotation.y = atan2(-offset.x, -offset.z)
+
+	# The body's own facing is not what moves it — movement is measured against
+	# where the camera points, so turn *that*. Setting rotation alone left this
+	# helper walking the same compass direction whatever target it was given,
+	# and it passed by being roughly in line.
+	body.look_yaw = atan2(-offset.x, -offset.z)
+	body.rotation.y = body.look_yaw
 
 	Input.action_press("move_forward")
 
@@ -169,6 +179,11 @@ func _walk_to(main: Node3D, target: Vector3, seconds: float) -> float:
 		await physics_frame
 		var flat := Vector2(body.global_position.x - target.x, body.global_position.z - target.z)
 		closest = minf(closest, flat.length())
+
+		# Stop walking on arrival rather than walking past and reporting the
+		# best moment of the overshoot.
+		if flat.length() < 1.0:
+			break
 
 	Input.action_release("move_forward")
 	return closest
