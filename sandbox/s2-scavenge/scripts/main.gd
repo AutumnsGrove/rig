@@ -61,7 +61,7 @@ func _process(_delta: float) -> void:
 		var part := _nearest_part()
 		if part != null:
 			if part.needs_machine and driven != rig:
-				bits.append("too heavy for Amanda")
+				bits.append("too heavy for Amanda — Seth could lift it")
 			else:
 				bits.append("E   pick up")
 

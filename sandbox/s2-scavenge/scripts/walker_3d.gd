@@ -7,6 +7,13 @@ extends CharacterBody3D
 ## difference between a person and a machine is entirely numbers and shapes:
 ## speed, jump, height, how steep a hill it can hold, and whether it starts
 ## looking through its own eyes.
+##
+## Third person is an orbit, not a leash. The mouse moves `look_yaw`, which is
+## where the camera wants to be, and the body only turns to face where it is
+## walking. Stand still and the camera goes wherever you point it — round the
+## front of her if you like — and walking forward puts it behind you again
+## because that is where forward is. First person is the old rule: the mouse is
+## the neck, so the body turns with it.
 
 @export var speed: float = 4.5
 @export var jump_velocity: float = 4.5
@@ -28,14 +35,18 @@ extends CharacterBody3D
 @export var starts_in_first_person: bool = true
 @export var mouse_sensitivity: float = 0.0022
 
+## How fast the body swings round to face where it is walking in third person.
+## First person has no use for it — there the mouse turns the body directly.
+@export var turn_rate: float = 9.0
+
 ## How the body handles being looked out of. A machine hides all of itself,
 ## because the view would otherwise be the inside of a box (D68).
 @export var hide_body_in_first_person: bool = false
 
-## Parts to hide in first person, by name under Shell. A person hides her head
-## and her torso: the torso's top face sits three centimetres under the eye and
-## is wide enough to fill the frame, which reads as a bar across the world. Her
-## arms and legs stay, so first person still has hands in it.
+## Parts to hide in first person, by name under Shell. A person hides only her
+## head: her chest is hers to look down at, and it now sits low enough under the
+## eye that it reads as a body rather than as a bar across the world. Arms and
+## legs stay, so first person still has hands in it.
 @export var hidden_in_first_person: PackedStringArray = PackedStringArray(["Head"])
 
 @export var arm_height: float = 1.2
@@ -45,6 +56,10 @@ extends CharacterBody3D
 var driven := false
 var first_person := true
 var carrying := false
+
+## Where the camera is pointing, in radians about Y. In first person this is the
+## body's own facing; in third person it is the orbit and the body is free.
+var look_yaw := 0.0
 
 @onready var head: Node3D = $Head
 @onready var arm: SpringArm3D = $SpringArm
@@ -62,6 +77,7 @@ func _ready() -> void:
 	arm.spring_length = arm_length
 	arm.rotation.x = arm_pitch
 	first_person = starts_in_first_person
+	look_yaw = rotation.y
 	use_view()
 	capture_mouse()
 
@@ -79,6 +95,9 @@ func active_camera() -> Camera3D:
 
 ## Point the right camera, and decide how much of your own body to draw.
 func use_view() -> void:
+	if first_person:
+		rotation.y = look_yaw
+
 	if shell != null:
 		shell.visible = not (first_person and hide_body_in_first_person)
 
@@ -87,7 +106,14 @@ func use_view() -> void:
 			if part != null:
 				part.visible = not first_person
 
+	_aim_arm()
 	active_camera().make_current()
+
+
+## The arm is a child of the body, so keeping the camera pointing where the
+## player put it means subtracting the body's own turn back out.
+func _aim_arm() -> void:
+	arm.rotation.y = wrapf(look_yaw - rotation.y, -PI, PI)
 
 
 func toggle_view() -> void:
@@ -117,16 +143,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		rotate_y(-event.relative.x * mouse_sensitivity)
+		look_yaw -= event.relative.x * mouse_sensitivity
 
 		# Pitch whichever view is in use: your own neck in first person, the
 		# spring arm in third.
 		if first_person:
+			rotation.y = look_yaw
 			head.rotation.x = clampf(
 				head.rotation.x - event.relative.y * mouse_sensitivity,
 				deg_to_rad(-85.0), deg_to_rad(85.0)
 			)
 		else:
+			_aim_arm()
 			arm.rotation.x = clampf(
 				arm.rotation.x - event.relative.y * mouse_sensitivity,
 				deg_to_rad(-70.0), deg_to_rad(15.0)
@@ -146,8 +174,17 @@ func _physics_process(delta: float) -> void:
 		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 
 	# "Forward" is -Z in Godot, and get_vector's y is negative for the forward
-	# action, so this lands on the right axis without a sign to remember.
-	var direction := (transform.basis * Vector3(input.x, 0.0, input.y)).normalized()
+	# action, so this lands on the right axis without a sign to remember. It is
+	# measured against the camera rather than the body, so in third person A
+	# walks left across the screen instead of spinning the camera.
+	var direction := (Basis(Vector3.UP, look_yaw) * Vector3(input.x, 0.0, input.y)).normalized()
+
+	# In third person the body follows the walk; the camera does not follow the
+	# body. In first person they are the same thing already.
+	if not first_person and input != Vector2.ZERO:
+		var facing := atan2(-direction.x, -direction.z)
+		rotation.y = lerp_angle(rotation.y, facing, clampf(turn_rate * delta, 0.0, 1.0))
+		_aim_arm()
 
 	var moving := speed
 	if Input.is_action_pressed("sprint"):
