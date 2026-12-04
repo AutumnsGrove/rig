@@ -35,5 +35,8 @@ Conventional Commits, `type(scope): subject`, lowercase scope in this project's 
 (`inspiration`, `rules`, `docs`, `design`). Present tense, imperative, under 50 characters, no full stop. Commit
 as `Autumn Brown <autumn@grove.place>`.
 
-One branch per piece of work off `main`, one pull request. Nothing is published yet; the repo becomes public once
-it has a name.
+**Sandbox work commits straight to `main`** — no branch, no pull request. She lifted the one-branch-per-piece rule for
+the throwaway sandboxes because she merges in the UI herself and it stalls a solo loop. One branch and one pull request
+resume when the first build of the real game starts; check with her at that point rather than assuming.
+
+Nothing is published yet; the repo becomes public once it has a name.

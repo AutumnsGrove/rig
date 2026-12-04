@@ -437,23 +437,26 @@ week instead of a year.
 | D60 | **The ship she was born on was scrapped, and she watched it go.** It outlived its use before she did | 2026-12-03 |
 | D59 | **A contractor above sent her, not the captain.** The job arrives down a chain on the orbital ship; whoever signed it she may never meet | 2026-12-03 |
 | D58 | **The job is recovering a wreck.** An earlier crew's ship or machine went down and she is sent to strip it — salvage's first object, and how she comes to find somebody else's broken suit | 2026-12-03 |
+| D72 | **S2 has one heavy assembly, and the build site is the light tower itself.** The skeleton is already standing; the pieces you deliver clad it, and one prefab section — the only thing Seth is needed for — finishes the frame. Her words: "just one heavy for now, its a testing sandbox anwyays". The tower was already what S2 builds (D66), so a separate build site would have been a second object doing the same job | 2026-12-04 |
+| D73 | **The second voice draft is the working register.** She read both and preferred `voice-02.md` — "i thought it was better overall" — and does not want it refined now: "it doesnt need to be super refined right now - we can do story writing in future." The register is settled enough to write against; polishing the prose waits until the game needs it, and S3 loses its place in the queue to gameplay | 2026-12-04 |
 
 ## Open questions
 
-- **What tells you the suit is needed?** Her observation from the S0 rehearsal, and the sharpest open question in the
-  log: in the sandbox, "there's nothing that says 'oh this pillar only goes down when you're in the rig'". You found
-  out by walking into it. D34 requires an obstacle only the suit can open, and D45 forbids a meter — so the
-  information has to come from the world, the shape of the thing, the voice, or a failure. Not yet designed, and it
-  decides how the first build reads.
+- ~~**What tells you the suit is needed?**~~ *Part-settled by D56:* the shape of the thing, the machine naming it, and
+  somebody showing you first — not failure. Still open in practice: nothing in S2 has said "that is Seth's job" without
+  being walked into yet.
 - **"The suit in that one"** — two Subnautica suits were mentioned. Which one, and what is the second thing?
 - **Quests.** She declined GW2's map-instead-of-a-log, so the story spine is probably conventional — a log, asks, objectives. Not designed.
 - **EVE Online** — is the pull its *scale and player-driven economy*, its *space as a place to be*, or the fact that
   it is a world where other people matter? These lead to very different games.
 - **Multiplayer or single player.** Deferred by D7. Revisit before the world is authored, not after.
 - **Combat.** Raised only indirectly, through Titanfall. Is this a fighting game?
-- **Who is in the suit?** Her favourite was **an installed assistant** — a built-in thing like a flight computer with opinions — but she withheld it, correctly, because the protagonist does not exist yet and the voice has to fit them. Worked next.
-- **Does every suit have a voice, or only ours?** Blocked behind the same thing. The line between D6 and a chosen one.
+- ~~**Who is in the suit?**~~ Settled by D26–D33: an installed assistant that is an NPC in its own right, asks the
+  player to name it, cannot leave and cannot refuse.
+- ~~**Does every suit have a voice, or only ours?**~~ Settled by D19: standard fitment, and the world is full of people
+  arguing with their equipment.
 - **What forces a switch?** Terrain, enemies, tasks, wear, story. This is the mechanism behind D11 and it is not designed yet.
+  D68 made this sharper: with both bodies in both views, the camera no longer marks the switch at all.
 - **Do you start without a suit?** Her own suggestion, unbeaten so far: on foot first, equipped later.
 - **What is in orbit, and why would you go up?** D2 barely sketches it.
 - **Design language.** Explicitly unknown by her own account. Fine — it follows from the above.
