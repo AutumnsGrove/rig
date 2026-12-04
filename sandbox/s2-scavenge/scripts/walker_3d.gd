@@ -1,0 +1,149 @@
+extends CharacterBody3D
+## Anything you can drive: gravity, walking, sprinting, jumping, and two ways of
+## looking at it.
+##
+## Since D68 both bodies can be seen from either view, the camera stopped being
+## what distinguishes them — so this is now the only movement script, and the
+## difference between a person and a machine is entirely numbers and shapes:
+## speed, jump, height, how steep a hill it can hold, and whether it starts
+## looking through its own eyes.
+
+@export var speed: float = 4.5
+@export var jump_velocity: float = 4.5
+@export var gravity: float = 18.0
+
+## Held sprint multiplies the walk. Person 1.7, rig 1.35.
+@export var sprint_multiplier: float = 1.0
+
+## The steepest slope this body can stand on. Anything steeper is a wall to it,
+## which is the mechanism behind "the terrain decides" (D11).
+@export var max_floor_angle_deg: float = 45.0
+
+## Which way it looks when it is first driven. The body starts in its own eyes,
+## the rig starts wide (D64) — but either can be toggled (D68).
+@export var starts_in_first_person: bool = true
+@export var mouse_sensitivity: float = 0.0022
+
+@export var arm_height: float = 1.2
+@export var arm_length: float = 4.5
+@export var arm_pitch: float = -0.12
+
+var driven := false
+var first_person := true
+
+@onready var head: Node3D = $Head
+@onready var arm: SpringArm3D = $SpringArm
+@onready var eye: Camera3D = $Head/Camera
+@onready var chase: Camera3D = $SpringArm/Camera
+@onready var shell: Node3D = get_node_or_null("Shell")
+
+var _jump_queued := false
+
+
+func _ready() -> void:
+	floor_max_angle = deg_to_rad(max_floor_angle_deg)
+	arm.position.y = arm_height
+	arm.spring_length = arm_length
+	arm.rotation.x = arm_pitch
+	first_person = starts_in_first_person
+	use_view()
+
+
+func active_camera() -> Camera3D:
+	return eye if first_person else chase
+
+
+## Point the right camera and hide your own hide when you are inside it looking
+## out, which the rig has to do or the view is the inside of a box.
+func use_view() -> void:
+	if shell != null:
+		shell.visible = not first_person
+
+	active_camera().make_current()
+
+
+func toggle_view() -> void:
+	first_person = not first_person
+	use_view()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		return
+
+	if event.is_action_pressed("jump"):
+		queue_jump()
+		return
+
+	if driven and event.is_action_pressed("toggle_view"):
+		toggle_view()
+		return
+
+	if not driven:
+		return
+
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		rotate_y(-event.relative.x * mouse_sensitivity)
+
+		# Pitch whichever view is in use: your own neck in first person, the
+		# spring arm in third.
+		if first_person:
+			head.rotation.x = clampf(
+				head.rotation.x - event.relative.y * mouse_sensitivity,
+				deg_to_rad(-85.0), deg_to_rad(85.0)
+			)
+		else:
+			arm.rotation.x = clampf(
+				arm.rotation.x - event.relative.y * mouse_sensitivity,
+				deg_to_rad(-70.0), deg_to_rad(15.0)
+			)
+
+
+func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		velocity.y -= gravity * delta
+
+	if _jump_queued and driven and is_on_floor():
+		velocity.y = jump_velocity
+	_jump_queued = false
+
+	var input := Vector2.ZERO
+	if driven:
+		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+
+	# "Forward" is -Z in Godot, and get_vector's y is negative for the forward
+	# action, so this lands on the right axis without a sign to remember.
+	var direction := (transform.basis * Vector3(input.x, 0.0, input.y)).normalized()
+
+	var moving := speed
+	if Input.is_action_pressed("sprint"):
+		moving *= sprint_multiplier
+
+	velocity.x = direction.x * moving
+	velocity.z = direction.z * moving
+
+	move_and_slide()
+
+
+## A jump is a verb, so it arrives as an event and is consumed on the next
+## physics tick. Polling `is_action_just_pressed` reads more naturally and is
+## untestable: an injected press never produces an edge (the S0 lesson).
+func queue_jump() -> void:
+	_jump_queued = true
+
+
+func wake() -> void:
+	driven = true
+	velocity = Vector3.ZERO
+	show()
+	set_physics_process(true)
+
+
+## `in_world` true leaves it standing as scenery and lets it settle; false means
+## it is not there at all, because somebody is inside it.
+func park(in_world: bool) -> void:
+	driven = false
+	velocity = Vector3.ZERO
+	visible = in_world
+	set_physics_process(in_world)

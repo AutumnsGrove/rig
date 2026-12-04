@@ -7,8 +7,8 @@ Throwaway projects. **Nothing here is the game.** Each one exists to teach one t
 | Directory | What it teaches | Status |
 |---|---|---|
 | `s0-rehearsal/` | The engine and the agent workflow: scenes, scripts, signals, input, physics, UI, headless validation, export | **done** — built, played, exported |
-| `s1-two-modes/` | Two modes, one hill — the thesis in its smallest form | **playable** — first person, third person, one slope only the rig can climb |
-| `s2-scavenge/` | Gathering, inventory, carrying, one automatable machine | not started |
+| `s1-two-modes/` | Two modes, one hill — the thesis in its smallest form | **done** — playable, and merged |
+| `s2-scavenge/` | Gathering, carrying, building one machine, saving | **in progress** — dusk palette, one body script, view toggle |
 | `s3-voice/` | Dialogue, TTS generation, subtitles, the suit's limits | not started |
 
 Then the first build (D34) — one hillside, one hazard, one suit-only obstacle — which is *not* a sandbox and lives
