@@ -47,6 +47,14 @@ func _ready() -> void:
 	arm.rotation.x = arm_pitch
 	first_person = starts_in_first_person
 	use_view()
+	capture_mouse()
+
+
+## The pointer belongs to the game while somebody is playing. Losing this line is
+## what broke mouse look after the three-body scripts were merged: the capture
+## lived in the subclasses and went with them.
+func capture_mouse() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func active_camera() -> Camera3D:
@@ -74,6 +82,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event.is_action_pressed("jump"):
 		queue_jump()
+		return
+
+	# Esc gives the pointer back; a click takes it again, so nobody is stranded.
+	if event is InputEventMouseButton and event.pressed:
+		capture_mouse()
 		return
 
 	if driven and event.is_action_pressed("toggle_view"):
@@ -135,6 +148,7 @@ func queue_jump() -> void:
 
 func wake() -> void:
 	driven = true
+	capture_mouse()
 	velocity = Vector3.ZERO
 	show()
 	set_physics_process(true)
