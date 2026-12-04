@@ -3,16 +3,16 @@
 [ext_resource type="Script" path="res://scripts/part.gd" id="1_part"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_beam"]
-albedo_color = Color(0.27, 0.28, 0.27, 1)
+albedo_color = Color(0.33, 0.24, 0.19, 1)
 metallic = 0.5
 roughness = 0.6
 
 [sub_resource type="BoxMesh" id="Mesh_beam"]
 material = SubResource("Mat_beam")
-size = Vector3(2.6, 0.3, 0.3)
+size = Vector3(3.4, 0.5, 0.5)
 
 [sub_resource type="BoxShape3D" id="Shape_beam"]
-size = Vector3(2.6, 0.3, 0.3)
+size = Vector3(3.4, 0.5, 0.5)
 
 [node name="Beam" type="StaticBody3D" groups=["parts"]]
 script = ExtResource("1_part")

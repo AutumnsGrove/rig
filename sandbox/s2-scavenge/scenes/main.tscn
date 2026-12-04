@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://scripts/hud.gd" id="3_hud"]
 [ext_resource type="PackedScene" path="res://scenes/plate.tscn" id="5_plate"]
 [ext_resource type="PackedScene" path="res://scenes/beam.tscn" id="6_beam"]
+[ext_resource type="PackedScene" path="res://scenes/housing.tscn" id="7_housing"]
 [ext_resource type="PackedScene" path="res://scenes/rig.tscn" id="4_rig"]
 [ext_resource type="Script" path="res://scripts/walker_3d.gd" id="1_player"]
 
@@ -279,8 +280,12 @@ position = Vector3(-5.5, 14.6, -80)
 rotation = Vector3(0, 1.2, 0)
 
 [node name="Beam" parent="." instance=ExtResource("6_beam")]
-position = Vector3(0.5, 14.7, -84.5)
+position = Vector3(0.5, 14.65, -84.5)
 rotation = Vector3(0, 0.7, 0)
+
+[node name="Housing" parent="." instance=ExtResource("7_housing")]
+position = Vector3(-3.5, 14.95, -83)
+rotation = Vector3(0, -0.4, 0)
 
 [node name="Rig" parent="." instance=ExtResource("4_rig")]
 position = Vector3(8.5, 15.4, -83)
