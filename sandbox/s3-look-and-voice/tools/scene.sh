@@ -31,7 +31,7 @@ print(m.get('$id','AMANDA'))")"
 
   ffmpeg -loglevel error -y -i "$raw" -ar $rate -ac 1 "$work/$id.plain.wav"
 
-  if [ "$speaker" = "IT" ]; then
+  if [ "$speaker" = "SETH" ]; then
     ffmpeg -loglevel error -y -i "$raw" -ar $rate -ac 1 -af "$suit_filter" "audio/$id.suit.wav"
   fi
 done

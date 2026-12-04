@@ -1,11 +1,15 @@
 {
-	"note": "Piper models. Paths are this machine's; a throwaway sandbox may be absolute. AMANDA uses the voice Autumn already has in her-go.",
+	"note": "The engine is a choice per speaker. Kokoro's voices are the good ones; Piper is kept because it was the cheap first pass and its models are already local.",
 	"AMANDA": {
-		"model": "/Users/autumn/Documents/Projects/her-go/scripts/piper-voices/en_GB-southern_english_female-low.onnx",
-		"length_scale": 1.02
+		"engine": "kokoro",
+		"voice": "bf_lily",
+		"lang": "en-gb",
+		"speed": 1.0
 	},
-	"IT": {
-		"model": "/Users/autumn/.local/share/rig/voices/en_GB-northern_english_male-medium.onnx",
-		"length_scale": 1.08
+	"SETH": {
+		"engine": "kokoro",
+		"voice": "am_onyx",
+		"lang": "en-us",
+		"speed": 0.97
 	}
 }

@@ -9,7 +9,7 @@ Throwaway projects. **Nothing here is the game.** Each one exists to teach one t
 | `s0-rehearsal/` | The engine and the agent workflow: scenes, scripts, signals, input, physics, UI, headless validation, export | **done** — built, played, exported |
 | `s1-two-modes/` | Two modes, one hill — the thesis in its smallest form | **done** — playable, and merged |
 | `s2-scavenge/` | Gathering, carrying, building one machine, saving | **done** — built, played, and called finished by her |
-| `s3-look-and-voice/` | The look and the voice: pixel-art assets, dialogue, TTS, subtitles | **in progress** — twelve lines rendered with two local voices; no room yet |
+| `s3-look-and-voice/` | The look and the voice: pixel-art assets, dialogue, TTS, subtitles | **in progress** — twelve lines in two Kokoro voices, three candidate suit treatments, a listening page; no room yet |
 
 Then the first build (D34) — one hillside, one hazard, one suit-only obstacle — which is *not* a sandbox and lives
 somewhere else.
@@ -250,7 +250,10 @@ Planned in [`../docs/S3.md`](../docs/S3.md). The room does not exist yet; the vo
 # render every line, from lines.json, with the local voices
 uv run sandbox/s3-look-and-voice/tools/generate.py
 
-# build one file you can listen to: raw, and with the suit treated
+# three candidate renderings of Seth's voice: dry, small speaker, in the machine
+uv run sandbox/s3-look-and-voice/tools/treat.py
+
+# build one file you can listen to
 sandbox/s3-look-and-voice/tools/scene.sh
 open sandbox/s3-look-and-voice/audio/scene-shed-suit.wav
 
