@@ -24,8 +24,8 @@ The second section is the point of the whole folder. A note with no line in it i
 | Wayfarers | books | 2014–2021 · four novels | [wayfarers.md](wayfarers.md) | research done, her notes recorded |
 | Guild Wars 2 | game | 2012 · PC | [guild-wars-2.md](guild-wars-2.md) | research done, her notes pending |
 | Portal 2 | game | 2011 · PC, PS3, Xbox 360 | [portal-2.md](portal-2.md) | research done, her notes pending |
-| Minecraft | game | 2011 · everywhere | [minecraft.md](minecraft.md) | research done, her notes pending |
+| Minecraft | game | 2011 · everywhere | [minecraft.md](minecraft.md) | research done, her notes recorded |
 | Subnautica | game | 2018 · PC, consoles | [subnautica.md](subnautica.md) | research done, her notes recorded |
 | Astroneer | game | 2019 · PC, consoles | [astroneer.md](astroneer.md) | research done, her notes recorded |
-| EVE Online | game | 2003 · PC | [eve-online.md](eve-online.md) | research done, her notes pending |
-| Ready Player One | book / film | 2011 / 2018 | [ready-player-one.md](ready-player-one.md) | research done, her notes pending |
+| EVE Online | game | 2003 · PC | [eve-online.md](eve-online.md) | research done, her notes recorded |
+| Ready Player One | book / film | 2011 / 2018 | [ready-player-one.md](ready-player-one.md) | research done, her notes recorded |

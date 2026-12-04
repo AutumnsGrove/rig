@@ -1,0 +1,243 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/rig.tscn" id="3_rig"]
+[ext_resource type="Script" path="res://scripts/gate.gd" id="4_gate"]
+[ext_resource type="Script" path="res://scripts/beacon.gd" id="5_beacon"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="6_hud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1600, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(40, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gap"]
+size = Vector2(40, 290)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gate"]
+size = Vector2(40, 340)
+
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Sky" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.03, 1)
+
+[node name="Halo" type="Polygon2D" parent="Sky"]
+color = Color(0.13, 0.156, 0.204, 1)
+polygon = PackedVector2Array(1202.0, 118.0, 1200.7, 129.6, 1196.9, 140.6, 1190.7, 150.4, 1182.4, 158.7, 1172.6, 164.9, 1161.6, 168.7, 1150.0, 170.0, 1138.4, 168.7, 1127.4, 164.9, 1117.6, 158.7, 1109.3, 150.4, 1103.1, 140.6, 1099.3, 129.6, 1098.0, 118.0, 1099.3, 106.4, 1103.1, 95.4, 1109.3, 85.6, 1117.6, 77.3, 1127.4, 71.1, 1138.4, 67.3, 1150.0, 66.0, 1161.6, 67.3, 1172.6, 71.1, 1182.4, 77.3, 1190.7, 85.6, 1196.9, 95.4, 1200.7, 106.4)
+
+[node name="Star1" type="Polygon2D" parent="Sky"]
+color = Color(0.62, 0.67, 0.78, 0.75)
+polygon = PackedVector2Array(80, 42, 83, 42, 83, 45, 80, 45)
+
+[node name="Star2" type="Polygon2D" parent="Sky"]
+color = Color(0.62, 0.67, 0.78, 0.75)
+polygon = PackedVector2Array(215, 96, 218, 96, 218, 99, 215, 99)
+
+[node name="Star3" type="Polygon2D" parent="Sky"]
+color = Color(0.62, 0.67, 0.78, 0.75)
+polygon = PackedVector2Array(338, 28, 341, 28, 341, 31, 338, 31)
+
+[node name="Star4" type="Polygon2D" parent="Sky"]
+color = Color(0.62, 0.67, 0.78, 0.75)
+polygon = PackedVector2Array(470, 72, 473, 72, 473, 75, 470, 75)
+
+[node name="Star5" type="Polygon2D" parent="Sky"]
+color = Color(0.62, 0.67, 0.78, 0.75)
+polygon = PackedVector2Array(596, 34, 599, 34, 599, 37, 596, 37)
+
+[node name="Star6" type="Polygon2D" parent="Sky"]
+color = Color(0.62, 0.67, 0.78, 0.75)
+polygon = PackedVector2Array(688, 112, 691, 112, 691, 115, 688, 115)
+
+[node name="Star7" type="Polygon2D" parent="Sky"]
+color = Color(0.62, 0.67, 0.78, 0.75)
+polygon = PackedVector2Array(845, 54, 848, 54, 848, 57, 845, 57)
+
+[node name="Star8" type="Polygon2D" parent="Sky"]
+color = Color(0.62, 0.67, 0.78, 0.75)
+polygon = PackedVector2Array(962, 30, 965, 30, 965, 33, 962, 33)
+
+[node name="Star9" type="Polygon2D" parent="Sky"]
+color = Color(0.62, 0.67, 0.78, 0.75)
+polygon = PackedVector2Array(1064, 88, 1067, 88, 1067, 91, 1064, 91)
+
+[node name="Star10" type="Polygon2D" parent="Sky"]
+color = Color(0.62, 0.67, 0.78, 0.75)
+polygon = PackedVector2Array(1252, 46, 1255, 46, 1255, 49, 1252, 49)
+
+[node name="Star11" type="Polygon2D" parent="Sky"]
+color = Color(0.62, 0.67, 0.78, 0.75)
+polygon = PackedVector2Array(1384, 74, 1387, 74, 1387, 77, 1384, 77)
+
+[node name="Star12" type="Polygon2D" parent="Sky"]
+color = Color(0.62, 0.67, 0.78, 0.75)
+polygon = PackedVector2Array(1560, 28, 1563, 28, 1563, 31, 1560, 31)
+
+[node name="Star13" type="Polygon2D" parent="Sky"]
+color = Color(0.62, 0.67, 0.78, 0.75)
+polygon = PackedVector2Array(300, 140, 303, 140, 303, 143, 300, 143)
+
+[node name="Star14" type="Polygon2D" parent="Sky"]
+color = Color(0.62, 0.67, 0.78, 0.75)
+polygon = PackedVector2Array(1180, 132, 1183, 132, 1183, 135, 1180, 135)
+[node name="Sun" type="Polygon2D" parent="Sky"]
+color = Color(0.92, 0.62, 0.36, 1)
+polygon = PackedVector2Array(1184.0, 118.0, 1182.8, 126.8, 1179.4, 135.0, 1174.0, 142.0, 1167.0, 147.4, 1158.8, 150.8, 1150.0, 152.0, 1141.2, 150.8, 1133.0, 147.4, 1126.0, 142.0, 1120.6, 135.0, 1117.2, 126.8, 1116.0, 118.0, 1117.2, 109.2, 1120.6, 101.0, 1126.0, 94.0, 1133.0, 88.6, 1141.2, 85.2, 1150.0, 84.0, 1158.8, 85.2, 1167.0, 88.6, 1174.0, 94.0, 1179.4, 101.0, 1182.8, 109.2)
+
+[node name="Far" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.12, 1)
+
+[node name="Ridge" type="Polygon2D" parent="Far"]
+color = Color(0.172, 0.22, 0.298, 1)
+polygon = PackedVector2Array(-200, 400, -200, 300, -20, 203, 100, 225, 300, 167, 390, 211, 550, 185, 690, 219, 900, 159, 1010, 197, 1180, 221, 1330, 181, 1530, 207, 1660, 169, 1780, 213, 1860, 400)
+
+[node name="Mid" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.3, 1)
+
+[node name="Skyline" type="Polygon2D" parent="Mid"]
+color = Color(0.125, 0.161, 0.216, 1)
+polygon = PackedVector2Array(-200, 400, 40, 150, 70, 150, 70, 260, 150, 260, 150, 232, 232, 232, 232, 262, 282, 262, 282, 196, 300, 118, 318, 196, 318, 262, 360, 262, 360, 272, 520, 272, 520, 246, 556, 246, 556, 104, 566, 104, 566, 96, 578, 96, 578, 104, 588, 104, 588, 246, 662, 246, 662, 268, 700, 268, 700, 250, 822, 250, 822, 264, 858, 264, 858, 168, 892, 168, 892, 264, 950, 264, 950, 238, 1052, 238, 1052, 266, 1120, 266, 1120, 140, 1152, 140, 1152, 266, 1200, 266, 1200, 262, 1332, 262, 1332, 272, 1400, 272, 1400, 178, 1442, 178, 1442, 272, 1480, 272, 1480, 254, 1582, 254, 1582, 276, 1660, 276, 1660, 262, 1780, 262, 1780, 250, 1860, 400)
+
+[node name="Light1" type="Polygon2D" parent="Mid"]
+color = Color(0.96, 0.72, 0.36, 1)
+polygon = PackedVector2Array(56, 170, 61, 170, 61, 177, 56, 177)
+
+[node name="Light2" type="Polygon2D" parent="Mid"]
+color = Color(0.96, 0.72, 0.36, 1)
+polygon = PackedVector2Array(300, 190, 305, 190, 305, 197, 300, 197)
+
+[node name="Light3" type="Polygon2D" parent="Mid"]
+color = Color(0.96, 0.72, 0.36, 1)
+polygon = PackedVector2Array(570, 130, 575, 130, 575, 137, 570, 137)
+
+[node name="Light4" type="Polygon2D" parent="Mid"]
+color = Color(0.96, 0.72, 0.36, 1)
+polygon = PackedVector2Array(866, 190, 871, 190, 871, 197, 866, 197)
+
+[node name="Light5" type="Polygon2D" parent="Mid"]
+color = Color(0.96, 0.72, 0.36, 1)
+polygon = PackedVector2Array(1128, 170, 1133, 170, 1133, 177, 1128, 177)
+
+[node name="Light6" type="Polygon2D" parent="Mid"]
+color = Color(0.96, 0.72, 0.36, 1)
+polygon = PackedVector2Array(1408, 200, 1413, 200, 1413, 207, 1408, 207)
+
+[node name="Near" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.6, 1)
+
+[node name="Clutter" type="Polygon2D" parent="Near"]
+color = Color(0.094, 0.118, 0.161, 1)
+polygon = PackedVector2Array(-200, 400, 0, 400, 0, 300, 70, 300, 70, 286, 170, 286, 170, 302, 280, 302, 280, 266, 330, 266, 330, 302, 460, 302, 460, 290, 520, 290, 520, 306, 640, 306, 640, 268, 690, 268, 690, 306, 800, 306, 800, 300, 860, 300, 860, 284, 940, 284, 940, 304, 1080, 304, 1080, 296, 1140, 296, 1140, 268, 1180, 268, 1180, 304, 1280, 304, 1280, 290, 1380, 290, 1380, 306, 1470, 306, 1470, 278, 1512, 278, 1512, 306, 1600, 306, 1600, 296, 1700, 296, 1700, 306, 1860, 306, 1860, 400)
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(800, 340)
+
+[node name="Art" type="Polygon2D" parent="Floor"]
+color = Color(0.078, 0.094, 0.122, 1)
+polygon = PackedVector2Array(-800, -40, 800, -40, 800, 40, -800, 40)
+
+[node name="Collision" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Surface" type="Polygon2D" parent="."]
+color = Color(0.157, 0.188, 0.235, 1)
+polygon = PackedVector2Array(-20, 296, 1620, 296, 1620, 309, -20, 309)
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+position = Vector2(-20, 200)
+
+[node name="Art" type="Polygon2D" parent="WallLeft"]
+color = Color(0.118, 0.141, 0.18, 1)
+polygon = PackedVector2Array(-20, -240, 20, -240, 20, 240, -20, 240)
+
+[node name="Collision" type="CollisionShape2D" parent="WallLeft"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(1620, 200)
+
+[node name="Art" type="Polygon2D" parent="WallRight"]
+color = Color(0.118, 0.141, 0.18, 1)
+polygon = PackedVector2Array(-20, -240, 20, -240, 20, 240, -20, 240)
+
+[node name="Collision" type="CollisionShape2D" parent="WallRight"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Gate" type="StaticBody2D" parent="."]
+position = Vector2(900, 130)
+script = ExtResource("4_gate")
+
+[node name="Art" type="Polygon2D" parent="Gate"]
+color = Color(0.2, 0.24, 0.29, 1)
+polygon = PackedVector2Array(-20, -170, 20, -170, 20, 170, -20, 170)
+
+[node name="Stripe" type="Polygon2D" parent="Gate"]
+color = Color(0.9, 0.62, 0.28, 1)
+polygon = PackedVector2Array(-20, 40, 20, 40, 20, 52, -20, 52)
+
+[node name="Collision" type="CollisionShape2D" parent="Gate"]
+shape = SubResource("RectangleShape2D_gate")
+
+[node name="GapWall" type="StaticBody2D" parent="."]
+position = Vector2(1100, 105)
+
+[node name="Art" type="Polygon2D" parent="GapWall"]
+color = Color(0.118, 0.141, 0.18, 1)
+polygon = PackedVector2Array(-20, -145, 20, -145, 20, 145, -20, 145)
+
+[node name="Collision" type="CollisionShape2D" parent="GapWall"]
+shape = SubResource("RectangleShape2D_gap")
+
+[node name="Beacon" type="Node2D" parent="."]
+position = Vector2(1450, 300)
+script = ExtResource("5_beacon")
+
+[node name="Post" type="Polygon2D" parent="Beacon"]
+color = Color(0.28, 0.31, 0.36, 1)
+polygon = PackedVector2Array(-4, -64, 4, -64, 4, 0, -4, 0)
+
+[node name="Light" type="Polygon2D" parent="Beacon"]
+visible = false
+color = Color(0.96, 0.72, 0.36, 1)
+polygon = PackedVector2Array(-7, -74, 7, -74, 7, -64, -7, -64)
+
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("6_hud")
+
+[node name="Backdrop" type="ColorRect" parent="Hud"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 152.0
+offset_bottom = 60.0
+mouse_filter = 2
+color = Color(0.04, 0.05, 0.07, 0.82)
+
+[node name="State" type="Label" parent="Hud"]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 240.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(0.95, 0.78, 0.45, 1)
+theme_override_font_sizes/font_size = 11
+text = "ON FOOT"
+
+[node name="Prompt" type="Label" parent="Hud"]
+offset_left = 16.0
+offset_top = 32.0
+offset_right = 240.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(0.72, 0.77, 0.85, 1)
+theme_override_font_sizes/font_size = 11
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(180, 200)
+
+[node name="Rig" parent="." instance=ExtResource("3_rig")]
+position = Vector2(100, 200)
+
+[connection signal="opened" from="Gate" to="Beacon" method="light"]

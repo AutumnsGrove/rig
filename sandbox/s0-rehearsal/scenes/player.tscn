@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/walker.gd" id="1_walker"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(16, 28)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_walker")
+
+[node name="Art" type="Polygon2D" parent="."]
+color = Color(0.93, 0.71, 0.29, 1)
+polygon = PackedVector2Array(-8, -14, 8, -14, 8, 14, -8, 14)
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Camera" type="Camera2D" parent="."]
+limit_left = 0
+limit_top = 0
+limit_right = 1600
+limit_bottom = 360
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0

@@ -1,0 +1,300 @@
+[gd_scene load_steps=33 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="2_main"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/rig.tscn" id="4_rig"]
+[ext_resource type="Script" path="res://scripts/player_3d.gd" id="1_player"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.3, 0.38, 0.5, 1)
+sky_horizon_color = Color(0.66, 0.68, 0.7, 1)
+ground_bottom_color = Color(0.2, 0.2, 0.22, 1)
+ground_horizon_color = Color(0.58, 0.59, 0.6, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+ambient_light_energy = 0.7
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.62, 0.66, 0.72, 1)
+fog_density = 0.006
+
+[sub_resource type="StandardMaterial3D" id="Mat_ground"]
+albedo_color = Color(0.5, 0.51, 0.5, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_hill"]
+albedo_color = Color(0.44, 0.45, 0.44, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_rim"]
+albedo_color = Color(0.34, 0.35, 0.36, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_wreck"]
+albedo_color = Color(0.2, 0.21, 0.22, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="Shape_ground"]
+size = Vector3(400, 1, 400)
+
+[sub_resource type="BoxMesh" id="Mesh_ground"]
+material = SubResource("Mat_ground")
+size = Vector3(400, 1, 400)
+
+[sub_resource type="BoxShape3D" id="Shape_rim_ns"]
+size = Vector3(400, 4, 4)
+
+[sub_resource type="BoxShape3D" id="Shape_rim_ew"]
+size = Vector3(4, 4, 400)
+
+[sub_resource type="BoxMesh" id="Mesh_rim_ns"]
+material = SubResource("Mat_rim")
+size = Vector3(400, 4, 4)
+
+[sub_resource type="BoxMesh" id="Mesh_rim_ew"]
+material = SubResource("Mat_rim")
+size = Vector3(4, 4, 400)
+
+[sub_resource type="BoxShape3D" id="Shape_hill"]
+size = Vector3(40, 1, 60)
+
+[sub_resource type="BoxMesh" id="Mesh_hill"]
+material = SubResource("Mat_hill")
+size = Vector3(40, 1, 60)
+
+[sub_resource type="BoxShape3D" id="Shape_plateau"]
+size = Vector3(40, 20, 30)
+
+[sub_resource type="BoxMesh" id="Mesh_plateau"]
+material = SubResource("Mat_hill")
+size = Vector3(40, 20, 30)
+
+[sub_resource type="BoxShape3D" id="Shape_steep"]
+size = Vector3(24, 1, 14)
+
+[sub_resource type="BoxMesh" id="Mesh_steep"]
+material = SubResource("Mat_hill")
+size = Vector3(24, 1, 14)
+
+[sub_resource type="BoxShape3D" id="Shape_summit"]
+size = Vector3(24, 12, 14)
+
+[sub_resource type="BoxMesh" id="Mesh_summit"]
+material = SubResource("Mat_hill")
+size = Vector3(24, 12, 14)
+
+[sub_resource type="BoxShape3D" id="Shape_hull"]
+size = Vector3(10, 4, 6)
+
+[sub_resource type="BoxShape3D" id="Shape_nose"]
+size = Vector3(5, 3, 4)
+
+[sub_resource type="BoxMesh" id="Mesh_hull"]
+material = SubResource("Mat_wreck")
+size = Vector3(10, 4, 6)
+
+[sub_resource type="BoxMesh" id="Mesh_nose"]
+material = SubResource("Mat_wreck")
+size = Vector3(5, 3, 4)
+
+[sub_resource type="BoxMesh" id="Mesh_mast"]
+material = SubResource("Mat_wreck")
+size = Vector3(0.5, 9, 0.5)
+
+[sub_resource type="BoxMesh" id="Mesh_plate"]
+material = SubResource("Mat_wreck")
+size = Vector3(6, 0.3, 4)
+
+[sub_resource type="CapsuleShape3D" id="Shape_body"]
+radius = 0.35
+height = 1.7
+
+[node name="Main" type="Node3D"]
+script = ExtResource("2_main")
+
+[node name="World" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.75, 0.6, 0)
+light_energy = 1.1
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("Mesh_ground")
+
+[node name="Collision" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("Shape_ground")
+
+[node name="Rim" type="StaticBody3D" parent="."]
+
+[node name="MeshNorth" type="MeshInstance3D" parent="Rim"]
+position = Vector3(0, 2, -198)
+mesh = SubResource("Mesh_rim_ns")
+
+[node name="MeshSouth" type="MeshInstance3D" parent="Rim"]
+position = Vector3(0, 2, 198)
+mesh = SubResource("Mesh_rim_ns")
+
+[node name="MeshEast" type="MeshInstance3D" parent="Rim"]
+position = Vector3(198, 2, 0)
+mesh = SubResource("Mesh_rim_ew")
+
+[node name="MeshWest" type="MeshInstance3D" parent="Rim"]
+position = Vector3(-198, 2, 0)
+mesh = SubResource("Mesh_rim_ew")
+
+[node name="ShapeNorth" type="CollisionShape3D" parent="Rim"]
+position = Vector3(0, 2, -198)
+shape = SubResource("Shape_rim_ns")
+
+[node name="ShapeSouth" type="CollisionShape3D" parent="Rim"]
+position = Vector3(0, 2, 198)
+shape = SubResource("Shape_rim_ns")
+
+[node name="ShapeEast" type="CollisionShape3D" parent="Rim"]
+position = Vector3(198, 2, 0)
+shape = SubResource("Shape_rim_ew")
+
+[node name="ShapeWest" type="CollisionShape3D" parent="Rim"]
+position = Vector3(-198, 2, 0)
+shape = SubResource("Shape_rim_ew")
+
+[node name="Hill" type="StaticBody3D" parent="."]
+position = Vector3(0, 6.65, -49)
+rotation = Vector3(0.2443, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hill"]
+mesh = SubResource("Mesh_hill")
+
+[node name="Collision" type="CollisionShape3D" parent="Hill"]
+shape = SubResource("Shape_hill")
+
+[node name="Plateau" type="StaticBody3D" parent="."]
+position = Vector3(0, 4.4, -93.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Plateau"]
+mesh = SubResource("Mesh_plateau")
+
+[node name="Collision" type="CollisionShape3D" parent="Plateau"]
+shape = SubResource("Shape_plateau")
+
+[node name="Steep" type="StaticBody3D" parent="."]
+position = Vector3(0, 19.44, -113.08)
+rotation = Vector3(0.8727, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Steep"]
+mesh = SubResource("Mesh_steep")
+
+[node name="Collision" type="CollisionShape3D" parent="Steep"]
+shape = SubResource("Shape_steep")
+
+[node name="Summit" type="StaticBody3D" parent="."]
+position = Vector3(0, 19.12, -124.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Summit"]
+mesh = SubResource("Mesh_summit")
+
+[node name="Collision" type="CollisionShape3D" parent="Summit"]
+shape = SubResource("Shape_summit")
+
+[node name="Wreck" type="StaticBody3D" parent="."]
+
+[node name="Hull" type="MeshInstance3D" parent="Wreck"]
+position = Vector3(2, 16.4, -88)
+rotation = Vector3(0.04, 0.35, 0.12)
+mesh = SubResource("Mesh_hull")
+
+[node name="Nose" type="MeshInstance3D" parent="Wreck"]
+position = Vector3(-6, 16, -92)
+rotation = Vector3(0, -0.5, 0.2)
+mesh = SubResource("Mesh_nose")
+
+[node name="Mast" type="MeshInstance3D" parent="Wreck"]
+position = Vector3(5, 19.5, -93)
+rotation = Vector3(0, 0, 0.18)
+mesh = SubResource("Mesh_mast")
+
+[node name="Plate" type="MeshInstance3D" parent="Wreck"]
+position = Vector3(0, 14.6, -95)
+rotation = Vector3(0.1, 0.6, -0.25)
+mesh = SubResource("Mesh_plate")
+
+[node name="HullCollision" type="CollisionShape3D" parent="Wreck"]
+position = Vector3(2, 16.4, -88)
+rotation = Vector3(0.04, 0.35, 0.12)
+shape = SubResource("Shape_hull")
+
+[node name="NoseCollision" type="CollisionShape3D" parent="Wreck"]
+position = Vector3(-6, 16, -92)
+rotation = Vector3(0, -0.5, 0.2)
+shape = SubResource("Shape_nose")
+
+[node name="Rig" parent="." instance=ExtResource("4_rig")]
+position = Vector3(8.5, 15.4, -83)
+
+[node name="Player" type="CharacterBody3D" parent="."]
+collision_layer = 2
+collision_mask = 1
+position = Vector3(0, 1, 30)
+script = ExtResource("1_player")
+max_floor_angle_deg = 40.0
+sprint_multiplier = 1.7
+
+[node name="Collision" type="CollisionShape3D" parent="Player"]
+position = Vector3(0, 0.85, 0)
+shape = SubResource("Shape_body")
+
+[node name="Head" type="Node3D" parent="Player"]
+position = Vector3(0, 1.55, 0)
+
+[node name="Camera" type="Camera3D" parent="Player/Head"]
+current = true
+fov = 78.0
+
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("3_hud")
+
+[node name="Backdrop" type="ColorRect" parent="Hud"]
+offset_left = 12.0
+offset_top = 606.0
+offset_right = 268.0
+offset_bottom = 712.0
+mouse_filter = 2
+color = Color(0.04, 0.05, 0.07, 0.82)
+
+[node name="State" type="Label" parent="Hud"]
+offset_left = 22.0
+offset_top = 614.0
+offset_right = 320.0
+offset_bottom = 640.0
+theme_override_colors/font_color = Color(0.95, 0.78, 0.45, 1)
+theme_override_font_sizes/font_size = 15
+text = "ON FOOT"
+
+[node name="Prompt" type="Label" parent="Hud"]
+offset_left = 22.0
+offset_top = 638.0
+offset_right = 320.0
+offset_bottom = 662.0
+theme_override_colors/font_color = Color(0.72, 0.77, 0.85, 1)
+theme_override_font_sizes/font_size = 14
+
+[node name="Coords" type="Label" parent="Hud"]
+offset_left = 22.0
+offset_top = 674.0
+offset_right = 320.0
+offset_bottom = 702.0
+theme_override_colors/font_color = Color(0.8, 0.85, 0.92, 1)
+theme_override_font_sizes/font_size = 15
+text = "x 0.0    y 0.0    z 0.0"
+

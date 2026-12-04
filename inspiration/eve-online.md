@@ -86,7 +86,27 @@ battle had 6,142 pilots in it; some engagements destroyed assets valued in the h
 
 ## What Autumn takes from it
 
-*Hers. Not to be filled in from the research above.*
+Hers, recorded 2026-12-03 from the research discussion — picked, then quoted rather than paraphrased.
+
+**Wanted: the scale of it, shown by time.** "Five minutes of approach and the planet hasn't grown" is the technique she
+is keeping: vastness as patience rather than a number on a HUD. That one transfers directly to a planet, a sky, or a
+ship hanging overhead.
+
+**Wanted: resource extraction as the spine, in a system consistent enough to be reasoned about.** "The market becomes a
+mirror of the activities of all participants" is taken as a *standard*, not as a system to add: gather honestly enough
+that a player can predict the world and plan against it. A resource fudged for convenience cannot carry meaning.
+
+**Wanted: space as a place to be.** Stations, silence, the long approach — not a map you click through.
+
+**Wanted, but gentler than EVE does it.** Asked directly, her answer was "I want it gentler" — so consequence is
+wanted and EVE's severity is not. What was offered from the research was destruction-as-meaning: the lost ship stays
+lost, and that is what makes it worth having. The design keeps the meaning and refuses the sentence. What "gentler"
+means in practice — a recoverable loss, a costly one, a slower one — is not decided (D57).
+
+**Open question this leaves:** the market-mirror is a multiplayer mechanism. Everything extraordinary about EVE is
+emergent and needs a population we will not have (D7), so what "the system tells the truth" means with one player in it
+has not been asked yet.
+
 
 ## Where it points
 

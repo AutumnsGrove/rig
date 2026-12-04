@@ -186,10 +186,9 @@ can carry*, which is what she asked for when she named Portal 2.
 
 ### Still open in this outline
 
-- What the assignment actually is, and who gave it.
-- What the ship you were born on was, and whether it still exists.
+- What the wreck actually was, whose it was, and what is still in it.
 - Whether the crew are shipborn too, or local.
-- What abandoning the work would cost, and who would object.
+- Whether the contractor above ever becomes a person with a name.
 - Whether the voice's "credentials" belong to the last operator of this suit.
 
 ### The voice in the suit, specified
@@ -335,9 +334,9 @@ these into usable lessons.
 
 | Game | What it is being pulled for | Researched |
 |---|---|---|
-| Minecraft | Resource collection, an open world that is a raw material rather than a set | no |
-| EVE Online | Scale, space, extraction, travel between worlds — all far out. **Clarified** | not yet |
-| Ready Player One | Multiple worlds with isolated stories and ways between them. Structural, far out | not yet |
+| Minecraft | Resource collection, an open world that is a raw material rather than a set | **yes** |
+| EVE Online | Scale, space, extraction, travel between worlds — all far out. **Clarified** | **yes** |
+| Ready Player One | Multiple worlds with isolated stories and ways between them. Structural, far out | **yes** |
 | Guild Wars 2 | A world that is alive without you; ambient reward and achievement; puzzles in the world | no |
 | Titanfall 2 | The pilot/titan feeling: more than you are, still nimble | yes |
 | Subnautica | Powered suits as a mechanical fantasy; exploration gated by preparation | no |
@@ -422,9 +421,23 @@ week instead of a year.
 | D53 | **A sandbox comes before the game.** A small demo on the same engine and workflow, throwable away, carrying no obligation to survive. The lesson from The Grove: earn the stack on something nobody cares about | 2026-12-03 |
 | D54 | **Godot with GDScript**, pending her veto. The deciding argument is that the whole project is plain text an agent can read, write and diff; the condition she set — third-party assets import cleanly — is answered in `TECH.md` | 2026-12-03 |
 | D55 | **Two sandboxes, not one.** A 2D rehearsal to learn the engine and the agent workflow, then a 3D game sandbox built in three increments: two modes on one hill, a scavenge loop, the voice | 2026-12-03 |
+| D56 | **A suit-only obstacle announces itself three ways:** the shape of the thing, the machine naming it, and somebody showing you first. **Not** by failure — she did not pick it. It answers the S0 finding that nothing in the rehearsal said the bulkhead needed the rig | 2026-12-03 |
+| D57 | **Loss is real, but gentler than EVE's.** Consequence is wanted; destruction-as-meaning is not. What gentleness costs is undecided | 2026-12-03 |
+| D61 | **The salvage is not hers.** The claim belongs to her employer, so building a way off the planet means taking what is legally theirs | 2026-12-03 |
+| D64 | **The rig's camera sits wide** — about 10 m back and 4 m up, so it reads scale against the terrain rather than filling the frame | 2026-12-03 |
+| D63 | **S1 starts on foot with the wreck in sight.** She begins at the bottom of the hill and the thing she was sent to recover is visible above her — D6's "maybe you don't even start with one", with a goal in view | 2026-12-03 |
+| D62 | **S1's world is grey-box; the two bodies are styled** — silhouette, colour and scale, because reading which body you are is the thesis. The terrain is allowed to be ugly | 2026-12-03 |
+| D60 | **The ship she was born on was scrapped, and she watched it go.** It outlived its use before she did | 2026-12-03 |
+| D59 | **A contractor above sent her, not the captain.** The job arrives down a chain on the orbital ship; whoever signed it she may never meet | 2026-12-03 |
+| D58 | **The job is recovering a wreck.** An earlier crew's ship or machine went down and she is sent to strip it — salvage's first object, and how she comes to find somebody else's broken suit | 2026-12-03 |
 
 ## Open questions
 
+- **What tells you the suit is needed?** Her observation from the S0 rehearsal, and the sharpest open question in the
+  log: in the sandbox, "there's nothing that says 'oh this pillar only goes down when you're in the rig'". You found
+  out by walking into it. D34 requires an obstacle only the suit can open, and D45 forbids a meter — so the
+  information has to come from the world, the shape of the thing, the voice, or a failure. Not yet designed, and it
+  decides how the first build reads.
 - **"The suit in that one"** — two Subnautica suits were mentioned. Which one, and what is the second thing?
 - **Quests.** She declined GW2's map-instead-of-a-log, so the story spine is probably conventional — a log, asks, objectives. Not designed.
 - **EVE Online** — is the pull its *scale and player-driven economy*, its *space as a place to be*, or the fact that

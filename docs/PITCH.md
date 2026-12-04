@@ -10,6 +10,11 @@ You were born on a ship, and it is not the one above. You work on the ship above
 why you are lowered onto a world you have never stood on, with a crew of a few: some down here with you, some
 keeping things running up there. You speak, and you have opinions.
 
+**The work is a recovery: something else came down first and did not come back up** (D58). You are not the first crew
+to be here, and what you were sent to strip is somebody else's loss before it is your job. The order arrives down a
+chain of command on the orbital ship, signed by a contractor you may never meet (D59) — so it is work, not a favour,
+and the thing you are sent to take is legally the employer's, not yours (D61).
+
 **Then the job goes wrong, and you are stranded.** That is the game. Not a posting — a wreck, a surface, and a way up
 that no longer works.
 
@@ -115,9 +120,9 @@ question: **does the transition have a rhythm you can feel?** A toggle that mere
   is the next artefact; a first attempt is in `samples/voice-01.md`.
 - Whether the first build still needs a *threat* now that combat is no longer central, or whether one thing that
   cannot be solved on foot is enough.
-- What the assignment is, and who gave it.
-- What the ship you were born on was, and whether it still exists.
-- Whether the crew are shipborn too, or local.
+- Whether the crew are shipborn too, or local — she has not said, and it decides what kind of household the ship above is.
+- What the wreck actually was, and whose — the job is recovering it (D58), and its shape is the story's first object.
+- Whether the contractor stays an institution or becomes a person with a name.
 - How the five spines interlock — the loop that connects gathering to story to combat to home.
 - Multiplayer: deferred, not closed.
 - Art, tone, register, design language. No decisions, and none wanted yet.

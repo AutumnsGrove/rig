@@ -6,13 +6,130 @@ Throwaway projects. **Nothing here is the game.** Each one exists to teach one t
 
 | Directory | What it teaches | Status |
 |---|---|---|
-| `s0-rehearsal/` | The engine and the agent workflow: scenes, scripts, signals, input, physics, UI, headless validation, export | project created, empty |
-| `s1-two-modes/` | Two modes, one hill — the thesis in its smallest form | not started |
+| `s0-rehearsal/` | The engine and the agent workflow: scenes, scripts, signals, input, physics, UI, headless validation, export | **done** — built, played, exported |
+| `s1-two-modes/` | Two modes, one hill — the thesis in its smallest form | **playable** — first person, third person, one slope only the rig can climb |
 | `s2-scavenge/` | Gathering, inventory, carrying, one automatable machine | not started |
 | `s3-voice/` | Dialogue, TTS generation, subtitles, the suit's limits | not started |
 
 Then the first build (D34) — one hillside, one hazard, one suit-only obstacle — which is *not* a sandbox and lives
 somewhere else.
+
+## S0 — the two-bodies rehearsal, as built
+
+A 1600 × 360 side-scroller in three layers of a dusk scrapyard. One body, one machine, one verb.
+
+```bash
+godot --path sandbox/s0-rehearsal        # play it
+godot -e --path sandbox/s0-rehearsal     # poke at it
+open sandbox/s0-rehearsal/build/S0Rehearsal.app   # the exported build
+```
+
+**Controls:** A/D or arrows to walk, Space/W/↑ to jump, **F** to step in or out of the rig.
+
+The level is the argument in miniature: a **bulkhead** that only the rig can shove open (it counts 26 px of lean and
+drops into its housing), then a **50 px gap** that only the body fits through, and a **beacon** at the end that lights
+when the bulkhead opens. The body is 28 px tall and pushes nothing; the rig is 64 px tall and pushes 55 px a second.
+Neither difference is a special case in code — it is a collision shape and a number in a scene file.
+
+**The shape worth carrying into S1:**
+
+| File | What it is |
+|---|---|
+| `scripts/walker.gd` | One movement script for both bodies. Speed, jump, gravity and push strength are `@export`, so the *scene* tunes the body, not the code |
+| `scenes/player.tscn`, `scenes/rig.tscn` | Two bodies, each with its own `Camera2D`. Swapping control is swapping which camera is current |
+| `scripts/main.gd` | Owns "who is driven" and the reach check. Neither body knows the other exists |
+| `scripts/gate.gd`, `scripts/beacon.gd` | The gate emits `opened`; a `[connection]` line in `main.tscn` wires it to `Beacon.light()`. Neither has heard of the other |
+| `scenes/main.tscn` | World, four parallax layers, the HUD, both bodies as instances |
+
+Everything is flat `Polygon2D` colour and no textures — the Astroneer argument (D44) taken literally, and it also means
+the whole sandbox diffs as text.
+
+### Her verdict, 2026-12-03
+
+> "it feels good enough. but very basic."
+
+The switch is legible and cheap to feel — a slower walk, a different camera, a lower jump, more weight — and she did
+not find it tiresome to switch. What S0 cannot show, and what the level has no answer for, is **telegraphing**: nothing
+in it says "this bulkhead only moves for the machine". You discover it by walking into it. That is a design question
+rather than a sandbox one, and it is recorded in [`../docs/DESIGN.md`](../docs/DESIGN.md).
+
+She is also right that a 2D side-scroller with grey boxes has little left to teach about the *feel* of the thesis. The
+workflow was the point, and the workflow works.
+
+### What it taught, in the order it bit
+
+1. **Nothing on screen was moving, so nothing looked like it was moving.** The first version had a flat colour and
+   one slab; a working camera read as frozen. Four parallax layers at 0.03 / 0.12 / 0.3 / 0.6 fixed it. Motion needs
+   something stationary to be measured against.
+2. **Nearer is darker.** The first palette had the near clutter darker than the floor and the far ridge darker than
+   the mid skyline, which inverted depth and made the foreground read as holes. Atmospheric perspective is free.
+3. **"Not driven" is not "not simulated."** Parking the rig switched its physics off, so it hung in the air at spawn
+   height, 107 units from a body standing underneath it — and the reach check was right to refuse.
+4. **A parked body walls a one-lane corridor.** In 2D there is nowhere to walk around a 44 px machine, and a solid
+   one left at a doorway is a dead end. Bodies live on collision layer 2, look only at layer 1 (the world), and never
+   collide with each other. That is a 2D cheat standing in for a 3D corner.
+5. **A lever left in the corridor blocks it too.** Anything the rig shoves has to take itself away, which is why the
+   gate drops into its housing rather than a separate valve opening it.
+6. **Verbs are events, movement is state.** An injected `Input.action_press` stays held for frames and never produces
+   an `is_action_just_pressed` edge, so a polled switch was untestable by the harness. The switch moved to
+   `_unhandled_input`; walking stayed polled in `_physics_process`.
+7. **Look at the picture, not the code.** A grey 3×3 speck after the HUD text looked like a stray glyph and was a
+   star authored at exactly the spot the half-transparent panel covers.
+
+## S1 — the two-modes hill, as built
+
+The thesis in its smallest testable form: a person walks up a hill, finds a machine standing beside a wreck, climbs in,
+and the hill continues — but only for the machine.
+
+```bash
+godot --path sandbox/s1-two-modes
+```
+
+**Controls:** WASD to walk, mouse to look, Shift to sprint, Space to jump, **F** to step in or out of the rig, Esc to
+release the cursor.
+
+| | body | rig |
+|---|---|---|
+| view | first person, eyes at 1.55 m | third person, spring arm 10.5 m back and tilted 9° down (D64) |
+| speed | 4.5 m/s, 7.65 sprinting | 3.0 m/s, 4.05 running |
+| jump | 0.55 m | 0.9 m |
+| height | 1.7 m | 3.6 m |
+| steepest slope it can stand on | 40° | 55° |
+| collides with | the world (layer 1) | the world (layer 1) |
+
+**The shape worth carrying forward:**
+
+| File | What it is |
+|---|---|
+| `scripts/walker_3d.gd` | Gravity, walking, sprinting, jumping, and driven-or-parked. Every number is `@export`, so the scene tunes the body |
+| `scripts/player_3d.gd` | Extends the walker with a first-person head: yaw on the body, pitch on the head, so looking up never rolls |
+| `scripts/rig_3d.gd` | Extends the walker with a `SpringArm3D`, which pulls the camera in instead of letting the hill clip through the lens |
+| `scripts/main.gd` | Owns who is driven, the reach check, the readout, and the 0.55 s camera handover between the two views |
+| `scenes/main.tscn` | Grey world: ground, rim, fog, a walkable hill, a plateau, a wreck, a 50° slope, a summit |
+
+**What it proved.** The switch is a thing you can feel: the view pulls back and the world gets slower and lower, and
+one place exists that the person cannot reach and the machine can. Terrain decides, not a door with a rule — which is
+closer to what the real game will lean on than S0's gate was. Her verdict on the S0 version applies here too: it works,
+it is basic, and a side-by-side grey box cannot tell you whether the *game* is good.
+
+**Deliberately not done here:** animating a person climbing into a machine. That needs a rigged body and a hatch, which
+is production work for the game, not for a sandbox — and if the camera move does not carry the moment, no animation
+would have saved it.
+
+### What it taught, in the order it bit
+
+1. **Hand-authored 3D geometry is a minefield, and every error is invisible in the file.** A ramp rotated the wrong way
+   made her walk underneath it; a floating plateau and a ramp that missed its top by 5 cm made her fall past both; a
+   ramp 10 m wide meant she walked around its edge at `x=8.3` and off a cliff. All three read perfectly and only
+   failed when something walked them.
+2. **`scene preflight` reporting `ready` does not mean the scene works.** A HUD method that did not exist threw every
+   frame while the scene booted and settled; the runtime errors were in `diagnostics`, not in `status`.
+3. **A `.tscn` referencing a missing sub-resource fails to parse entirely**, and the edit that causes it can be a
+   string replace that silently matched nothing. Validate after editing scene text by hand.
+4. **`game get` cannot read a 3D node's `position`** — it is derived from `transform`, which is the stored property. And
+   `game set` cannot coerce a `Transform3D`, so there is no teleporting a body around with the CLI; walk it.
+5. **A grey box has no scale until something else is in frame**, again. The wreck and the mast fixed the emptiness of a
+   plane; the rig fixed the emptiness of the hill.
 
 ## Engine and toolchain, as installed on 2026-12-03
 
@@ -21,7 +138,13 @@ somewhere else.
 | Godot | 4.7.2 stable, official | `/Applications/Godot.app`, `godot` on PATH via Homebrew |
 | Blender | 5.3.0 | `/Applications/Blender.app`, `blender` on PATH via Homebrew |
 | gda | 0.25.0, with the `[mcp]` extra | `~/.local/bin/gda`, `~/.local/bin/gda-mcp` (uv tool) |
+| Godot export templates | 4.7.2.stable | `~/Library/Application Support/Godot/export_templates/4.7.2.stable/` (1.9 GB unpacked) |
 | Python / uv | 3.13.13 / 0.10.12 | system / Homebrew |
+
+Export templates are **outside this repo on purpose** — a public git repo is the wrong home for a gigabyte of platform
+binaries. They are shared by every project on the machine, so S1 will find them already installed. To reinstall on a
+new machine, download `Godot_v4.7.2-stable_export_templates.tpz` from the Godot release page (1.28 GB), unpack its
+`templates/` directory to that path, and delete the archive.
 
 ## The MCP server
 
@@ -37,33 +160,53 @@ Two environment variables make it work, and both are mandatory — `gda` finds n
 **When we move to the next sandbox, `GDA_PROJECT` is the one line to change.** One server drives one project at a time.
 
 `GDA_PROJECT` is an absolute path, so **it only works on this machine**. This repo is public; if anyone clones it, they
-change that one line to their own checkout. gda resolves the project from `GDA_PROJECT`, then the MCP workspace roots,
-then cwd — but cwd is unreliable across MCP clients, which is why it is pinned explicitly here.
+change that one line to their own checkout.
 
 Exposure is `deferred`: 80 tools are not declared to the model until `tool_search` finds one, which keeps the context
 cost off until a tool is actually needed. Change `"exposure"` in `.pi/mcp.json` to `direct` or `codemode` if that turns
 out to be the wrong trade.
+
+`gda` also ships its own agent skill, vendored at [`.agents/skills/gda/SKILL.md`](../.agents/skills/gda/SKILL.md) and
+version-locked to the CLI. Regenerate with `gda skill --install --dir .agents/skills/gda`.
 
 ## Verified working
 
 Done end to end against `s0-rehearsal`, headless, no GUI involved:
 
 ```bash
-gda project create sandbox/s0-rehearsal --name "S0 Rehearsal"
 gda scene create scenes/main.tscn --root-type Node3D
 gda node add scenes/main.tscn --type CharacterBody3D --name Player
-gda script validate player.gd          # structured errors with line numbers
 gda script attach scenes/main.tscn --node Player --script player.gd
-gda scene validate scenes/main.tscn    # {"valid": true}
-gda scene preflight scenes/main.tscn   # boots headless, runs _ready, reports failures
+gda script validate scripts/walker.gd     # structured errors with line numbers
+gda scene validate scenes/main.tscn       # {"valid": true}
+gda scene preflight scenes/main.tscn      # boots headless, runs _ready, reports failures
+gda daemon start --windowed              # live session: inject input, read state, capture frames
+gda export run --preset macOS             # build/S0Rehearsal.app
+gda export smoke build/S0Rehearsal.app --quit-after 120 --strict
 ```
 
-And the asset pipeline: `blender --background --python export.py` producing a `.glb` in under a second, importable by
-Godot with no GUI. Blender and Godot both run fully headless, so an agent can drive the whole chain.
+The live daemon is what makes the loop real: it can press an action, read a node's properties from the running game,
+and capture the viewport with a receipt tying the image to a session and frame. Two things it cannot do: produce an
+`is_action_just_pressed` edge from an injected action (see trap 6 above), and read a computed method like
+`Camera2D.get_screen_center_position()` — only declared `GDA_CALLABLE` methods are callable.
 
-## Two traps found while setting this up
+Also proven: `blender --background --python export.py` produces a `.glb` in under a second, importable by Godot with
+no GUI, and both engines run fully headless, so an agent can drive the whole chain.
+
+## Traps found so far
 
 - **`gda` needs `GDA_GODOT` set explicitly.** It does not discover the Homebrew symlink. Every operation fails with
   `binary_not_found` until it is set.
-- **Attach a script with `gda script attach`, not `gda node set --property script`.** The latter refuses on purpose and
-  tells you why; the former verifies the script compiles and that its base type matches the node.
+- **Attach a script with `gda script attach`, not `gda node set --property script`.** The latter refuses on purpose
+  and tells you why; the former verifies the script compiles and that its base type matches.
+- **`gda script validate` reports a false error on any script with `class_name`** — `Class "X" hides a global script
+  class` — while `godot --headless --check-only --script` compiles the same file clean. Use a local
+  `const Foo := preload("res://…")` for the type instead of a global class name.
+- **Universal and arm64 macOS exports need `rendering/textures/vram_compression/import_etc2_astc`**, which defaults
+  to off. The export fails with a configuration error that reads like a bug in the preset.
+- **`gda node set` cannot write a `PackedVector2Array`**, so `Polygon2D.polygon` is hand-written in the `.tscn`. That is
+  fine — it is the point of a text format — but do not expect gda to author art.
+- **A windowed daemon session is a second copy of the game.** If somebody plays it while the daemon is stopped, held
+  injected input can make the world look broken. Start it, capture, stop it, and say so when a window will appear.
+- **Blender's FBX exporter writes at 100× scale** unless `Apply Scalings` is `FBX Units Scale`, and Godot is 1 unit =
+  1 metre. This will bite on the first imported model and looks like a Godot bug.
