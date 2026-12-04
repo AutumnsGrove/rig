@@ -7,12 +7,15 @@
 
 The manifest is the game's only input: id, speaker, text, file, seconds. Nothing
 in the game knows how the audio was made, so the engine — or a cloud voice — can
-be swapped without touching the game.
+be swapped without touching it.
 
-Two engines are wired up because the first was judged and rejected on quality:
-
-  kokoro  — the default. 24 kHz, and the voices are the good ones.
-  piper   — kept because it was the cheap first pass and the models are local.
+**Punctuation becomes time.** A text-to-speech model reads a whole line in one
+breath, so a full stop inside a long turn goes by almost unmarked; a person
+stops, breathes and starts again. Every line is therefore cut at sentence
+endings, synthesised a sentence at a time, and reassembled with real silence
+between the sentences. That is the same trick the Piper server in `her-go` uses
+(`clean_for_tts` + `split_punctuation`), ported here because it is the part that
+made sentences land.
 """
 # /// script
 # requires-python = ">=3.11,<3.14"
@@ -22,12 +25,49 @@ Two engines are wired up because the first was judged and rejected on quality:
 import argparse
 import json
 import os
+import re
 import wave
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
+
+# How long a reader stops for a full stop. Not a musical value — it is tuned
+# against 24 kHz Kokoro, where a period inside a long line otherwise vanishes.
+SENTENCE_PAUSE_MS = 170
+
+# Punctuation that ends a thought, and what a human does after it.
+_SENTENCE_END = re.compile(r"(?<=[.!?;])\s+")
+
+
+def clean_for_tts(text: str) -> str:
+    """Characters a speech model handles badly, rewritten as ones it handles."""
+    text = re.sub(r"\s*[—–]\s*", "; ", text)      # dashes are breath pauses
+    text = re.sub(r"\s*--+\s*", "; ", text)
+    text = re.sub(r"\s+-\s+", "; ", text)
+    text = re.sub(r"\.{2,}", ".", text)          # ellipsis muddles the pause
+    text = re.sub(r"\bhuh\b", "hmm", text, flags=re.IGNORECASE)
+    return text.strip()
+
+
+def fragments(text: str) -> list[str]:
+    """The line, cut where a person would stop."""
+    parts = [part.strip() for part in _SENTENCE_END.split(clean_for_tts(text))]
+    return [part for part in parts if part]
+
+
+def silence(ms: int, rate: int) -> np.ndarray:
+    return np.zeros(int(rate * ms / 1000), dtype=np.float32)
+
+
+def write_wav(path: Path, samples: np.ndarray, rate: int) -> None:
+    pcm = (np.clip(samples, -1.0, 1.0) * 32767).astype(np.int16)
+    with wave.open(str(path), "wb") as wav:
+        wav.setnchannels(1)
+        wav.setsampwidth(2)
+        wav.setframerate(rate)
+        wav.writeframes(pcm.tobytes())
 
 
 class Kokoro:
@@ -40,19 +80,14 @@ class Kokoro:
         self.model = Model(str(home / "kokoro-v1.0.onnx"), str(home / "voices-v1.0.bin"))
         self.cfg = cfg
 
-    def render(self, text: str, path: Path) -> None:
+    def say(self, text: str) -> tuple[np.ndarray, int]:
         samples, rate = self.model.create(
             text,
             voice=self.cfg["voice"],
             speed=self.cfg.get("speed", 1.0),
             lang=self.cfg.get("lang", "en-us"),
         )
-        pcm = (np.clip(samples, -1.0, 1.0) * 32767).astype(np.int16)
-        with wave.open(str(path), "wb") as wav:
-            wav.setnchannels(1)
-            wav.setsampwidth(2)
-            wav.setframerate(rate)
-            wav.writeframes(pcm.tobytes())
+        return np.asarray(samples, dtype=np.float32), rate
 
 
 class Piper:
@@ -64,28 +99,55 @@ class Piper:
         self.voice = PiperVoice.load(cfg["model"])
         self.cfg = cfg
 
-    def render(self, text: str, path: Path) -> None:
+    def say(self, text: str) -> tuple[np.ndarray, int]:
         from piper_tts.config import SynthesisConfig
 
         config = SynthesisConfig(length_scale=self.cfg.get("length_scale", 1.0))
-        with wave.open(str(path), "wb") as wav:
-            self.voice.synthesize_wav(text, wav, syn_config=config)
+        pieces: list[np.ndarray] = []
+        rate = 22050
+
+        for chunk in self.voice.synthesize(text, syn_config=config):
+            audio = getattr(chunk, "audio_float_array", None)
+            if audio is None:                      # older piper: (samples, rate)
+                audio, rate = chunk
+            else:
+                rate = getattr(chunk, "sample_rate", rate)
+            pieces.append(np.asarray(audio, dtype=np.float32))
+
+        return (np.concatenate(pieces) if pieces else np.zeros(1, np.float32)), rate
 
 
 ENGINES = {"kokoro": Kokoro, "piper": Piper}
 
 
+def render(engine, text: str, path: Path, pause_ms: int) -> None:
+    """Sentence by sentence, with silence where the sentences end."""
+    parts = fragments(text)
+    audio: list[np.ndarray] = []
+    rate = 24000
+
+    for i, part in enumerate(parts):
+        samples, rate = engine.say(part)
+        audio.append(samples)
+        if i < len(parts) - 1:
+            audio.append(silence(pause_ms, rate))
+
+    write_wav(path, np.concatenate(audio), rate)
+
+
 def build_engine(cfg: dict):
-    engine = cfg.get("engine", "kokoro")
-    if engine not in ENGINES:
-        raise SystemExit(f"unknown engine {engine!r} in voices.json")
-    return ENGINES[engine](cfg)
+    name = cfg.get("engine", "kokoro")
+    if name not in ENGINES:
+        raise SystemExit(f"unknown engine {name!r} in voices.json")
+    return ENGINES[name](cfg)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--speaker", help="only this speaker")
     parser.add_argument("--engine", help="override the engine for every speaker")
+    parser.add_argument("--sentence-pause", type=int, default=SENTENCE_PAUSE_MS,
+                        help="milliseconds of silence after a full stop")
     parser.add_argument("--out", default=None)
     args = parser.parse_args()
 
@@ -123,7 +185,7 @@ def main() -> None:
             loaded[key] = engine
 
         path = out_dir / f"{line['id']}.wav"
-        loaded[key].render(line["text"], path)
+        render(loaded[key], line["text"], path, args.sentence_pause)
 
         with wave.open(str(path), "rb") as wav:
             seconds = wav.getnframes() / float(wav.getframerate())
@@ -135,10 +197,10 @@ def main() -> None:
             "file": str(path.relative_to(ROOT)),
             "seconds": round(seconds, 2),
             "engine": loaded[key].name,
+            "sentences": len(fragments(line["text"])),
         }
         manifest = [m for m in manifest if m["id"] != line["id"]] + [entry]
-        manifest.sort(key=lambda m: m["id"])
-        print(f"{line['id']}  {speaker:7} {seconds:5.2f}s  {line['text']}")
+        print(f"{line['id']}  {speaker:7} {seconds:5.2f}s  {entry['sentences']}s  {line['text'][:60]}")
 
     # The manifest describes the scene that exists now: entries for lines that
     # have been cut, or whose audio is gone, would be lies the game would play.

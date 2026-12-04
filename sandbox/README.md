@@ -212,7 +212,11 @@ It got there by being played and disliked in specifics, which is the whole point
    reached. Wipe state in anything automated, and give a sandbox a visible reset.
 2. **An unbounded windowed capture is a window on somebody's desktop.** The screenshots are worth it; leaving one
    running is not. Bound it (`--quit-after`, a timeout) before starting it, every time.
-3. **A filter chain takes level out, and the ear hears that as character.** "In the machine" was judged as "just
+3. **A speech model does not stop at a full stop.** Kokoro reads a long turn in one breath, so the punctuation that
+   makes a paragraph readable disappears in the audio. Cutting each line at its sentence endings, synthesising a
+   sentence at a time and inserting real silence between them is the whole fix — and it is the same one the Piper server
+   in `her-go` already used. Steal from the working thing next door before inventing.
+4. **A filter chain takes level out, and the ear hears that as character.** "In the machine" was judged as "just
    quieter" — rightly, because a band-limit, a compressor and a comb filter had all removed energy and nothing had put
    it back. Every rendering is now measured and normalised to the same integrated loudness, so a difference that
    survives is a real one. Match before you argue.
