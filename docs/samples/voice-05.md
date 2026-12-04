@@ -76,9 +76,7 @@ liked — the eighteen thousand, the ship, the intimacy, the pauses. Her answers
 
 **AMANDA:** I was fifteen. I watched from a dock window with my hands on the glass. You could read its name across the front, in letters taller than I was.
 
-**SETH:** Which way did they cut it, the front first or the back?
-
-**AMANDA:** Back to front. And all I could think, the whole three hours, was that I don't know how that's done. I don't know what order you go in.
+**AMANDA:** How do they even take one apart? There's an order, there has to be an order. I stood on that dock for three hours and I still don't know what order they went in.
 
 **SETH:** Stern first. The drive goes in the first hour, because it's the heaviest part and the only part anyone pays for. After that the spine, and the ribs from the back forward, so the frame carries itself to the last cut. For a ship that size it's forty-one steps. I have never held a cutter. You have been holding one for weeks.
 

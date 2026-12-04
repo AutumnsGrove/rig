@@ -9,7 +9,7 @@ Throwaway projects. **Nothing here is the game.** Each one exists to teach one t
 | `s0-rehearsal/` | The engine and the agent workflow: scenes, scripts, signals, input, physics, UI, headless validation, export | **done** — built, played, exported |
 | `s1-two-modes/` | Two modes, one hill — the thesis in its smallest form | **done** — playable, and merged |
 | `s2-scavenge/` | Gathering, carrying, building one machine, saving | **done** — built, played, and called finished by her |
-| `s3-look-and-voice/` | The look and the voice: pixel-art assets, dialogue, TTS, subtitles | **in progress** — twelve lines in two Kokoro voices, three candidate suit treatments, a listening page; no room yet |
+| `s3-look-and-voice/` | The look and the voice: pixel-art assets, dialogue, TTS, subtitles | **voice half done** — five scenes, a local pipeline, and one script she calls good. The room has not been started |
 
 Then the first build (D34) — one hillside, one hazard, one suit-only obstacle — which is *not* a sandbox and lives
 somewhere else.
