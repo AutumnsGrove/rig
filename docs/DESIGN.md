@@ -427,6 +427,7 @@ week instead of a year.
 | D64 | **The rig's camera sits wide** — about 10 m back and 4 m up, so it reads scale against the terrain rather than filling the frame | 2026-12-03 |
 | D67 | **S2 includes save and load** — delivered parts, machine state, both bodies' positions — because the format is inherited by everything after it | 2026-12-03 |
 | D69 | **The world is at dusk: a static palette, not a cycle.** Dim sky, low ambient, fog, no clock — so a light that comes on has something to lift (D66) without putting a timer in a game that decided against them (D45) | 2026-12-03 |
+| D70 | **Working names: Amanda and Seth.** Her names for the protagonist and the rig, explicitly temporary so conversation has handles. Seth is what *we* call the machine, not canon: D32 still has it ask the player to name it | 2026-12-03 |
 | D68 | **Both bodies can toggle first and third person.** This revises D1: the camera no longer marks the switch, so the transfer has to carry itself by height, speed, weight and the moment itself. Each body still *starts* in its own view — eyes on foot, wide in the rig | 2026-12-03 |
 | D66 | **The one thing you build in S2 is a light that comes on.** A tower that powers up and lifts the dark, visible from the far side of the map | 2026-12-03 |
 | D65 | **Carrying is hands only.** One small part in your hands, one heavy part in the rig, nothing on your back — she noted you cannot see a back load and the rig has no third-person-on-foot to show it in | 2026-12-03 |
