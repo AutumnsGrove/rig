@@ -8,8 +8,8 @@ Throwaway projects. **Nothing here is the game.** Each one exists to teach one t
 |---|---|---|
 | `s0-rehearsal/` | The engine and the agent workflow: scenes, scripts, signals, input, physics, UI, headless validation, export | **done** — built, played, exported |
 | `s1-two-modes/` | Two modes, one hill — the thesis in its smallest form | **done** — playable, and merged |
-| `s2-scavenge/` | Gathering, carrying, building one machine, saving | **in progress** — the loop closes: gather, deliver, light, save |
-| `s3-voice/` | Dialogue, TTS generation, subtitles, the suit's limits | not started |
+| `s2-scavenge/` | Gathering, carrying, building one machine, saving | **done** — built, played, and called finished by her |
+| `s3-voice/` | The look and the voice: pixel-art assets, dialogue, TTS, subtitles | not started — planned in [`../docs/S3.md`](../docs/S3.md) |
 
 Then the first build (D34) — one hillside, one hazard, one suit-only obstacle — which is *not* a sandbox and lives
 somewhere else.
@@ -185,6 +185,24 @@ autoloads at boot and autosaves on delivery and on quit — so without a reset, 
 checks the tow lets go when the fourth makes it too heavy, saves with a full cart, reloads it, then tows the cart round
 the wreck to the tower with real movement input, hands the haul over, carries the head up, checks the lamp, and reloads
 the finished world. What no headless run can see is pixels. The look of the thing is her call, and always will be.
+
+### Her verdict, 2026-12-04
+
+> "i think on the lowkey.... this sandbox is done!"
+
+It got there by being played and disliked in specifics, which is the whole point of a sandbox:
+
+- **The haul was the problem, not the tower.** One piece at a time "was slow, it didnt feel very good doing it. just
+  felt like i was checking in boxes" — which produced the cart (D74), and the cart is what made carrying feel like
+  carrying.
+- **The camera was the other problem.** Third person snapped behind whoever you were, so you could never see their
+  front. The orbit model (D75) drew her strongest reaction of the session: "the orbit cam feels AMAZING so much better
+  for sure".
+- **First person needed to be a body, not a camera with arms.** Two attempts: one where her torso was hidden and the
+  ground shadow had no head, one where her own boxes filled the bottom of the frame. What works is a chest low enough to
+  look down at, arms at shoulder height, and hidden parts that still cast.
+- **The heavy piece asked a question instead of answering one.** "it was kind of like 'ok its too heavy for amanda....
+  so how do i get it????'" The prompt names Seth now. She is right that the real answer is a gameplay one.
 
 ### What it taught, in the order it bit
 

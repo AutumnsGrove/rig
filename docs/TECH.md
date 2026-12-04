@@ -150,7 +150,7 @@ Asset Library, which did not host files itself.
 
 It is younger and smaller than the Unity Asset Store. It is not empty, and no longer a real argument against Godot.
 
-## 9. The plan: two sandboxes, then the game
+## 9. The plan: three sandboxes, then the game
 
 Her structure, and it is more disciplined than a single demo:
 
@@ -159,7 +159,7 @@ Her structure, and it is more disciplined than a single demo:
 | **S0** | **A 2D rehearsal.** Engine installed, project created, scenes, scripts, signals, input, collision, UI, export, headless validation, a commit made by an agent. | Fast iteration and a gentler start. Every skill except 3D transfers. | Yes |
 | **S1** | **Two modes, one hill** (3D). Walk up on foot, get in the suit, walk up again. | The thesis test in its smallest form. | Yes |
 | **S2** | **A scavenge loop** (3D). Walk to a wreck, pick up parts, carry them back, build one machine. | Gathering, inventory, carrying, one automation object, saving. | Yes |
-| **S3** | **The voice** (3D). A room, the suit, dialogue, TTS generation, subtitles. | The writing-to-voice pipeline, end to end. | Yes |
+| **S3** | **The look and the voice** (3D). A room built from pixel-art assets we made, the suit and Amanda talking in it, TTS generation, subtitles. | The art direction at the intended scale, and the writing-to-voice pipeline, end to end. Both are S3's because both can only be judged in a picture with sound in it. Plan: [`S3.md`](S3.md) | Yes |
 | **then** | **The first build (D34).** One hillside, one hazard, one suit-only obstacle. | The game | No |
 
 Proposed layout: a `sandbox/` directory in this repo, one numbered subdirectory per project, each a self-contained
