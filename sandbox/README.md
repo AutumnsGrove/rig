@@ -7,7 +7,7 @@ Throwaway projects. **Nothing here is the game.** Each one exists to teach one t
 | Directory | What it teaches | Status |
 |---|---|---|
 | `s0-rehearsal/` | The engine and the agent workflow: scenes, scripts, signals, input, physics, UI, headless validation, export | **done** — built, played, exported |
-| `s1-two-modes/` | Two modes, one hill — the thesis in its smallest form | **in progress** — grey ground, first person on foot |
+| `s1-two-modes/` | Two modes, one hill — the thesis in its smallest form | **playable** — first person, third person, one slope only the rig can climb |
 | `s2-scavenge/` | Gathering, inventory, carrying, one automatable machine | not started |
 | `s3-voice/` | Dialogue, TTS generation, subtitles, the suit's limits | not started |
 
@@ -75,6 +75,61 @@ workflow was the point, and the workflow works.
    `_unhandled_input`; walking stayed polled in `_physics_process`.
 7. **Look at the picture, not the code.** A grey 3×3 speck after the HUD text looked like a stray glyph and was a
    star authored at exactly the spot the half-transparent panel covers.
+
+## S1 — the two-modes hill, as built
+
+The thesis in its smallest testable form: a person walks up a hill, finds a machine standing beside a wreck, climbs in,
+and the hill continues — but only for the machine.
+
+```bash
+godot --path sandbox/s1-two-modes
+```
+
+**Controls:** WASD to walk, mouse to look, Shift to sprint, Space to jump, **F** to step in or out of the rig, Esc to
+release the cursor.
+
+| | body | rig |
+|---|---|---|
+| view | first person, eyes at 1.55 m | third person, spring arm 10.5 m back and tilted 9° down (D64) |
+| speed | 4.5 m/s, 7.65 sprinting | 3.0 m/s, 4.05 running |
+| jump | 0.55 m | 0.9 m |
+| height | 1.7 m | 3.6 m |
+| steepest slope it can stand on | 40° | 55° |
+| collides with | the world (layer 1) | the world (layer 1) |
+
+**The shape worth carrying forward:**
+
+| File | What it is |
+|---|---|
+| `scripts/walker_3d.gd` | Gravity, walking, sprinting, jumping, and driven-or-parked. Every number is `@export`, so the scene tunes the body |
+| `scripts/player_3d.gd` | Extends the walker with a first-person head: yaw on the body, pitch on the head, so looking up never rolls |
+| `scripts/rig_3d.gd` | Extends the walker with a `SpringArm3D`, which pulls the camera in instead of letting the hill clip through the lens |
+| `scripts/main.gd` | Owns who is driven, the reach check, the readout, and the 0.55 s camera handover between the two views |
+| `scenes/main.tscn` | Grey world: ground, rim, fog, a walkable hill, a plateau, a wreck, a 50° slope, a summit |
+
+**What it proved.** The switch is a thing you can feel: the view pulls back and the world gets slower and lower, and
+one place exists that the person cannot reach and the machine can. Terrain decides, not a door with a rule — which is
+closer to what the real game will lean on than S0's gate was. Her verdict on the S0 version applies here too: it works,
+it is basic, and a side-by-side grey box cannot tell you whether the *game* is good.
+
+**Deliberately not done here:** animating a person climbing into a machine. That needs a rigged body and a hatch, which
+is production work for the game, not for a sandbox — and if the camera move does not carry the moment, no animation
+would have saved it.
+
+### What it taught, in the order it bit
+
+1. **Hand-authored 3D geometry is a minefield, and every error is invisible in the file.** A ramp rotated the wrong way
+   made her walk underneath it; a floating plateau and a ramp that missed its top by 5 cm made her fall past both; a
+   ramp 10 m wide meant she walked around its edge at `x=8.3` and off a cliff. All three read perfectly and only
+   failed when something walked them.
+2. **`scene preflight` reporting `ready` does not mean the scene works.** A HUD method that did not exist threw every
+   frame while the scene booted and settled; the runtime errors were in `diagnostics`, not in `status`.
+3. **A `.tscn` referencing a missing sub-resource fails to parse entirely**, and the edit that causes it can be a
+   string replace that silently matched nothing. Validate after editing scene text by hand.
+4. **`game get` cannot read a 3D node's `position`** — it is derived from `transform`, which is the stored property. And
+   `game set` cannot coerce a `Transform3D`, so there is no teleporting a body around with the CLI; walk it.
+5. **A grey box has no scale until something else is in frame**, again. The wreck and the mast fixed the emptiness of a
+   plane; the rig fixed the emptiness of the hill.
 
 ## Engine and toolchain, as installed on 2026-12-03
 
