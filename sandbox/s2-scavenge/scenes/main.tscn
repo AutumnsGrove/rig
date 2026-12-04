@@ -279,6 +279,14 @@ rotation = Vector3(0, -0.9, 0)
 position = Vector3(-5.5, 14.6, -80)
 rotation = Vector3(0, 1.2, 0)
 
+[node name="Plate4" parent="." instance=ExtResource("5_plate")]
+position = Vector3(5.5, 14.6, -79.5)
+rotation = Vector3(0, -0.3, 0.05)
+
+[node name="Plate5" parent="." instance=ExtResource("5_plate")]
+position = Vector3(-8, 14.6, -82.5)
+rotation = Vector3(0, 1.1, 0)
+
 [node name="Beam" parent="." instance=ExtResource("6_beam")]
 position = Vector3(0.5, 14.65, -84.5)
 rotation = Vector3(0, 0.7, 0)
