@@ -72,22 +72,24 @@ def main() -> None:
             path = Path(f"{base}.{suffix}.wav")
             return audio_uri(path, cache) if path.exists() else ""
 
-        plain = Path(f"{base}.norm.wav")
+        speaker = line["speaker"]
+        cls = "amanda" if speaker == "AMANDA" else "seth"
+
+        # Seth always plays through the machine chain (D81); everyone else dry.
+        preferred = "machine" if speaker == "SETH" else "norm"
+
+        plain = Path(f"{base}.{preferred}.wav")
         if not plain.exists():
             plain = ROOT / entry["file"]
 
         length = seconds(plain)
         total += length
         spoken += 1
-
-        speaker = line["speaker"]
-        cls = "amanda" if speaker == "AMANDA" else "seth"
         pause = line.get("pause", 0.35)
 
         rows.append(
             f"""      <div class="line {cls}" data-id="{line['id']}" data-pause="{pause}"
-           data-plain="{audio_uri(plain, cache)}" data-speaker="{variant('speaker')}"
-           data-machine="{variant('machine')}">
+           data-plain="{audio_uri(plain, cache)}">
         <div class="who">{html.escape(speaker)}</div>
         <div class="said">{html.escape(line['text'])}</div>
         <div class="control">
@@ -188,15 +190,9 @@ def main() -> None:
 
   <div class="note">
     <div>
-      <span class="label">Seth's voice, three ways</span>
-      <strong>Dry</strong> as the model made it · <strong>Small speaker</strong> what a 3&Prime; driver in a chassis can
-      reproduce · <strong>In the machine</strong> the same, plus the short bright reflections of a metal body.
-      All three are matched to the same loudness, so a difference you hear is character, not volume.
-    </div>
-    <div class="toggle" id="suit">
-      <button data-mode="plain" class="on">dry</button>
-      <button data-mode="speaker">speaker</button>
-      <button data-mode="machine">machine</button>
+      <span class="label">Seth</span>
+      A 3&Prime; driver in a sealed chassis, inside a metal body: narrow band, working hard, with the short bright
+      reflections of the casing. This is his voice, not a filter to be toggled (D81).
     </div>
   </div>
 
