@@ -425,6 +425,9 @@ week instead of a year.
 | D57 | **Loss is real, but gentler than EVE's.** Consequence is wanted; destruction-as-meaning is not. What gentleness costs is undecided | 2026-12-03 |
 | D61 | **The salvage is not hers.** The claim belongs to her employer, so building a way off the planet means taking what is legally theirs | 2026-12-03 |
 | D64 | **The rig's camera sits wide** — about 10 m back and 4 m up, so it reads scale against the terrain rather than filling the frame | 2026-12-03 |
+| D67 | **S2 includes save and load** — delivered parts, machine state, both bodies' positions — because the format is inherited by everything after it | 2026-12-03 |
+| D66 | **The one thing you build in S2 is a light that comes on.** A tower that powers up and lifts the dark, visible from the far side of the map | 2026-12-03 |
+| D65 | **Carrying is hands only.** One small part in your hands, one heavy part in the rig, nothing on your back — she noted you cannot see a back load and the rig has no third-person-on-foot to show it in | 2026-12-03 |
 | D63 | **S1 starts on foot with the wreck in sight.** She begins at the bottom of the hill and the thing she was sent to recover is visible above her — D6's "maybe you don't even start with one", with a goal in view | 2026-12-03 |
 | D62 | **S1's world is grey-box; the two bodies are styled** — silhouette, colour and scale, because reading which body you are is the thesis. The terrain is allowed to be ugly | 2026-12-03 |
 | D60 | **The ship she was born on was scrapped, and she watched it go.** It outlived its use before she did | 2026-12-03 |
