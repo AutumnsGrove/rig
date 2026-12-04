@@ -36,6 +36,8 @@ screenshots/
 sandbox/s3-look-and-voice/audio/
 sandbox/s3-look-and-voice/manifest.json
 sandbox/s3-look-and-voice/demo.html
+sandbox/s3-look-and-voice/cast.html
+sandbox/s3-look-and-voice/cast/
 
 # Handoffs are written for one session and deleted after reading.
 HANDOFF.md
