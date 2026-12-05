@@ -1,0 +1,173 @@
+# How the look gets made, free
+
+Written 2026-12-04, after the alcove comparison left the art half of S3 at a fork and she ruled out buying packs:
+"i want to do this whole project as cheaply as possible. hence using ai generated voices and ai generated code."
+Her one standing constraint on the method: "i'd RATHER have our own assets if thats a possibility."
+
+This is a map of what exists, what it costs, where the licences are, and the pipeline we would run. It is **not a
+decision**: the look is still hers to call ([`DESIGN.md`](DESIGN.md) D76, D78), and nothing here pre-empts it. Anything of
+mine is marked `[proposed]`.
+
+## The short version
+
+Three ways to get a material for nothing, and all three end in the same place: a 64 px PNG in our palette, made here.
+
+1. **Local AI.** A diffusion model on our own machine, plus a LoRA trained for materials or for pixel art. Slowest per
+   image, best at invention — wear, stains, variation. Free, and the only route that can make something nobody has
+   seen before.
+2. **CC0 photo scans.** Poly Haven and ambientCG, no account, no cost. This is how the commercial PS1 texture packs on
+   itch are actually made: "starts from a real CC0 photo scan, then graded, reduced to PS1 resolution and colour by a
+   script". Deterministic, instant, and the same pipeline.
+3. **Code.** What `tools/pixels.py` already does. Free, instant, diffs as text, total control — and the hardest to
+   make charming.
+
+## Why the first attempt at this failed
+
+From the `pixelmon` project's own write-up: *"real pixel art needs a model trained on pixel art. A general model
+downscaled just looks like a crushed photo."*
+
+That is exactly what the retint pass did — it took a photograph of stone and asked it to be a 16-colour drawing. And it
+is what the same failure looks like from the other side: [a workflow that graded its own outputs](https://github.com/Er2oneousbit/claude-code-game-kit/blob/main/workflows/local-pixel-art/README.md)
+marks "32 px tiles, whole-scene maps" as **not good enough**, which is the ceiling our 32 px script hit, independently.
+
+So the fix is not more effort at the drawing stage. It is a source trained or chosen *for the material*, plus a crush
+stage that is the same every time.
+
+## The pipeline `[proposed]`
+
+Five stages. The last three are code that either exists or is written now; the first two are where the choice lives.
+
+1. **Get a flat, evenly-lit, seamless material at 1024 px.** Not a picture of a wall — a *surface*. Material first,
+   marks second (see the rules below).
+2. **Make it genuinely tileable at generation time**, by wrapping the model's own convolutions (circular padding), not
+   by repairing the seam afterwards. If a source cannot tile, say so and don't hide it.
+3. **Flatten the light.** Divide out the low-frequency luminance so a baked vignette or a gradient cannot knit into a
+   grid when the tile repeats. `tools/crush.py --flatten` is this stage.
+4. **Crush.** Downsample to 64 px, take a per-material ramp from the palette, and dither with a 4×4 Bayer so a
+   five-step ramp reads as texture rather than as bands.
+5. **Judge it tiled, never at 1:1.** Render 3×3 and measure the wrap boundary against the interior. `tools/crush.py
+   --check` is this stage, and it exits non-zero.
+
+Stages 3–5 are the part that makes 40 unrelated sources look like one game. That is ours regardless of where the
+source came from.
+
+## What the gate already found
+
+`tools/crush.py --check` measured every tile S3 has made so far. Run on 2026-12-04, seam values are how much worse the
+wrap boundary is than an ordinary step between two neighbouring pixels — 1.0 means invisible, 2.0 is the limit here.
+
+| Set | Result |
+|---|---|
+| `pack/` — the CC0 photographic scans | `metal`, `plaster`, `stone` **pass** (seams 0.85–1.95, light 0.01–0.02). `wood` **fails**: seam_y 6.9, and the tile carries its own lighting (0.28) |
+| `retinted/` — our first crush onto the palette | **all four fail**, and each is worse than the source it came from: stone's seam_x went 0.87 → 2.68. The palette pass introduced the defect it was supposed to fix |
+| `pixel/` — the scripted 32 px tiles | **none of them tile.** They were drawn as though they would, but `panel` puts a highlight on one side only (first column 63, last 28), `crate`'s frame is asymmetric, and `planks` leaves a plank edge that does not meet its neighbour |
+
+Then the same four pack sources through the new crush stage, flatten included:
+
+- `metal`, `plaster`, `stone` pass every gate, seams 0.72–1.26.
+- `wood`'s baked light drops from 0.28 to 0.04 and its seam from 6.9 to 3.3. It still fails, and that is the honest
+  answer: the scan's plank ends do not meet, and no amount of grading makes two edges agree.
+
+Which is the argument for the gate existing at all: every one of those defects was invisible in the PNG and obvious the
+moment the tile repeated, and we had already shipped two of the three sets past our own eyes.
+
+## What already exists, and under what licence
+
+Verified from the model card or page on 2026-12-04. "Unverified" means the licence was not stated where we looked and
+must be confirmed before anything is built on it.
+
+| Model or pack | Base | Licence | What it does |
+|---|---|---|---|
+| [`Limbicnation/pixel-art-lora`](https://huggingface.co/Limbicnation/pixel-art-lora) | FLUX.2-klein-4B | Apache 2.0, base too, training data CC0 | Pixel-art sprites and game assets, 4-step inference, 512×512 RGBA |
+| [`lizozom/pixel-icon-lora-sdxl`](https://huggingface.co/lizozom/pixel-icon-lora-sdxl) | SDXL | Apache 2.0 | Draws a true 16×16 lattice on a 512 canvas, one logical pixel = 32 screen pixels, so extraction samples block centres rather than downscaling. Trained on 522 hand-made 16×16 icons |
+| [`dog-god/texture-synthesis-sdxl-lora`](https://huggingface.co/dog-god/texture-synthesis-sdxl-lora) | SDXL | Apache 2.0 | A *material* LoRA: `colormap` for albedo, plus `roughmap`, `normalmap`, `specmap`, `ambmap`, `heighmap`, `metalmap`. One prompt, a whole map set |
+| [`unsupervised-abdullah/pixel-art-sdxl-lora`](https://huggingface.co/unsupervised-abdullah/pixel-art-sdxl-lora) | SDXL | OpenRAIL++-M | 16×16 single-object sprites, plus a snap-to-grid post-process. Its card is explicit that characters, scenes and **tilesets** are out of scope |
+| [`nerijs/pixel-art-xl`](https://huggingface.co/nerijs/pixel-art-xl) | SDXL | **unverified** | The long-standing reference pixel LoRA; "pixel" is the trigger |
+| [Pixel Art Styles](https://civitai.com/models/629354/pixel-art-styles) | SDXL, FLUX, Pony, SD1 | FLUX dev is **non-commercial**; card says trained on MidJourney images | Popular, and a trap: not usable for a shippable game |
+
+**The trap worth naming once.** Most of the most-downloaded pixel-art LoRAs on Civitai are trained on MidJourney output
+and/or sit on FLUX-dev's non-commercial licence. The two Apache-2.0 models above are the ones that can sit under a game
+we intend to sell.
+
+**The pairing `[proposed]`.** FLUX.2-klein + the pixel LoRA for objects and props; SDXL + the material LoRA with
+`colormap` for surfaces; then `crush.py`. Apache 2.0 end to end.
+
+## Rules people learned by getting them wrong
+
+Taken from a texture set that was regenerated after each mistake, and from the pixel LoRA cards. They read like this
+project's own traps, one layer up.
+
+1. **Steps, not adjectives, produce detail.** At 8 steps limestone comes back as knitting; at 20 it comes back as
+   blocks with joints. Raise steps before rewriting the prompt.
+2. **Never phrase a prompt as a negation.** "No vertical streaks" returns vertical streaks. Say what you want.
+3. **Describe the material, not the object.** "Beams with lime plaster between them" gives a rigid grid. "Rough dark
+   oak timber boarding, wide aged planks" gives timber. Let the geometry make the shapes.
+4. **Do not anchor physical scale in the prompt.** Naming centimetres made every texture more abstract, not less.
+5. **An albedo is what a surface is, never how it was lit.** A baked vignette is invisible at 1:1 and quilts the moment
+   it tiles — one run baked a 4×4 grid of vignettes inside a single tile and rendered as a padded cell.
+6. **Judge textures tiled, never at 1:1.** Every defect above is invisible in the raw PNG.
+7. **Cross-fade a seam; never blur it.** Offset-and-blur removes the seam and bakes a smeared grey cross that repeats
+   across every wall, worse than the seam. Better still: make the model wrap, so there is no seam.
+
+## What the machine can do
+
+Her M4 Mac mini, 32 GB, which she has offered for asset generation and can be left on. It is in the class that published
+benchmarks cover, unlike the M2 laptop.
+
+| Model | Measured | Note |
+|---|---|---|
+| FLUX.2 klein 4B, 1024², 4 steps | **≈57 s per image** on M4 / 32 GB | Matched hardware, so this one is a real number rather than an extrapolation |
+| SDXL, 1024², 20–30 steps | ≈25–30 s on an M4 Pro; somewhat slower on a base M4 | ComfyUI on Metal is slower than Draw Things on the same Mac, by roughly 3× |
+
+A 40-texture set is roughly 40 minutes, unattended, for nothing. The M2 laptop with 16 GB would run the same thing with
+swap and take several times as long, which is why the mini matters.
+
+## How it would be driven `[proposed]`
+
+Tomorrow's shape, once she says go:
+
+1. **SSH to the mini**, Remote Login enabled, `caffeinate -s` so it does not nap mid-batch.
+2. **ComfyUI as a headless server**, bound to localhost, reached through `ssh -L 8188:localhost:8188`. It has the nodes
+   this needs — circular-padded seamless tiling, tile ControlNet, offset-seam previews — which a plain `diffusers`
+   script would mean reimplementing. Slower than Draw Things, but drivable and reproducible.
+3. **The workflow JSON lives in the repo.** Seeds, prompts, LoRA names and steps recorded per texture, so a texture can
+   be remade rather than mourned.
+4. **Models live outside the repo**, on the mini, like Kokoro already does. Nothing that is gigabytes goes in git.
+5. **Output goes to a staging folder**, never into the Godot project. Approved images are crushed; the rest is thrown
+   away, which is the point of a sandbox.
+6. **What is committed is the crushed texture** — 64×64, a few KB — plus its line in a manifest: source, palette, ramp,
+   model, seed, licence. The 1024 px source stays outside.
+
+Training our own LoRA is the later cohesion move, not the first one: it needs fifty approved textures to learn from, and
+the cheaper levers (a fixed prompt template, a seed family, and stage 3–5) come first.
+
+## What is not settled
+
+- **The look itself.** D76 says pixel art; D78 says 3D geometry with pixel textures; neither says which of the three
+  sources above, and the alcove comparison has not been judged.
+- **Whether the low-res framebuffer** (render at 240p, upscale nearest, grade the frame) is the thing that finally
+  unifies mixed sources. It is the standard trick in this style and it is untested here.
+- **Whether a bought or generated character can stand next to our box-built suit** and still read as two bodies at a
+  glance (D62). This is the question the whole asset budget hangs on.
+- **Licences marked unverified above.** Confirm from the model card before depending on them.
+
+## Sources
+
+Read 2026-12-04.
+
+- `Limbicnation/pixel-art-lora`, `lizozom/pixel-icon-lora-sdxl`, `dog-god/texture-synthesis-sdxl-lora`,
+  `unsupervised-abdullah/pixel-art-sdxl-lora`, `nerijs/pixel-art-xl` — Hugging Face model cards.
+- `pixelmon` (ComfyUI + SDXL + Pixel Art XL CLI, Mac MPS support, `--surface`, `--tile`, `--palette`) —
+  <https://github.com/grymmjack/pixelmon>.
+- Texture prompting rules, albedo and seam advice — <https://github.com/loktar00/agent-skills/blob/master/comfyui-krea2/SKILL.md>.
+- Agent-facing pixel-art workflows with an honest asset-type scorecard —
+  <https://github.com/Er2oneousbit/claude-code-game-kit/blob/main/workflows/local-pixel-art/README.md>.
+- Seamless tiling by circular padding, and the ComfyUI node stack for it —
+  <https://github.com/coffeegrind123/game-texture-forge-comfyui>.
+- On-device timing on M4 / 32 GB for FLUX.2 klein — <https://eight-engineering-blog.com/p1000>; Mac memory guidance —
+  <https://heiss-ui.vercel.app/hardware/mac-apple-silicon>.
+- CC0 scan sources: Poly Haven, ambientCG. The "scan then grade" recipe is described on the PS1 texture packs at
+  <https://the-atr0city.itch.io/psx-surfaces-architecture-masonry>.
+- Copyright: US Copyright Office, *Copyright and Artificial Intelligence, Part 2: Copyrightability* (Jan 2025),
+  <https://www.copyright.gov/ai>. Steam's content survey and AI disclosure,
+  <https://partner.steamgames.com/doc/gettingstarted/contentsurvey>.
