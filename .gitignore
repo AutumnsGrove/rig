@@ -45,5 +45,9 @@ sandbox/s3-look-and-voice/room/compare.png
 sandbox/s3-look-and-voice/room/textures-compare.png
 sandbox/s3-look-and-voice/room/textures-three-ways.png
 
+# Generated 1024 px sources live on the mini and in staging, never in the repo.
+# What is committed is the crushed 64 px tile and its manifest line.
+sandbox/s3-look-and-voice/staging/
+
 # Handoffs are written for one session and deleted after reading.
 HANDOFF.md

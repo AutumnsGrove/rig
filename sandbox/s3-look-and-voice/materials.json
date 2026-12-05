@@ -1,0 +1,68 @@
+{
+  "note": "The materials the alcove needs, written to the rules in docs/ART-METHODS.md §'Rules people learned by getting them wrong'. Read them before editing: a prompt names the surface, never the object standing on it; asks for flat even light, never a lit photograph; describes continuity, so the model wraps rather than ending at an edge; and anchors no physical scale, because naming centimetres made every test texture more abstract. No negative prompt is used on purpose — diffusion conditions on what you name, so 'no vertical streaks' is a request for vertical streaks. What is not wanted is left out.",
+  "base": {
+    "size": 1024,
+    "steps": 20,
+    "tiling": "both",
+    "note": "20 steps because steps, not adjectives, make detail: at 8 a limestone came back as knitting. Tiling is done by wrapping the model's convolutions; do not repair a seam afterwards."
+  },
+  "judge": "Look at it as a 3x3 repeat before anything else, then in the alcove at 320x180. A tile that passes at 1:1 has told you nothing.",
+  "materials": [
+    {
+      "name": "stone",
+      "ramp": "stone",
+      "seed": 1101,
+      "prompt": "seamless tileable texture, flat even ambient lighting, uniform brightness edge to edge, continuous surface of damp grey fieldstone blocks with dark recessed mortar, weathered, dusty, cold",
+      "used_for": "the alcove walls"
+    },
+    {
+      "name": "plaster",
+      "ramp": "plaster",
+      "seed": 1102,
+      "prompt": "seamless tileable texture, flat even ambient lighting, uniform brightness edge to edge, continuous surface of lime plaster over masonry, uneven trowelled finish, fine cracks, patches worn through to the wall beneath",
+      "used_for": "the back wall and the chimney breast"
+    },
+    {
+      "name": "planks",
+      "ramp": "wood",
+      "seed": 1103,
+      "prompt": "seamless tileable texture, flat even ambient lighting, uniform brightness edge to edge, rough dark oak timber boarding, wide aged planks, visible grain, dry split timber",
+      "used_for": "the bench and the crate sides"
+    },
+    {
+      "name": "steel",
+      "ramp": "metal",
+      "seed": 1104,
+      "prompt": "seamless tileable texture, flat even ambient lighting, uniform brightness edge to edge, continuous surface of pitted sheet steel, unbroken panel, dull cold grey, faint tool marks",
+      "used_for": "the door, the lamp housing, Seth's plating"
+    },
+    {
+      "name": "rust",
+      "ramp": "rust",
+      "seed": 1105,
+      "prompt": "seamless tileable texture, flat even ambient lighting, uniform brightness edge to edge, continuous surface of corroded steel, flaking paint over orange pitted rust, dry bloom of corrosion",
+      "used_for": "the barrel bands and the tower in S2"
+    },
+    {
+      "name": "canvas",
+      "ramp": "canvas",
+      "seed": 1106,
+      "prompt": "seamless tileable texture, flat even ambient lighting, uniform brightness edge to edge, continuous surface of heavy oiled canvas, tight weave, creased and weathered, dull ochre",
+      "used_for": "the tarp over the suit"
+    },
+    {
+      "name": "ground",
+      "ramp": "ground",
+      "seed": 1107,
+      "prompt": "seamless tileable texture, flat even ambient lighting, uniform brightness edge to edge, continuous surface of compacted dirt mixed with gravel and grit, churned and dusty, cool grey brown",
+      "used_for": "the alcove floor"
+    },
+    {
+      "name": "brick",
+      "ramp": "brick",
+      "seed": 1108,
+      "prompt": "seamless tileable texture, flat even ambient lighting, uniform brightness edge to edge, continuous surface of old red brickwork, worn faces, lime mortar, soot darkened",
+      "used_for": "the doorway surround, if the alcove keeps one"
+    }
+  ]
+}
