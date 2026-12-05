@@ -1,0 +1,15 @@
+{
+  "note": "Per-material ramps, darkest first. A texture supplies the shape; its ramp supplies the colour. Quantising against all sixteen colours is what turned stone speckled blue in the first pass — see docs/ART-METHODS.md.",
+  "ramps": {
+    "stone": ["shadow", "cool", "steel", "steel-lit", "pale"],
+    "metal": ["deep", "cool", "steel", "steel-lit"],
+    "wood": ["rust-dark", "rust", "rust-lit", "copper", "amber"],
+    "plaster": ["shadow", "cool", "steel-lit", "pale", "bone"],
+    "canvas": ["rust-dark", "cool", "steel", "pale", "bone"],
+    "brick": ["shadow", "rust-dark", "rust", "rust-lit", "oxide"],
+    "crate": ["rust-dark", "rust", "rust-lit", "amber"],
+    "panel": ["night", "deep", "cool", "steel", "steel-lit"],
+    "ground": ["night", "deep", "shadow", "cool", "oxide"],
+    "foliage": ["night", "deep", "shadow", "moss", "cool"]
+  }
+}
