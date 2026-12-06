@@ -1,5 +1,6 @@
 # OS + editor
 .DS_Store
+__pycache__/
 Thumbs.db
 *.swp
 .idea/
@@ -48,6 +49,14 @@ sandbox/s3-look-and-voice/room/textures-three-ways.png
 # Generated 1024 px sources live on the mini and in staging, never in the repo.
 # What is committed is the crushed 64 px tile and its manifest line.
 sandbox/s3-look-and-voice/staging/
+
+# The comparison page and the renders it points at are regenerated, not authored.
+sandbox/s3-look-and-voice/look.html
+sandbox/s3-look-and-voice/room/alcove-*.png
+sandbox/s3-look-and-voice/room/alcove-*.png.import
+sandbox/s3-look-and-voice/room/alcoves.png.import
+sandbox/s3-look-and-voice/room/*-x3.png
+sandbox/s3-look-and-voice/room/*-x3.png.import
 
 # Handoffs are written for one session and deleted after reading.
 HANDOFF.md

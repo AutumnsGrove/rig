@@ -67,7 +67,7 @@ def graph(template: dict, prompt: str, seed: int, prefix: str, steps: int) -> di
 
 
 def run(server: str, prompt: str, seed: int, prefix: str, steps: int,
-        timeout: float) -> list[Path]:
+        timeout: float, name: str) -> list[Path]:
     template = json.loads(WORKFLOW.read_text())
     queued = post(server, "/prompt", {"prompt": graph(template, prompt, seed, prefix, steps)})
     if "prompt_id" not in queued:
@@ -90,11 +90,14 @@ def run(server: str, prompt: str, seed: int, prefix: str, steps: int,
 
     STAGING.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
-    for image in entry["outputs"]["10"]["images"]:
+    for index, image in enumerate(entry["outputs"]["10"]["images"]):
         query = urllib.parse.urlencode(
             {"filename": image["filename"], "subfolder": image["subfolder"], "type": image["type"]}
         )
-        target = STAGING / f"{Path(image['filename']).stem}.png"
+        # Named by material and seed rather than by ComfyUI's counter, so the
+        # path itself records what made the tile.
+        suffix = "" if index == 0 else f"-{index}"
+        target = STAGING / f"{name}-{seed}{suffix}.png"
         target.write_bytes(get(server, f"/view?{query}", timeout=120))
         written.append(target)
     return written
@@ -131,7 +134,8 @@ def main() -> None:
         prompt = f"{COLOURMAP}, {m['prompt']}"
         seed = args.seed if args.seed is not None else m["seed"]
         started = time.monotonic()
-        files = run(args.server, prompt, seed, f"{m['name']}-{seed}", steps, args.timeout)
+        files = run(args.server, prompt, seed, f"{m['name']}-{seed}", steps, args.timeout,
+                    m["name"])
         took = time.monotonic() - started
         for path in files:
             print(f"{m['name']:10s} seed {seed}  {took:5.1f}s  {path}  "

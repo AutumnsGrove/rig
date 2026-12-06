@@ -1,16 +1,17 @@
 extends Node3D
-## One small room, built twice: once from designed 32 px materials and once from
-## a hand-made CC0 pack. Same geometry, same lamp, same camera, so the only
-## difference is the surface.
+## One small room, built three ways: from designed 32 px materials, from a
+## hand-made CC0 pack, and from materials forged on the mini. Same geometry, same
+## lamp, same camera, so the only difference is the surface.
 ##
-## ALCOVE=pixel|pack selects the set. The room is deliberately furnished — bench,
-## crate, barrel, tarp, a doorway, and a post the height of a person — because a
-## material in an empty box tells you nothing about whether a place is worth
-## standing in.
+## ALCOVE=pixel|pack|forged selects the set. The room is deliberately furnished —
+## bench, crate, barrel, tarp, a doorway, and a post the height of a person —
+## because a material in an empty box tells you nothing about whether a place is
+## worth standing in.
 
 const TEXTURE_METRES := {
 	"pixel": 1.0,   # 32 px over 1 m: one pixel is 3 cm, one brick 50 x 25 cm
 	"pack": 4.0,    # 128 px over 4 m
+	"forged": 2.0,  # 64 px over 2 m: a pixel is 3 cm, the way the PS1 packs do it
 }
 
 const SETS := {
@@ -27,6 +28,14 @@ const SETS := {
 		"side": "res://room/textures/pack/plaster.png",
 		"crate": "res://room/textures/pack/wood.png",
 		"cloth": "res://room/textures/pack/plaster.png",
+	},
+	# The seed is in the filename on purpose: the path is the provenance.
+	"forged": {
+		"floor": "res://room/textures/forged/ground-1107.png",
+		"wall": "res://room/textures/forged/stone-1101.png",
+		"side": "res://room/textures/forged/plaster-1102.png",
+		"crate": "res://room/textures/forged/planks-1103.png",
+		"cloth": "res://room/textures/forged/canvas-1106.png",
 	},
 }
 

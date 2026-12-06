@@ -223,12 +223,16 @@ def main() -> None:
     warned = 0
 
     for src in sources(args.paths):
+        # A material is looked up by its whole stem, then by the part before the
+        # first dash — `stone-1101` is still stone, and the seed stays in the name.
+        stem = src.stem
+        key = stem if stem in known else stem.split("-")[0]
         if args.ramp:
             names = args.ramp.split(",") if "," in args.ramp else known.get(args.ramp, [])
             if not names:
                 raise SystemExit(f"unknown ramp: {args.ramp}")
-        elif src.stem in known:
-            names = known[src.stem]
+        elif key in known:
+            names = known[key]
         else:
             names = known["stone"]
             print(f"{src.name}: no ramp of its own, using stone — pass --ramp to say otherwise")

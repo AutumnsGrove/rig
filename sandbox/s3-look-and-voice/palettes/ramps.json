@@ -10,6 +10,10 @@
     "crate": ["rust-dark", "rust", "rust-lit", "amber"],
     "panel": ["night", "deep", "cool", "steel", "steel-lit"],
     "ground": ["night", "deep", "shadow", "cool", "oxide"],
-    "foliage": ["night", "deep", "shadow", "moss", "cool"]
+    "foliage": ["night", "deep", "shadow", "moss", "cool"],
+
+    "planks": ["rust-dark", "rust", "rust-lit", "copper", "amber"],
+    "steel": ["deep", "cool", "steel", "steel-lit"],
+    "rust": ["rust-dark", "rust", "rust-lit", "copper"]
   }
 }
