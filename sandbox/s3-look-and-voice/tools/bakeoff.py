@@ -167,6 +167,9 @@ def page(manifest_path: Path) -> None:
     by = {(i["material"], i["model"]): i for i in items}
     materials = prompts()
 
+    def rel(filename: str) -> str:
+        return (out_dir().relative_to(ROOT) / filename).as_posix()
+
     rows = []
     for name in prompts():
         cards = []
@@ -189,8 +192,8 @@ def page(manifest_path: Path) -> None:
             verdict = ", ".join(notes) if notes else "passes"
             cards.append(f'''
       <div class="card" data-p="{name}" data-m="{label}" tabindex="0">
-        <a href="staging/bakeoff/{item['file']}" target="_blank">
-          <img class="big" src="staging/bakeoff/{item['file']}" alt="{label} {name}"></a>
+        <a href="{rel(item['file'])}" target="_blank">
+          <img class="big" src="{rel(item['file'])}" alt="{label} {name}"></a>
         <img class="tile" src="{uri}" alt="{name} crushed">
         <div class="meta"><b>{label}</b><span>${item.get('cost', 0):.3f} · {item['kb']}KB · {item['secs']}s</span></div>
         <div class="stats"><span>seam {result['seam_x']:.2f}/{result['seam_y']:.2f}</span>

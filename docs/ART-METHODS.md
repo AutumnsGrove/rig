@@ -203,6 +203,32 @@ and FLUX's transformer is attention-based, so there are no convolutions to wrap.
 6.6×). Tiling has to come from somewhere else — a circular VAE decode, a prompt that asks for it, or mirroring the tile,
 which is seamless by construction and symmetric by consequence.
 
+### The wasteland set, and why it matters more
+
+Fieldstone, oak and lime plaster are not what Rig is made of. The second set is: hull plate, corrosion, dry ground,
+poured concrete — four materials, six models, 24 images, **$0.63**. Scores in
+[`bakeoff-scores-wasteland.json`](../sandbox/s3-look-and-voice/bakeoff-scores-wasteland.json).
+
+| Model | Fantasy set | Wasteland set | Her words |
+|---|---|---|---|
+| `bytedance-seed/seedream-5.5` | 2.67 | **4.50** | "this looks disgusting and it works" (rust), "this one looks great" (ground) |
+| `microsoft/mai-image-2.7` | 3.00 | 3.50 | "this looks great and flaky" (rust), "very large tiles here" (hull) |
+| `klein-local` | 3.67 | 2.25 | 5 on ground, 1 on hull: "wtf is going on here lol. foursquare court?" |
+| `recraft/recraft-v4.1` | 2.67 | 1.75 | "too much going on" |
+| `openai/gpt-image-2.6` | **4.00** | **1.00** | "this model really just sucks for this im being so honest" |
+| `klein-mirror` | — | **1.00** | "the mirroring effect looks horrible", "like a hippie carpet when tiled" |
+
+Three findings, and the first two are the important ones:
+
+1. **The ranking inverts.** The best model on fantasy materials is the worst on ours, and the middling one is the best.
+   Nothing about stone predicts rust. Test on the world, not on a proxy for it.
+2. **The seam gate is not a proxy for "looks good".** Mirroring measures 0.00/0.00 — perfect by construction — and she
+   scored every mirrored tile 1. A tile can wrap flawlessly and still look wrong. The gate catches seams; only she can
+   catch a hippie carpet.
+3. **Large structure is the enemy of tiling.** Hull plate asked for seams and rivets and got a cross that repeats per
+   tile — "foursquare court". The fix is to ask for a plain, uniform surface and let the geometry draw the seams, which
+   is what the mesh is for.
+
 `[proposed]` **One model per material**, chosen from her scores: MAI 2.7 for stone and masonry, gpt-image-2.6 or
 seedream-5.5 for plaster and other continuous surfaces, and something still to be found for wood. The three models she
 rated highest cost $0.035–$0.053; the most expensive, nano-banana-pro at $0.138, was never scored above the middle.

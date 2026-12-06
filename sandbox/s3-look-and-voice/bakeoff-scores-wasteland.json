@@ -1,0 +1,98 @@
+{
+ "hull|seedream-5.5": {
+  "score": 3,
+  "note": "like the dented effect, looks alright, not very tilable though"
+ },
+ "hull|mai-image-2.7": {
+  "note": "very large tiles here... looks alrght",
+  "score": 4
+ },
+ "hull|recraft-v4.1": {
+  "score": 2,
+  "note": "very light, too uniform"
+ },
+ "hull|klein-local": {
+  "score": 1,
+  "note": "wtf is going on here lol. foursquare court?"
+ },
+ "hull|gpt-image-2.6": {
+  "score": 1,
+  "note": "same as klein local. wtf is this. this looks horrible"
+ },
+ "hull|klein-mirror": {
+  "score": 1,
+  "note": "not any better. maybe these would look better overall for na acual tiled effect? maybe BECUASE theyre kind of bland and they tile well."
+ },
+ "rust|seedream-5.5": {
+  "score": 5,
+  "note": "this looks disgusting and it works"
+ },
+ "rust|mai-image-2.7": {
+  "score": 4,
+  "note": "this looks great and flaky"
+ },
+ "rust|gpt-image-2.6": {
+  "score": 1,
+  "note": "looks like mars of some kind... not good"
+ },
+ "rust|klein-local": {
+  "score": 1,
+  "note": "looks like spilled paint"
+ },
+ "rust|klein-mirror": {
+  "score": 1,
+  "note": "very trippy effect but doesnt look good. looks like a hippie carpet when tiled "
+ },
+ "rust|recraft-v4.1": {
+  "score": 3,
+  "note": "unique coloring at least"
+ },
+ "ground|seedream-5.5": {
+  "score": 5,
+  "note": "this one looks great"
+ },
+ "ground|mai-image-2.7": {
+  "score": 4,
+  "note": "so does this one"
+ },
+ "ground|klein-local": {
+  "score": 5,
+  "note": "these kind of all look good"
+ },
+ "ground|gpt-image-2.6": {
+  "score": 1,
+  "note": "except this one. this looks bad."
+ },
+ "ground|recraft-v4.1": {
+  "score": 1,
+  "note": "this one alos doesnt look very good"
+ },
+ "ground|klein-mirror": {
+  "score": 1,
+  "note": "this looks terrible"
+ },
+ "concrete|recraft-v4.1": {
+  "score": 1,
+  "note": "too much going on"
+ },
+ "concrete|seedream-5.5": {
+  "score": 5,
+  "note": "tiles well, looks kinda messy though"
+ },
+ "concrete|mai-image-2.7": {
+  "score": 2,
+  "note": "the holes are a bit much but looks alright"
+ },
+ "concrete|gpt-image-2.6": {
+  "score": 1,
+  "note": "this model really just sucks for this im being so honest"
+ },
+ "concrete|klein-local": {
+  "score": 2,
+  "note": "little too much going on here, doesnt tile that well. too unique"
+ },
+ "concrete|klein-mirror": {
+  "score": 1,
+  "note": "the mirroring effect looks horrible"
+ }
+}
