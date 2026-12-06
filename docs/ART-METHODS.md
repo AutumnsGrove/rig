@@ -161,10 +161,45 @@ Models live outside the repo, like Kokoro does. Nothing that is gigabytes goes i
 Training our own LoRA is the later cohesion move, not the first one: it needs fifty approved textures to learn from, and
 the cheaper levers (a fixed prompt template, a seed family, and stage 3–5) come first.
 
+## The bake-off, and what she scored
+
+Three materials — stone, planks, plaster — sent to six hosted models with the same prompts, at 2K, on 2026-12-06.
+Twenty-one images, **$1.05 total**. Her scores and notes are in
+[`sandbox/s3-look-and-voice/bakeoff-scores.json`](../sandbox/s3-look-and-voice/bakeoff-scores.json); the sheet that
+collected them is `tools/bakeoff.py`.
+
+| Model | $/img | Her mean | Scores | Her words |
+|---|---|---|---|---|
+| `openai/gpt-image-2.6` | 0.053 | **4.00** | 5, 4, 3 | "good variety but washed out color", "second most tilable" |
+| `microsoft/mai-image-2.7` | 0.035 | 3.00 | 5, 2, 2 | "most interesting, most vibrant color wise" on stone; "not that tilable" on plaster |
+| `recraft/recraft-v4.1` | 0.035 | 2.67 | 4, 3, 1 | "uniqueness, cooler blue"; "looks terrible" on planks |
+| `bytedance-seed/seedream-5.5` | 0.035 | 2.67 | 5, 2, 1 | "most tilable" on plaster; "nails in corner???" on planks |
+| `google/gemini-nano-banana-2.1` | 0.039 | 1.67 | 2, 2, 1 | "too washed out" |
+| `black-forest-labs/flux-3.1` | 0.015 | 1.33 | 2, 1, 1 | "far too uniform, almost looks grainy" |
+
+**Nobody wins everywhere, and the winners are per material.** Stone: MAI 5, gpt-image-2.6 4, recraft 4. Plaster:
+seedream 5, gpt-image-2.6 5. Planks: gpt-image-2.6 3, and that is the best anyone managed.
+
+Three things fall out of her notes, and they are all about the prompt rather than the model:
+
+1. **"Too uniform" is the recurring complaint** — five of eighteen notes. The prompts ask for a material and never
+   for variation within it: some blocks cracked, some stained, some replaced. Every model obliged with one stone,
+   repeated.
+2. **Scale is wrong more often than texture is** — "too big of holes", "too big of plaster", "big planks though".
+   The prompts avoid naming size on purpose (rule 4), so the models pick their own, and pick badly. Describing
+   proportion *within the frame* — "about six plank widths across the image" — is not the world-scale anchoring that
+   rule was about, and is worth testing.
+3. **Wood is the hard material.** No model got above 3 on planks. If a model is chosen per material, planks is where
+   the search should concentrate, not stone.
+
+`[proposed]` **One model per material**, chosen from her scores: MAI 2.7 for stone and masonry, gpt-image-2.6 or
+seedream-5.5 for plaster and other continuous surfaces, and something still to be found for wood. The three models she
+rated highest cost $0.035–$0.053; the most expensive, nano-banana-pro at $0.138, was never scored above the middle.
+
 ## What is not settled
 
 - **The look itself.** D76 says pixel art; D78 says 3D geometry with pixel textures; neither says which of the three
-  sources above, and the alcove comparison has not been judged.
+  sources above, and the lineup has not been judged on looks alone.
 - **Whether the low-res framebuffer** (render at 240p, upscale nearest, grade the frame) is the thing that finally
   unifies mixed sources. It is the standard trick in this style and it is untested here.
 - **Whether a bought or generated character can stand next to our box-built suit** and still read as two bodies at a
