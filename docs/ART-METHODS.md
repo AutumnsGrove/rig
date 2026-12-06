@@ -122,21 +122,41 @@ benchmarks cover, unlike the M2 laptop.
 A 40-texture set is roughly 40 minutes, unattended, for nothing. The M2 laptop with 16 GB would run the same thing with
 swap and take several times as long, which is why the mini matters.
 
-## How it would be driven `[proposed]`
+## How it is driven
 
-Tomorrow's shape, once she says go:
+Installed on the mini on 2026-12-06, and this is what is actually there rather than the plan.
 
-1. **SSH to the mini**, Remote Login enabled, `caffeinate -s` so it does not nap mid-batch.
-2. **ComfyUI as a headless server**, bound to localhost, reached through `ssh -L 8188:localhost:8188`. It has the nodes
-   this needs — circular-padded seamless tiling, tile ControlNet, offset-seam previews — which a plain `diffusers`
-   script would mean reimplementing. Slower than Draw Things, but drivable and reproducible.
-3. **The workflow JSON lives in the repo.** Seeds, prompts, LoRA names and steps recorded per texture, so a texture can
-   be remade rather than mourned.
-4. **Models live outside the repo**, on the mini, like Kokoro already does. Nothing that is gigabytes goes in git.
-5. **Output goes to a staging folder**, never into the Godot project. Approved images are crushed; the rest is thrown
-   away, which is the point of a sandbox.
-6. **What is committed is the crushed texture** — 64×64, a few KB — plus its line in a manifest: source, palette, ramp,
-   model, seed, licence. The 1024 px source stays outside.
+| Thing | Where | Why |
+|---|---|---|
+| ComfyUI 0.47.0, `~/rig-gen/ComfyUI` | internal disk | ~50 MB of code; the interpreter and its packages have to be on a POSIX filesystem |
+| conda env `comfy`, Python 3.12, torch 2.15 | internal disk | **the external drive is ExFAT**, which has no symlinks or POSIX permissions, so an environment cannot live there |
+| models, output, input, temp, user, custom nodes | `/Volumes/External/rig-gen` | `--base-directory`, so everything large lands on the 451 GB free volume and only a couple of GB of tooling sits internally |
+| `caffeinate -dimsu -t 86400` | running | the machine stays awake for a day without touching `pmset` |
+
+Launch, on the mini:
+
+```sh
+cd ~/rig-gen/ComfyUI && ~/Miniforge3/envs/comfy/bin/python main.py \
+  --base-directory /Volumes/External/rig-gen --listen 127.0.0.1 --port 8188
+```
+
+Note that `--base-directory` also moves `custom_nodes`; a node cloned into the ComfyUI folder is silently skipped, which cost ten minutes to find. `ComfyUI-seamless-tiling` lives at
+`/Volumes/External/rig-gen/custom_nodes`.
+
+From this machine, through a tunnel rather than exposing the server:
+
+```sh
+ssh -N -L 8188:127.0.0.1:8188 mini@mini
+uv run sandbox/s3-look-and-voice/tools/forge.py --only stone
+uv run sandbox/s3-look-and-voice/tools/crush.py sandbox/s3-look-and-voice/staging --out room/textures/forged --sheet
+```
+
+`forge.py` reads `materials.json`, fills `tools/material-workflow.json` and posts it. The graph is SDXL plus the
+Apache-2.0 material LoRA, with the model wrapped by `SeamlessTile` and decoded through a circular VAE — so the tile
+repeats because the model wrapped, not because a seam was repaired. 1024 px sources land in `staging/`, which is
+gitignored; the crushed 64 px tile is what gets committed, with its manifest line.
+
+Models live outside the repo, like Kokoro does. Nothing that is gigabytes goes in git.
 
 Training our own LoRA is the later cohesion move, not the first one: it needs fifty approved textures to learn from, and
 the cheaper levers (a fixed prompt template, a seed family, and stage 3–5) come first.
