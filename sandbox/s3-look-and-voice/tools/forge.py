@@ -138,9 +138,10 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=None, help="override every material's seed")
     parser.add_argument("--timeout", type=float, default=900.0)
     parser.add_argument("--list", action="store_true", help="print the materials and stop")
+    parser.add_argument("--materials", type=Path, default=None, help="a different materials file")
     args = parser.parse_args()
 
-    spec = json.loads(MATERIALS.read_text())
+    spec = json.loads((args.materials or MATERIALS).read_text())
     steps = args.steps or spec["base"]["steps"]
     wanted = set(args.only.split(",")) if args.only else None
     chosen = [m for m in spec["materials"] if wanted is None or m["name"] in wanted]

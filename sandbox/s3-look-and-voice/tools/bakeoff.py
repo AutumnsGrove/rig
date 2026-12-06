@@ -40,9 +40,8 @@ import crush  # noqa: E402
 ENDPOINT = "https://openrouter.ai/api/v1/images"
 AUTH = pathlib.Path.home() / ".pi/agent/auth.json"
 RIG_ENV = pathlib.Path.home() / ".config/rig/openrouter.env"
-OUT = ROOT / "staging/bakeoff"
-PAGE = ROOT / "bakeoff.html"
 MATERIALS = ROOT / "materials.json"
+WASTELAND = ROOT / "materials-wasteland.json"
 
 # From OpenRouter's live image catalogue (GET /api/v1/images/models — 67 models on
 # 2026-12-06), newest first, one per lab, and none of them the one we already ran.
@@ -60,6 +59,8 @@ MODELS = [
 ]
 
 PICKS = ["stone", "planks", "plaster"]
+
+SET = "first"  # overridden by --set; decides the prompts, the folder and the page
 
 
 def key() -> str:
@@ -91,14 +92,23 @@ def _from_auth(path: Path) -> str:
 
 
 def prompts() -> dict[str, dict]:
-    spec = json.loads(MATERIALS.read_text())
-    return {m["name"]: m for m in spec["materials"] if m["name"] in PICKS}
+    spec = json.loads((WASTELAND if SET == "wasteland" else MATERIALS).read_text())
+    wanted = None if SET == "wasteland" else PICKS
+    return {m["name"]: m for m in spec["materials"] if wanted is None or m["name"] in wanted}
+
+
+def out_dir() -> Path:
+    return ROOT / ("staging/bakeoff-wasteland" if SET == "wasteland" else "staging/bakeoff")
+
+
+def page_path() -> Path:
+    return ROOT / ("bakeoff-wasteland.html" if SET == "wasteland" else "bakeoff.html")
 
 
 def fetch(manifest_path: Path) -> None:
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {"items": []}
     done = {(i["material"], i["model"]) for i in manifest["items"] if i.get("file")}
-    OUT.mkdir(parents=True, exist_ok=True)
+    out_dir().mkdir(parents=True, exist_ok=True)
     total = 0.0
     for name, material in prompts().items():
         for label, slug in MODELS:
@@ -124,7 +134,7 @@ def fetch(manifest_path: Path) -> None:
                 manifest_path.write_text(json.dumps(manifest, indent=1))
                 print(f"FAIL {name:<8} {label:<18} {error.code} {detail[:100]}")
                 continue
-            target = OUT / f"{name}--{label}.png"
+            target = out_dir() / f"{name}--{label}.png"
             target.write_bytes(raw)
             cost = (answer.get("usage") or {}).get("cost") or 0.0
             total += cost
@@ -158,7 +168,7 @@ def page(manifest_path: Path) -> None:
     materials = prompts()
 
     rows = []
-    for name in PICKS:
+    for name in prompts():
         cards = []
         for label, slug in MODELS:
             item = by.get((name, label))
@@ -169,7 +179,7 @@ def page(manifest_path: Path) -> None:
                 cards.append(f'<div class="card missing"><div class="ph">{why}</div>'
                              f'<div class="meta"><b>{label}</b></div></div>')
                 continue
-            path = OUT / item["file"]
+            path = out_dir() / item["file"]
             sheet_image, result, notes = tile_uri(path)
             import io
             buffer = io.BytesIO()
@@ -196,9 +206,10 @@ def page(manifest_path: Path) -> None:
     </section>''')
 
     total = sum(i.get("cost", 0) for i in items)
-    html_text = TEMPLATE.format(rows="".join(rows), total=f"{total:.2f}", count=len(items))
-    PAGE.write_text(html_text)
-    print(f"{PAGE}  ({PAGE.stat().st_size / 1024:.0f} KB, {len(items)} images, ${total:.2f})")
+    html_text = TEMPLATE.format(rows="".join(rows), total=f"{total:.2f}", count=len(items),
+                                relative=lambda name: (out_dir().relative_to(ROOT) / name).as_posix())
+    page_path().write_text(html_text)
+    print(f"{page_path()}  ({page_path().stat().st_size / 1024:.0f} KB, {len(items)} images, ${total:.2f})")
 
 
 TEMPLATE = """<!doctype html>
@@ -328,12 +339,24 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dry", action="store_true", help="say what it would cost and stop")
     parser.add_argument("--page-only", action="store_true", help="rebuild the sheet, fetch nothing")
+    parser.add_argument("--set", choices=["first", "wasteland"], default="first",
+                        help="which material set to test")
+    parser.add_argument("--models", default=None,
+                        help="comma-separated model labels; default is all of them")
     args = parser.parse_args()
 
-    manifest_path = OUT / "manifest.json"
+    global SET, MODELS
+    SET = args.set
+    if args.models:
+        wanted = set(args.models.split(","))
+        MODELS = [m for m in MODELS if m[0] in wanted]
+        if not MODELS:
+            raise SystemExit(f"no such model: {args.models}")
+    manifest_path = out_dir() / "manifest.json"
 
     if args.dry:
-        print(f"{len(PICKS)} materials × {len(MODELS)} models = {len(PICKS) * len(MODELS)} images")
+        count = len(prompts())
+        print(f"{count} materials × {len(MODELS)} models = {count * len(MODELS)} images")
         for label, slug in MODELS:
             print(f"  {label:<18} {slug}")
         print("cost is reported per image by the API; run it and the sheet totals it")
