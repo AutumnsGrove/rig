@@ -51,7 +51,8 @@ def post(server: str, path: str, payload: dict) -> dict:
         return json.loads(response.read())
 
 
-def graph(template: dict, prompt: str, seed: int, prefix: str, steps: int) -> dict:
+def graph(template: dict, prompt: str, seed: int, prefix: str, steps: int,
+          sampler: str | None = None, scheduler: str | None = None) -> dict:
     """Fill the placeholders. The positive prompt is the one node that says PROMPT."""
     out = json.loads(json.dumps(template))
     for node in out.values():
@@ -61,15 +62,21 @@ def graph(template: dict, prompt: str, seed: int, prefix: str, steps: int) -> di
         elif kind == "KSampler":
             inputs["seed"] = seed
             inputs["steps"] = steps
+            if sampler:
+                inputs["sampler_name"] = sampler
+            if scheduler:
+                inputs["scheduler"] = scheduler
         elif kind == "SaveImage":
             inputs["filename_prefix"] = prefix
     return out
 
 
 def run(server: str, prompt: str, seed: int, prefix: str, steps: int,
-        timeout: float, name: str) -> list[Path]:
+        timeout: float, name: str, sampler: str | None = None,
+        scheduler: str | None = None) -> list[Path]:
     template = json.loads(WORKFLOW.read_text())
-    queued = post(server, "/prompt", {"prompt": graph(template, prompt, seed, prefix, steps)})
+    queued = post(server, "/prompt",
+                  {"prompt": graph(template, prompt, seed, prefix, steps, sampler, scheduler)})
     if "prompt_id" not in queued:
         raise SystemExit(f"ComfyUI refused the graph: {json.dumps(queued)[:400]}")
     prompt_id = queued["prompt_id"]
@@ -108,6 +115,8 @@ def main() -> None:
     parser.add_argument("--server", default=SERVER)
     parser.add_argument("--only", default=None, help="comma-separated material names")
     parser.add_argument("--steps", type=int, default=None, help="override the workflow's steps")
+    parser.add_argument("--sampler", default=None, help="e.g. dpmpp_2m, euler_ancestral")
+    parser.add_argument("--scheduler", default=None, help="e.g. karras, normal")
     parser.add_argument("--seed", type=int, default=None, help="override every material's seed")
     parser.add_argument("--timeout", type=float, default=900.0)
     parser.add_argument("--list", action="store_true", help="print the materials and stop")
@@ -135,7 +144,7 @@ def main() -> None:
         seed = args.seed if args.seed is not None else m["seed"]
         started = time.monotonic()
         files = run(args.server, prompt, seed, f"{m['name']}-{seed}", steps, args.timeout,
-                    m["name"])
+                    m["name"], args.sampler, args.scheduler)
         took = time.monotonic() - started
         for path in files:
             print(f"{m['name']:10s} seed {seed}  {took:5.1f}s  {path}  "

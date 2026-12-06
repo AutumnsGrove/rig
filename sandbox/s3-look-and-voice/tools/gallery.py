@@ -36,6 +36,9 @@ OUT = ROOT / "look.html"
 SETS = [
     ("forged", "room/textures/forged", "Forged on the mini", "SDXL plus the material LoRA, "
      "wrapped for tiling, flattened, crushed to 64 px onto one ramp per material."),
+    ("forged-quiet", "room/textures/forged-quiet", "Forged, calmer crush", "The same sources, "
+     "four ramp steps instead of five, a fifth of the dither. Less speckle, and the source's "
+     "large patches become more obvious, not less."),
     ("pixel", "room/textures/pixel", "Scripted, 32 px", "Drawn by code. Readable, and — per the "
      "gate — none of them actually tile."),
     ("pack", "room/textures/pack", "CC0 photographic, 128 px", "Screaming Brain Studios, "
@@ -44,10 +47,11 @@ SETS = [
      "palette. Every one is worse than the source it came from."),
 ]
 
-ALCOVE = [
-    ("pixel", "Scripted 32 px", "one pixel is 3 cm, one brick 50 x 25 cm"),
-    ("pack", "CC0 photographic", "128 px over 4 m, untouched"),
+LINEUP = [
     ("forged", "Forged 64 px", "generated on the mini, crushed onto the palette"),
+    ("forged-quiet", "Forged, calmer crush", "same sources, four steps, a fifth of the dither"),
+    ("pixel", "Scripted 32 px", "drawn by code"),
+    ("pack", "CC0 photographic", "128 px over 4 m, untouched"),
 ]
 
 PAGE = """<!doctype html>
@@ -106,11 +110,13 @@ fine at 1:1 has told you nothing. The numbers are the same measurement
 between two neighbouring pixels (1.0 is invisible, 2.0 is the limit), and light is how much the
 tile's own lighting varies.</p>
 
-<h2>The alcove</h2>
-<p class="note">Bench, crate, barrel, tarp, a doorway, a lamp, and a post the height of a person.
-Furnished on purpose: a material in an empty box tells you nothing about whether a place is worth
-standing in.</p>
-<div class="alcoves">{alcoves}</div>
+<h2>The lineup</h2>
+<p class="note">Every texture in a set becomes a panel, and each material recedes through three
+distances — about 6 m, 11 m and 17 m from the camera, which sits at the height the game actually
+plays at (D64: roughly 10 m back, 4 m up). Same dusk key, same fog. The question is not whether a
+texture is pretty: it is whether you can tell what a surface <b>is</b>, and whether that survives
+distance.</p>
+<div class="alcoves">{lineups}</div>
 
 {materials}
 
@@ -161,13 +167,13 @@ def materials() -> str:
     return "\n".join(blocks)
 
 
-def alcoves() -> str:
+def lineups() -> str:
     out = []
-    for key, title, note in ALCOVE:
-        render = ROOT / f"room/alcove-{key}.png"
+    for key, title, note in LINEUP:
+        render = ROOT / f"room/lineup-{key}.png"
         if not render.exists():
             continue
-        out.append(f"""<figure><img alt="{html.escape(title)} alcove"
+        out.append(f"""<figure><img alt="{html.escape(title)} lineup"
 src="{render.relative_to(OUT.parent).as_posix()}">
 <figcaption><b>{html.escape(title)}</b>{html.escape(note)}</figcaption></figure>""")
     return "\n".join(out)
@@ -188,7 +194,7 @@ def sources() -> str:
 
 
 def main() -> None:
-    page = PAGE.format(alcoves=alcoves() or "<p class='note'>no renders yet</p>",
+    page = PAGE.format(lineups=lineups() or "<p class='note'>no renders yet</p>",
                        materials=materials(), sources=sources() or "<p class='note'>nothing staged</p>")
     OUT.write_text(page)
     print(f"{OUT}  ({OUT.stat().st_size / 1024:.0f} KB)")

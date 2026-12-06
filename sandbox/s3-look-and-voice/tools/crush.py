@@ -96,7 +96,7 @@ def luminance(pixels: np.ndarray) -> np.ndarray:
 
 
 def crush(image: Image.Image, steps: np.ndarray, size: int, resample: str,
-          soften: float, clip: float) -> Image.Image:
+          soften: float, clip: float, dither: float = 0.5) -> Image.Image:
     im = image.convert("RGB")
     method = Image.Resampling.NEAREST if resample == "nearest" else Image.Resampling.BOX
     im = im.resize((size, size), method)
@@ -108,8 +108,8 @@ def crush(image: Image.Image, steps: np.ndarray, size: int, resample: str,
     value = np.clip((value - low) / max(high - low, 1e-6), 0.0, 1.0)
 
     n = len(steps)
-    dither = np.tile(BAYER, (size // 4 + 1, size // 4 + 1))[:size, :size]
-    index = np.clip(np.rint(value * (n - 1) + dither * 0.5), 0, n - 1).astype(int)
+    bayer = np.tile(BAYER, (size // 4 + 1, size // 4 + 1))[:size, :size]
+    index = np.clip(np.rint(value * (n - 1) + bayer * dither), 0, n - 1).astype(int)
     return Image.fromarray(steps[index].astype(np.uint8), "RGB")
 
 
@@ -209,6 +209,10 @@ def main() -> None:
                         help="box for material, nearest for art drawn on a lattice")
     parser.add_argument("--blur", type=float, default=0.0, help="soften after crushing")
     parser.add_argument("--clip", type=float, default=3.0, help="percentile dropped at each end")
+    parser.add_argument("--dither", type=float, default=0.5,
+                        help="Bayer amplitude in ramp steps; 0 is flat, 0.5 is the classic look")
+    parser.add_argument("--ramp-steps", type=int, default=0,
+                        help="keep only this many stops, spread evenly along the ramp")
     parser.add_argument("--no-flatten", action="store_true", help="leave the lighting in")
     parser.add_argument("--sheet", action="store_true", help="also write a 3x3 tiled preview")
     parser.add_argument("--check", action="store_true", help="measure only, change nothing")
@@ -237,12 +241,16 @@ def main() -> None:
             names = known["stone"]
             print(f"{src.name}: no ramp of its own, using stone — pass --ramp to say otherwise")
         steps = stops(colours, names)
+        if args.ramp_steps and args.ramp_steps < len(steps):
+            keep = np.linspace(0, len(steps) - 1, args.ramp_steps).round().astype(int)
+            steps = steps[keep]
+            names = [names[i] for i in keep]
 
         image = Image.open(src).convert("RGB")
         if not args.no_flatten:
             image = Image.fromarray(flatten(np.asarray(image, dtype=np.float64)).astype(np.uint8))
 
-        tile = crush(image, steps, args.size, args.resample, args.blur, args.clip)
+        tile = crush(image, steps, args.size, args.resample, args.blur, args.clip, args.dither)
         result = measure(tile)
         notes = verdict(result)
         warned += bool(notes)
@@ -261,6 +269,7 @@ def main() -> None:
             "ramp": names,
             "size": args.size,
             "resample": args.resample,
+            "dither": args.dither,
             "flattened": not args.no_flatten,
         }
         print(f"{src.name} -> {target}  seam {result['seam_x']:.2f}/{result['seam_y']:.2f}  "

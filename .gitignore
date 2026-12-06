@@ -53,6 +53,8 @@ sandbox/s3-look-and-voice/staging/
 # The comparison page and the renders it points at are regenerated, not authored.
 sandbox/s3-look-and-voice/look.html
 sandbox/s3-look-and-voice/room/alcove-*.png
+sandbox/s3-look-and-voice/room/lineup-*.png
+sandbox/s3-look-and-voice/room/lineup-*.png.import
 sandbox/s3-look-and-voice/room/alcove-*.png.import
 sandbox/s3-look-and-voice/room/alcoves.png.import
 sandbox/s3-look-and-voice/room/*-x3.png

@@ -1,0 +1,122 @@
+{
+  "brick-1108.png": {
+    "source": "staging/brick-1108.png",
+    "sha256": "d4a81f572763f97e",
+    "palette": "dusk-salvage",
+    "ramp": [
+      "shadow",
+      "rust-dark",
+      "rust-lit",
+      "oxide"
+    ],
+    "size": 64,
+    "resample": "box",
+    "dither": 0.2,
+    "flattened": true
+  },
+  "canvas-1106.png": {
+    "source": "staging/canvas-1106.png",
+    "sha256": "44cc1057b2c91443",
+    "palette": "dusk-salvage",
+    "ramp": [
+      "rust-dark",
+      "cool",
+      "pale",
+      "bone"
+    ],
+    "size": 64,
+    "resample": "box",
+    "dither": 0.2,
+    "flattened": true
+  },
+  "ground-1107.png": {
+    "source": "staging/ground-1107.png",
+    "sha256": "b3c3df8d3ad02bea",
+    "palette": "dusk-salvage",
+    "ramp": [
+      "night",
+      "deep",
+      "cool",
+      "oxide"
+    ],
+    "size": 64,
+    "resample": "box",
+    "dither": 0.2,
+    "flattened": true
+  },
+  "planks-1103.png": {
+    "source": "staging/planks-1103.png",
+    "sha256": "ddbdca6dac5d9d5b",
+    "palette": "dusk-salvage",
+    "ramp": [
+      "rust-dark",
+      "rust",
+      "copper",
+      "amber"
+    ],
+    "size": 64,
+    "resample": "box",
+    "dither": 0.2,
+    "flattened": true
+  },
+  "plaster-1102.png": {
+    "source": "staging/plaster-1102.png",
+    "sha256": "f2e55140ad74764c",
+    "palette": "dusk-salvage",
+    "ramp": [
+      "shadow",
+      "cool",
+      "pale",
+      "bone"
+    ],
+    "size": 64,
+    "resample": "box",
+    "dither": 0.2,
+    "flattened": true
+  },
+  "rust-1105.png": {
+    "source": "staging/rust-1105.png",
+    "sha256": "13e772d212e3677f",
+    "palette": "dusk-salvage",
+    "ramp": [
+      "rust-dark",
+      "rust",
+      "rust-lit",
+      "copper"
+    ],
+    "size": 64,
+    "resample": "box",
+    "dither": 0.2,
+    "flattened": true
+  },
+  "steel-1104.png": {
+    "source": "staging/steel-1104.png",
+    "sha256": "b13751c929de896c",
+    "palette": "dusk-salvage",
+    "ramp": [
+      "deep",
+      "cool",
+      "steel",
+      "steel-lit"
+    ],
+    "size": 64,
+    "resample": "box",
+    "dither": 0.2,
+    "flattened": true
+  },
+  "stone-1101.png": {
+    "source": "staging/stone-1101.png",
+    "sha256": "cf58635ec15f7922",
+    "palette": "dusk-salvage",
+    "ramp": [
+      "shadow",
+      "cool",
+      "steel-lit",
+      "pale"
+    ],
+    "size": 64,
+    "resample": "box",
+    "dither": 0.2,
+    "flattened": true
+  }
+}

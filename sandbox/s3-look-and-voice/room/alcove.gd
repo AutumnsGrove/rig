@@ -12,6 +12,7 @@ const TEXTURE_METRES := {
 	"pixel": 1.0,   # 32 px over 1 m: one pixel is 3 cm, one brick 50 x 25 cm
 	"pack": 4.0,    # 128 px over 4 m
 	"forged": 2.0,  # 64 px over 2 m: a pixel is 3 cm, the way the PS1 packs do it
+	"forged-quiet": 2.0,
 }
 
 const SETS := {
@@ -36,6 +37,14 @@ const SETS := {
 		"side": "res://room/textures/forged/plaster-1102.png",
 		"crate": "res://room/textures/forged/planks-1103.png",
 		"cloth": "res://room/textures/forged/canvas-1106.png",
+	},
+	# Same sources, calmer crush: four steps instead of five, a fifth of the dither.
+	"forged-quiet": {
+		"floor": "res://room/textures/forged-quiet/ground-1107.png",
+		"wall": "res://room/textures/forged-quiet/stone-1101.png",
+		"side": "res://room/textures/forged-quiet/plaster-1102.png",
+		"crate": "res://room/textures/forged-quiet/planks-1103.png",
+		"cloth": "res://room/textures/forged-quiet/canvas-1106.png",
 	},
 }
 
