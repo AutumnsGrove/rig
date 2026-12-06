@@ -192,6 +192,17 @@ Three things fall out of her notes, and they are all about the prompt rather tha
 3. **Wood is the hard material.** No model got above 3 on planks. If a model is chosen per material, planks is where
    the search should concentrate, not stone.
 
+### FLUX.2 klein, locally
+
+The same three prompts on the mini: FLUX.2 klein 4B, Q4_K_M GGUF, 4 steps, **64–91 s an image and $0**. It is the only
+generator that produced convincing **wood** — weathered boards with knots and grain, better than anything hosted managed
+for planks.
+
+It does not tile, and that is structural rather than a setting: `SeamlessTile` works by circular-padding convolutions,
+and FLUX's transformer is attention-based, so there are no convolutions to wrap. All three failed the seam gate (2.2× to
+6.6×). Tiling has to come from somewhere else — a circular VAE decode, a prompt that asks for it, or mirroring the tile,
+which is seamless by construction and symmetric by consequence.
+
 `[proposed]` **One model per material**, chosen from her scores: MAI 2.7 for stone and masonry, gpt-image-2.6 or
 seedream-5.5 for plaster and other continuous surfaces, and something still to be found for wood. The three models she
 rated highest cost $0.035–$0.053; the most expensive, nano-banana-pro at $0.138, was never scored above the middle.

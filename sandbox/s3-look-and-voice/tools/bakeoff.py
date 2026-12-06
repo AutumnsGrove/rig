@@ -55,6 +55,7 @@ MODELS = [
     ("recraft-v4.1", "recraft/recraft-v4.1"),
     ("gpt-image-2.6", "openai/gpt-image-2.6-sunburst"),
     ("nano-banana-2.1", "google/gemini-nano-banana-2.1"),  # already fetched; kept as a control
+    ("klein-local", None),  # FLUX.2 klein on the mini, 4 steps, Q4 GGUF: free, so it is always worth a column
 ]
 
 PICKS = ["stone", "planks", "plaster"]
@@ -100,6 +101,8 @@ def fetch(manifest_path: Path) -> None:
     total = 0.0
     for name, material in prompts().items():
         for label, slug in MODELS:
+            if slug is None:
+                continue  # made locally, not fetched
             if (name, label) in done:
                 print(f"skip {name:<8} {label}")
                 continue

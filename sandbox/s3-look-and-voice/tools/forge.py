@@ -52,7 +52,8 @@ def post(server: str, path: str, payload: dict) -> dict:
 
 
 def graph(template: dict, prompt: str, seed: int, prefix: str, steps: int,
-          sampler: str | None = None, scheduler: str | None = None) -> dict:
+          sampler: str | None = None, scheduler: str | None = None,
+          size: int = 1024, tiling: bool = True, cfg: float | None = None) -> dict:
     """Fill the placeholders. The positive prompt is the one node that says PROMPT."""
     out = json.loads(json.dumps(template))
     for node in out.values():
@@ -66,6 +67,17 @@ def graph(template: dict, prompt: str, seed: int, prefix: str, steps: int,
                 inputs["sampler_name"] = sampler
             if scheduler:
                 inputs["scheduler"] = scheduler
+            if cfg is not None:
+                inputs["cfg"] = cfg
+        elif kind in ("EmptyLatentImage", "EmptyFlux2LatentImage"):
+            inputs["width"] = size
+            inputs["height"] = size
+        elif kind == "Flux2Scheduler":
+            inputs["steps"] = steps
+            inputs["width"] = size
+            inputs["height"] = size
+        elif kind == "SeamlessTile" and not tiling:
+            inputs["tiling"] = "disable"
         elif kind == "SaveImage":
             inputs["filename_prefix"] = prefix
     return out
@@ -73,10 +85,11 @@ def graph(template: dict, prompt: str, seed: int, prefix: str, steps: int,
 
 def run(server: str, prompt: str, seed: int, prefix: str, steps: int,
         timeout: float, name: str, sampler: str | None = None,
-        scheduler: str | None = None) -> list[Path]:
-    template = json.loads(WORKFLOW.read_text())
-    queued = post(server, "/prompt",
-                  {"prompt": graph(template, prompt, seed, prefix, steps, sampler, scheduler)})
+        scheduler: str | None = None, workflow: Path | None = None,
+        size: int = 1024, tiling: bool = True, cfg: float | None = None) -> list[Path]:
+    template = json.loads((workflow or WORKFLOW).read_text())
+    queued = post(server, "/prompt", {"prompt": graph(
+        template, prompt, seed, prefix, steps, sampler, scheduler, size, tiling, cfg)})
     if "prompt_id" not in queued:
         raise SystemExit(f"ComfyUI refused the graph: {json.dumps(queued)[:400]}")
     prompt_id = queued["prompt_id"]
@@ -117,6 +130,11 @@ def main() -> None:
     parser.add_argument("--steps", type=int, default=None, help="override the workflow's steps")
     parser.add_argument("--sampler", default=None, help="e.g. dpmpp_2m, euler_ancestral")
     parser.add_argument("--scheduler", default=None, help="e.g. karras, normal")
+    parser.add_argument("--workflow", type=Path, default=None,
+                        help="graph to use; defaults to tools/material-workflow.json")
+    parser.add_argument("--size", type=int, default=1024)
+    parser.add_argument("--cfg", type=float, default=None, help="override the workflow's cfg")
+    parser.add_argument("--no-tiling", action="store_true", help="skip the seamless wrap")
     parser.add_argument("--seed", type=int, default=None, help="override every material's seed")
     parser.add_argument("--timeout", type=float, default=900.0)
     parser.add_argument("--list", action="store_true", help="print the materials and stop")
@@ -144,7 +162,8 @@ def main() -> None:
         seed = args.seed if args.seed is not None else m["seed"]
         started = time.monotonic()
         files = run(args.server, prompt, seed, f"{m['name']}-{seed}", steps, args.timeout,
-                    m["name"], args.sampler, args.scheduler)
+                    m["name"], args.sampler, args.scheduler, args.workflow,
+                    args.size, not args.no_tiling, args.cfg)
         took = time.monotonic() - started
         for path in files:
             print(f"{m['name']:10s} seed {seed}  {took:5.1f}s  {path}  "
