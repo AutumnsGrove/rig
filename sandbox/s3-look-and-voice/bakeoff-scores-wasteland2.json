@@ -1,0 +1,50 @@
+{
+ "hull|seedream-5.5": {
+  "score": 1,
+  "note": "not tilable at all tiles look terrible"
+ },
+ "hull|mai-image-2.7": {
+  "score": 2,
+  "note": "a little too busy for a tile"
+ },
+ "hull|klein-local": {
+  "score": 3,
+  "note": "somewhat ok? not that good though"
+ },
+ "rust|mai-image-2.7": {
+  "score": 5,
+  "note": "good looking rust"
+ },
+ "rust|klein-local": {
+  "score": 2,
+  "note": "bad looking rust. too dark, splotchy looking"
+ },
+ "rust|seedream-5.5": {
+  "score": 2,
+  "note": "messy looking rust. too fuzzy."
+ },
+ "ground|klein-local": {
+  "score": 4,
+  "note": "perfectly acceptable ground, too cracked"
+ },
+ "ground|mai-image-2.7": {
+  "score": 4,
+  "note": "fantastic ground with a nice scatter of obejcts"
+ },
+ "ground|seedream-5.5": {
+  "score": 5,
+  "note": "still a lot of cracks but tiles the best"
+ },
+ "concrete|seedream-5.5": {
+  "note": "why is it so cracked omg",
+  "score": 2
+ },
+ "concrete|mai-image-2.7": {
+  "note": "best looking on here by far",
+  "score": 5
+ },
+ "concrete|klein-local": {
+  "score": 3,
+  "note": "too light? too cracked still. doesnt hold up tiled"
+ }
+}

@@ -229,6 +229,24 @@ Three findings, and the first two are the important ones:
    tile — "foursquare court". The fix is to ask for a plain, uniform surface and let the geometry draw the seams, which
    is what the mesh is for.
 
+### Round two, plainer prompts, and the swing
+
+Stripping the large features out (no plate seams, no rivets, no patches) fixed the foursquare court — klein's hull is a
+continuous surface now — but it moved the ranking again:
+
+| Model | Fantasy | Wasteland | Plainer | Her words in round two |
+|---|---|---|---|---|
+| `microsoft/mai-image-2.7` | 3.00 | 3.50 | **4.00** | "best looking on here by far" (concrete), "good looking rust" |
+| `klein-local` | 3.67 | 2.25 | 3.00 | "perfectly acceptable ground, too cracked" |
+| `bytedance-seed/seedream-5.5` | 2.67 | **4.50** | 2.50 | "not tilable at all tiles look terrible", "why is it so cracked omg" |
+
+**MAI is the stable one** — 3.00, 3.50, 4.00, improving every round. Seedream is the volatile one: 2.67, 4.50, 2.50,
+best in the world at its best and worst at its worst. For a project run by one person in spare evenings, the model that
+does not swing is worth more than the model that peaks.
+
+Her notes also name the next failure: **"too cracked"** appears three times. Cracks are large features, and a prompt
+asking for weathering gets them. The same lesson as the plate seams, one level down.
+
 `[proposed]` **One model per material**, chosen from her scores: MAI 2.7 for stone and masonry, gpt-image-2.6 or
 seedream-5.5 for plaster and other continuous surfaces, and something still to be found for wood. The three models she
 rated highest cost $0.035–$0.053; the most expensive, nano-banana-pro at $0.138, was never scored above the middle.
