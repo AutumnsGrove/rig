@@ -55,7 +55,8 @@ MODELS = [
     ("recraft-v4.1", "recraft/recraft-v4.1"),
     ("gpt-image-2.6", "openai/gpt-image-2.6-sunburst"),
     ("nano-banana-2.1", "google/gemini-nano-banana-2.1"),  # already fetched; kept as a control
-    ("klein-local", None),  # FLUX.2 klein on the mini, 4 steps, Q4 GGUF: free, so it is always worth a column
+    ("klein-local", None),
+    ("klein-mirror", None),  # the same, made seamless by mirroring one quadrant  # FLUX.2 klein on the mini, 4 steps, Q4 GGUF: free, so it is always worth a column
 ]
 
 PICKS = ["stone", "planks", "plaster"]

@@ -41,7 +41,10 @@ BAYER = np.array([
 
 # A wrap boundary no worse than twice the ordinary step between neighbouring
 # pixels is invisible in the tiled sheet; beyond that it is a line you can see.
+# The ratio is only information: a flat texture has tiny steps, so a small
+# absolute error divides into a big ratio. What she can see is the absolute one.
 SEAM_LIMIT = 2.0
+SEAM_ABSOLUTE = 14.0  # mean difference across the wrap, in 0-255 units
 GRADIENT_LIMIT = 0.18
 
 
@@ -113,14 +116,14 @@ def crush(image: Image.Image, steps: np.ndarray, size: int, resample: str,
     return Image.fromarray(steps[index].astype(np.uint8), "RGB")
 
 
-def seam(pixels: np.ndarray, axis: int) -> float:
-    """How much worse the wrap is than an ordinary step between neighbours."""
+def seam(pixels: np.ndarray, axis: int) -> tuple[float, float]:
+    """The wrap boundary: absolute difference, and how it compares to a step."""
     if axis == 1:
         wrap = np.abs(pixels[:, 0] - pixels[:, -1]).mean()
     else:
         wrap = np.abs(pixels[0, :] - pixels[-1, :]).mean()
     inner = np.abs(np.diff(pixels, axis=axis)).mean()
-    return float(wrap / max(inner, 1e-6))
+    return float(wrap), float(wrap / max(inner, 1e-6))
 
 
 def gradient(pixels: np.ndarray, size: int) -> float:
@@ -132,9 +135,11 @@ def gradient(pixels: np.ndarray, size: int) -> float:
 def measure(image: Image.Image) -> dict[str, float]:
     pixels = np.asarray(image.convert("RGB"), dtype=np.float64)
     size = min(pixels.shape[:2])
+    wrap_x, ratio_x = seam(pixels, 1)
+    wrap_y, ratio_y = seam(pixels, 0)
     return {
-        "seam_x": seam(pixels, 1),
-        "seam_y": seam(pixels, 0),
+        "seam_x": wrap_x, "seam_y": wrap_y,
+        "ratio_x": ratio_x, "ratio_y": ratio_y,
         "gradient": gradient(pixels, size),
         "range": float(np.percentile(luminance(pixels), 97) - np.percentile(luminance(pixels), 3)),
     }
@@ -142,12 +147,31 @@ def measure(image: Image.Image) -> dict[str, float]:
 
 def verdict(result: dict[str, float]) -> list[str]:
     notes = []
-    for axis in ("seam_x", "seam_y"):
-        if result[axis] > SEAM_LIMIT:
-            notes.append(f"{axis} {result[axis]:.1f}x")
+    for axis, ratio in (("seam_x", "ratio_x"), ("seam_y", "ratio_y")):
+        if result[axis] > SEAM_ABSOLUTE:
+            notes.append(f"{axis} {result[axis]:.0f}/255 ({result[ratio]:.1f}x)")
     if result["gradient"] > GRADIENT_LIMIT:
         notes.append(f"lit {result['gradient']:.2f}")
     return notes
+
+
+def mirror(image: Image.Image) -> Image.Image:
+    """Seamless by construction: one quadrant, flipped into the other three.
+
+    For architectures with no convolutions to wrap — FLUX among them — the edges
+    can only be made to agree by building them that way. The cost is symmetry:
+    the tile repeats as a four-way mirror, which is visible on anything with a
+    direction, and fine on anything without one.
+    """
+    half = image.convert("RGB")
+    width, height = half.size
+    quadrant = half.crop((0, 0, width // 2, height // 2))
+    out = Image.new("RGB", (width, height))
+    out.paste(quadrant, (0, 0))
+    out.paste(quadrant.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (width // 2, 0))
+    out.paste(quadrant.transpose(Image.Transpose.FLIP_TOP_BOTTOM), (0, height // 2))
+    out.paste(quadrant.transpose(Image.Transpose.ROTATE_180), (width // 2, height // 2))
+    return out
 
 
 def sheet(image: Image.Image, across: int = 3) -> Image.Image:
@@ -179,7 +203,7 @@ def digest(path: Path) -> str:
 
 
 def check(paths: list[Path]) -> int:
-    print(f"{'file':34s} {'seam x':>7s} {'seam y':>7s} {'light':>6s} {'range':>6s}  verdict")
+    print(f"{'file':34s} {'seam x':>7s} {'seam y':>7s} {'ratio':>9s} {'light':>6s} {'range':>6s}  verdict")
     failed = 0
     for path in sources(paths):
         image = Image.open(path)
@@ -187,10 +211,12 @@ def check(paths: list[Path]) -> int:
         notes = verdict(result)
         failed += bool(notes)
         name = f"{path.parent.name}/{path.name}" if path.parent.name else path.name
-        print(f"{name:34s} {result['seam_x']:7.2f} {result['seam_y']:7.2f} "
+        print(f"{name:34s} {result['seam_x']:7.1f} {result['seam_y']:7.1f} "
+              f"{result['ratio_x']:4.1f}/{result['ratio_y']:<4.1f} "
               f"{result['gradient']:6.2f} {result['range']:6.2f}  "
               f"{'ok' if not notes else 'FAIL ' + ', '.join(notes)}")
-    print(f"\nseam limit {SEAM_LIMIT:.1f}x of an ordinary step, light limit {GRADIENT_LIMIT:.2f}")
+    print(f"\nseam limit {SEAM_ABSOLUTE:.0f}/255 mean difference across the wrap "
+          f"(ratio shown for context), light limit {GRADIENT_LIMIT:.2f}")
     if failed:
         print(f"{failed} file(s) would show a seam or a baked light when tiled")
     return 1 if failed else 0
@@ -215,6 +241,8 @@ def main() -> None:
                         help="keep only this many stops, spread evenly along the ramp")
     parser.add_argument("--no-flatten", action="store_true", help="leave the lighting in")
     parser.add_argument("--sheet", action="store_true", help="also write a 3x3 tiled preview")
+    parser.add_argument("--mirror", action="store_true",
+                        help="build the tile from one mirrored quadrant, seamless by construction")
     parser.add_argument("--check", action="store_true", help="measure only, change nothing")
     args = parser.parse_args()
 
@@ -247,6 +275,8 @@ def main() -> None:
             names = [names[i] for i in keep]
 
         image = Image.open(src).convert("RGB")
+        if args.mirror:
+            image = mirror(image)
         if not args.no_flatten:
             image = Image.fromarray(flatten(np.asarray(image, dtype=np.float64)).astype(np.uint8))
 
@@ -271,6 +301,7 @@ def main() -> None:
             "resample": args.resample,
             "dither": args.dither,
             "flattened": not args.no_flatten,
+            "mirrored": args.mirror,
         }
         print(f"{src.name} -> {target}  seam {result['seam_x']:.2f}/{result['seam_y']:.2f}  "
               f"light {result['gradient']:.2f}  {'ok' if not notes else 'CHECK ' + ', '.join(notes)}")
