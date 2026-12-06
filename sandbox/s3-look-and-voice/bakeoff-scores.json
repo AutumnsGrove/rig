@@ -1,25 +1,53 @@
 {
+ "stone|gpt-image-2.6": {
+  "score": 4,
+  "note": "good variety but washed out color"
+ },
+ "planks|gpt-image-2.6": {
+  "score": 3,
+  "note": "somewhat passable, big planks though"
+ },
+ "plaster|gpt-image-2.6": {
+  "score": 5,
+  "note": "second most tilable"
+ },
+ "stone|klein-local": {
+  "score": 2,
+  "note": "very boring and monitone. very symmetrical"
+ },
+ "planks|klein-local": {
+  "score": 4,
+  "note": "surprusingly good!"
+ },
+ "plaster|klein-local": {
+  "score": 5,
+  "note": "woah this one is crazy good actually... tiles really well!"
+ },
  "stone|mai-image-2.7": {
   "score": 5,
   "note": "most interesting, most vibrant color wise"
+ },
+ "planks|mai-image-2.7": {
+  "score": 2,
+  "note": "vertical, too uniform"
+ },
+ "plaster|mai-image-2.7": {
+  "score": 2,
+  "note": "not that tilable, feels too uniform"
  },
  "stone|recraft-v4.1": {
   "score": 4,
   "note": "uniqueness, cooler blue"
  },
- "stone|seedream-5.5": {
-  "score": 2,
-  "note": "too uniform"
- },
- "stone|flux-3.1": {
+ "planks|recraft-v4.1": {
   "score": 1,
-  "note": "far too uniform, almost looks grainy"
+  "note": "looks terrible"
  },
- "stone|gpt-image-2.6": {
-  "score": 4,
-  "note": "good variety but washed out color"
+ "plaster|recraft-v4.1": {
+  "score": 3,
+  "note": "too big of holes, interesting angles at least"
  },
- "stone|nano-banana-2.1": {
+ "stone|seedream-5.5": {
   "score": 2,
   "note": "too uniform"
  },
@@ -27,48 +55,32 @@
   "score": 1,
   "note": "nails in corner???"
  },
- "planks|mai-image-2.7": {
+ "plaster|seedream-5.5": {
+  "score": 5,
+  "note": "most tilable"
+ },
+ "stone|nano-banana-2.1": {
   "score": 2,
-  "note": "vertical, too uniform"
- },
- "planks|flux-3.1": {
-  "score": 1,
-  "note": "looks grainy"
- },
- "planks|recraft-v4.1": {
-  "score": 1,
-  "note": "looks terrible"
- },
- "planks|gpt-image-2.6": {
-  "score": 3,
-  "note": "somewhat passable, big planks though"
+  "note": "too uniform"
  },
  "planks|nano-banana-2.1": {
   "score": 1,
   "note": "too washed out"
  },
- "plaster|seedream-5.5": {
-  "score": 5,
-  "note": "most tilable"
+ "plaster|nano-banana-2.1": {
+  "score": 2,
+  "note": "too big of holes, somewhat unique though"
  },
- "plaster|gpt-image-2.6": {
-  "score": 5,
-  "note": "second most tilable"
+ "stone|flux-3.1": {
+  "score": 1,
+  "note": "far too uniform, almost looks grainy"
+ },
+ "planks|flux-3.1": {
+  "score": 1,
+  "note": "looks grainy"
  },
  "plaster|flux-3.1": {
   "score": 2,
   "note": "too big of plaster, too light"
- },
- "plaster|recraft-v4.1": {
-  "score": 3,
-  "note": "too big of holes, interesting angles at least"
- },
- "plaster|mai-image-2.7": {
-  "score": 2,
-  "note": "not that tilable, feels too uniform"
- },
- "plaster|nano-banana-2.1": {
-  "score": 2,
-  "note": "too big of holes, somewhat unique though"
  }
 }
