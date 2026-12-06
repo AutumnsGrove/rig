@@ -1,0 +1,39 @@
+{
+  "note": "Round two for our world. The first wasteland set asked for plate seams, rivets, patches and formwork — large events inside one tile — and got a foursquare court on hull, spilled paint on rust, and 'too much going on' on concrete. The mesh already draws the seams. So these prompts ask for a plain, continuous surface with fine detail only, and say so twice: nothing bigger than a hand across the whole frame. Ground keeps its prompt unchanged, because it scored a 5 and there is no reason to break it.",
+  "base": {
+    "size": 1024,
+    "steps": 4,
+    "note": "4 steps for klein; hosted models ignore it."
+  },
+  "judge": "3x3 repeat first. A tile that shows one big shape has failed no matter how good the shape is.",
+  "materials": [
+    {
+      "name": "hull",
+      "ramp": "metal",
+      "seed": 5101,
+      "prompt": "seamless tileable texture, flat even ambient lighting, uniform brightness edge to edge, one continuous unbroken surface of painted steel plate, fine even pitting and speckle of rust across the whole frame, nothing larger than a hand, no seams and no edges within the image",
+      "used_for": "the wreck, the tower, Seth's plating"
+    },
+    {
+      "name": "rust",
+      "ramp": "rust",
+      "seed": 5102,
+      "prompt": "seamless tileable texture, flat even ambient lighting, uniform brightness edge to edge, continuous surface of corroded steel, fine dry flaking scale evenly spread across the frame, dark metal showing through in small flecks, nothing larger than a hand",
+      "used_for": "barrel bands, the tower legs, anything left outside"
+    },
+    {
+      "name": "ground",
+      "ramp": "ground",
+      "seed": 4103,
+      "prompt": "seamless tileable texture, flat even ambient lighting, uniform brightness edge to edge, continuous surface of dry compacted earth mixed with gravel and grit, dust over cracked mud, no plants, cool grey brown with scattered pale stones, varied across the frame",
+      "used_for": "the valley floor in S2"
+    },
+    {
+      "name": "concrete",
+      "ramp": "plaster",
+      "seed": 5104,
+      "prompt": "seamless tileable texture, flat even ambient lighting, uniform brightness edge to edge, continuous surface of weathered poured concrete, fine hairline cracks and even grey staining across the frame, nothing larger than a hand",
+      "used_for": "the landing pad, the shed floor, the tower base"
+    }
+  ]
+}

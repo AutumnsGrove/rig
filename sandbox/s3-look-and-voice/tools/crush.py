@@ -45,6 +45,7 @@ BAYER = np.array([
 # absolute error divides into a big ratio. What she can see is the absolute one.
 SEAM_LIMIT = 2.0
 SEAM_ABSOLUTE = 14.0  # mean difference across the wrap, in 0-255 units
+BLOB_LIMIT = 0.30  # share of the tile one shape may own before it reads as a shape, not a surface
 GRADIENT_LIMIT = 0.18
 
 
@@ -126,6 +127,41 @@ def seam(pixels: np.ndarray, axis: int) -> tuple[float, float]:
     return float(wrap), float(wrap / max(inner, 1e-6))
 
 
+def blobs(pixels: np.ndarray, size: int) -> tuple[float, int]:
+    """The largest single shape in the tile, as a share of its area.
+
+    A "foursquare court" is one big bright or dark shape per tile: it wraps
+    perfectly and looks wrong, which no seam measure can see. This blurs away the
+    fine detail, keeps whatever is left, and finds the biggest connected region —
+    the thing the eye lands on first.
+    """
+    value = blur(luminance(pixels) * 255.0, max(2.0, size / 8.0))
+    threshold = value.mean() + value.std() * 0.75
+    mask = value > threshold
+    seen = np.zeros_like(mask, dtype=bool)
+    largest = 0
+    regions = 0
+    height, width = mask.shape
+    for y0 in range(height):
+        for x0 in range(width):
+            if not mask[y0, x0] or seen[y0, x0]:
+                continue
+            regions += 1
+            stack = [(y0, x0)]
+            seen[y0, x0] = True
+            area = 0
+            while stack:
+                y, x = stack.pop()
+                area += 1
+                for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    ny, nx = (y + dy) % height, (x + dx) % width  # wrap, because tiles do
+                    if mask[ny, nx] and not seen[ny, nx]:
+                        seen[ny, nx] = True
+                        stack.append((ny, nx))
+            largest = max(largest, area)
+    return largest / float(mask.size), regions
+
+
 def gradient(pixels: np.ndarray, size: int) -> float:
     """How much the tile's own light varies. A baked vignette is high."""
     low = blur(luminance(pixels) * 255.0, max(2.0, size / 4.0))
@@ -137,9 +173,11 @@ def measure(image: Image.Image) -> dict[str, float]:
     size = min(pixels.shape[:2])
     wrap_x, ratio_x = seam(pixels, 1)
     wrap_y, ratio_y = seam(pixels, 0)
+    blob, regions = blobs(pixels, size)
     return {
         "seam_x": wrap_x, "seam_y": wrap_y,
         "ratio_x": ratio_x, "ratio_y": ratio_y,
+        "blob": blob, "regions": regions,
         "gradient": gradient(pixels, size),
         "range": float(np.percentile(luminance(pixels), 97) - np.percentile(luminance(pixels), 3)),
     }
@@ -152,6 +190,8 @@ def verdict(result: dict[str, float]) -> list[str]:
             notes.append(f"{axis} {result[axis]:.0f}/255 ({result[ratio]:.1f}x)")
     if result["gradient"] > GRADIENT_LIMIT:
         notes.append(f"lit {result['gradient']:.2f}")
+    if result["blob"] > BLOB_LIMIT:
+        notes.append(f"one shape {result['blob'] * 100:.0f}%")
     return notes
 
 
@@ -203,7 +243,7 @@ def digest(path: Path) -> str:
 
 
 def check(paths: list[Path]) -> int:
-    print(f"{'file':34s} {'seam x':>7s} {'seam y':>7s} {'ratio':>9s} {'light':>6s} {'range':>6s}  verdict")
+    print(f"{'file':34s} {'seam x':>7s} {'seam y':>7s} {'blob':>6s} {'light':>6s} {'range':>6s}  verdict")
     failed = 0
     for path in sources(paths):
         image = Image.open(path)
@@ -212,11 +252,11 @@ def check(paths: list[Path]) -> int:
         failed += bool(notes)
         name = f"{path.parent.name}/{path.name}" if path.parent.name else path.name
         print(f"{name:34s} {result['seam_x']:7.1f} {result['seam_y']:7.1f} "
-              f"{result['ratio_x']:4.1f}/{result['ratio_y']:<4.1f} "
+              f"{result['blob'] * 100:5.0f}% "
               f"{result['gradient']:6.2f} {result['range']:6.2f}  "
               f"{'ok' if not notes else 'FAIL ' + ', '.join(notes)}")
-    print(f"\nseam limit {SEAM_ABSOLUTE:.0f}/255 mean difference across the wrap "
-          f"(ratio shown for context), light limit {GRADIENT_LIMIT:.2f}")
+    print(f"\nseam limit {SEAM_ABSOLUTE:.0f}/255 across the wrap, light limit {GRADIENT_LIMIT:.2f}, "
+          f"one shape limit {BLOB_LIMIT * 100:.0f}% of the tile")
     if failed:
         print(f"{failed} file(s) would show a seam or a baked light when tiled")
     return 1 if failed else 0

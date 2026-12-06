@@ -42,6 +42,7 @@ AUTH = pathlib.Path.home() / ".pi/agent/auth.json"
 RIG_ENV = pathlib.Path.home() / ".config/rig/openrouter.env"
 MATERIALS = ROOT / "materials.json"
 WASTELAND = ROOT / "materials-wasteland.json"
+WASTELAND2 = ROOT / "materials-wasteland-2.json"
 
 # From OpenRouter's live image catalogue (GET /api/v1/images/models — 67 models on
 # 2026-12-06), newest first, one per lab, and none of them the one we already ran.
@@ -91,18 +92,25 @@ def _from_auth(path: Path) -> str:
     return ((json.loads(path.read_text()).get("openrouter") or {}).get("key") or "").strip()
 
 
+SETS = {
+    "first": (MATERIALS, None),
+    "wasteland": (WASTELAND, None),
+    "wasteland2": (WASTELAND2, None),
+}
+
+
 def prompts() -> dict[str, dict]:
-    spec = json.loads((WASTELAND if SET == "wasteland" else MATERIALS).read_text())
-    wanted = None if SET == "wasteland" else PICKS
+    source, wanted = SETS[SET]
+    spec = json.loads(source.read_text())
     return {m["name"]: m for m in spec["materials"] if wanted is None or m["name"] in wanted}
 
 
 def out_dir() -> Path:
-    return ROOT / ("staging/bakeoff-wasteland" if SET == "wasteland" else "staging/bakeoff")
+    return ROOT / ("staging/bakeoff" if SET == "first" else f"staging/bakeoff-{SET}")
 
 
 def page_path() -> Path:
-    return ROOT / ("bakeoff-wasteland.html" if SET == "wasteland" else "bakeoff.html")
+    return ROOT / ("bakeoff.html" if SET == "first" else f"bakeoff-{SET}.html")
 
 
 def fetch(manifest_path: Path) -> None:
@@ -342,7 +350,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dry", action="store_true", help="say what it would cost and stop")
     parser.add_argument("--page-only", action="store_true", help="rebuild the sheet, fetch nothing")
-    parser.add_argument("--set", choices=["first", "wasteland"], default="first",
+    parser.add_argument("--set", choices=["first", "wasteland", "wasteland2"], default="first",
                         help="which material set to test")
     parser.add_argument("--models", default=None,
                         help="comma-separated model labels; default is all of them")
