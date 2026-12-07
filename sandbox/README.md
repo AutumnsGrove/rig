@@ -281,20 +281,22 @@ public repo is the wrong home for 60 MB of weights. Absolute paths are in `voice
 
 ## S4 — the two-map sandbox, in progress
 
-Planned in [`../docs/S4.md`](../docs/S4.md): six steps, each independently runnable. **Steps 1 and 2 are built.**
+Planned in [`../docs/S4.md`](../docs/S4.md): six steps, each independently runnable. **Steps 1–3 are built.**
 
 ```bash
 cd sandbox/s4-two-maps
 
-godot --path .                                            # play it: WASD or arrows, no jump (D96)
-godot --headless --path . --script res://tests/walk.gd     # 21 checks, no window
-godot --path . --script res://tests/capture.gd --quit-after 900   # 1:1 screenshots into screenshots/
+godot --path .                                                  # play it
+godot --headless --path . --script res://tests/walk.gd           # 29 checks, no window
+godot --path . --script res://tests/capture.gd --quit-after 900  # 1:1 screenshots into screenshots/
 ```
 
+**Controls:** WASD or arrows to walk, **F** to hand control between Amanda and Seth when they are within 28 px. No jump
+(D96).
+
 **Step 1 — the viewport and a walking Amanda.** The yard is one 320×180 screen: a walled dusk space, a cargo hatch, a
-doorway (drawn and shut until step 2), three crates and a few ground marks, all flat rectangles. The window opens at
-1280×720, exactly 4×, with stretch mode `viewport`, integer scale mode, nearest filtering and 2D transforms snapped to
-pixels. The camera does not move, because the map is the size of the screen.
+doorway, three crates and a few ground marks, all flat rectangles. The window opens at 1280×720, exactly 4×, with
+stretch mode `viewport`, integer scale mode, nearest filtering and 2D transforms snapped to pixels.
 
 The body is the only thing that is styled: Amanda is 16 px across, a cream rectangle with a terracotta head rectangle
 that slides 4 px toward travel, so facing reads at game scale without animation. She walks at 72 px/s, and the scene
@@ -311,39 +313,55 @@ sets that, not the script.
 
 Six entries, no art, deliberately dull.
 
-**What it taught, in the order it bit:**
-
-1. **A map the size of the viewport retires the camera question.** The first build was 480×270 with a following camera;
-   the walls sat outside the frame and the yard read as an empty field. At 320×180 the whole walled space is visible,
-   the doorway is legible, and "the same fixed camera" stops being something to tune.
-2. **`Control.position` is the top-left offset, not the centre.** Assigning the facing vector to the head's `position`
-   threw away its authored offset and made Amanda two loose blocks. A `Node2D` pivot with the rectangle centred inside
-   it fixed the silhouette and the facing in one change.
-3. **A headless `root.size` is 64×64, but camera limits clamp against the 320×180 canvas.** The camera checks are still
-   real headless; do not assert on the window size.
-4. **`root.get_texture().get_image()` from a windowed `SceneTree` script gives the exact 320×180 frame.** That is the
-   only honest way to judge pixels, and it needs no daemon session, so no gda harness files land in the project.
-
-**Step 2 — the shed, and a door that is a walk.** The yard's doorway is now an `Area2D` over the threshold; stepping
-into it swaps the map under the body and the camera in the same frame, with no fade and no scene change above the map.
+**Step 2 — the shed, and a door that is a walk.** The yard's doorway is an `Area2D` over the threshold; stepping into
+it moves the body and the view into the other map in the same frame, with no fade and nothing above the map changing.
 The shed is the second 320×180 screen: a darker floor, a bench, a table and a stool, and the same 16 px doorway in its
 south wall.
 
 A door is data, not code. Each `Door` exports the `target_map` and an `arrival` point in the target map's coordinates,
-and `main.gd` preloads both maps so a swap is one instantiate and one free. That is the smallest version of D89's map
-graph: a third map is another scene and another pair of exports, not another branch.
+so a third map is another scene and another pair of exports rather than another branch.
 
-**What step 2 taught:**
+**Step 3 — Seth, and maps that stay resident.** Two things at once, because the second is needed by the first: Seth is a
+second body, and a map that Amanda leaves has to keep existing for him to stand in.
 
-1. **The arrival point has to clear its own trigger, or the door bounces you back.** The area is the threshold and a
-   body's feet are 8 px deep, so arriving at the target threshold re-enters it on the next frame. Arrivals sit 6 px
-   inside the room, where a walking body still reaches it but a standing one does not.
-2. **Freeing the old map inside the door's `body_entered` is a free during a physics callback.** The swap is deferred to
-   the end of the frame; the door's own `_swapping` flag stops a second signal arriving in between.
-3. **Preloading both maps matters more than it looks.** A `load()` at the door is a hitch exactly where the design says
-   there should not be one, and the second visit hides it because the resource is cached by then.
-4. **Awaiting a fixed number of physics frames misses a deferred swap.** The door tests walk until the map actually
-   changes, with a frame cap, rather than counting frames and hoping.
+| | Amanda | Seth |
+|---|---|---|
+| width | 16 px | 30 px across the shoulders |
+| shape | cream torso, terracotta head | steel torso, dark visor, two shoulder blocks |
+| speed | 72 px/s | 48 px/s |
+| footprint | 10×8 | 20×16 |
+| fits through the shed doorway | yes | no |
+
+Both maps now sit in the scene side by side — the yard at 0, the shed at 360 — and the camera sits over whichever one
+the player is in. Only one is ever in frame, but both are alive, which is what will let Seth work at the hatch while
+Amanda is indoors (step 4). Bodies live above the maps and `main.gd` decides which one reads input; only that body can
+carry the view through a door.
+
+**What it taught, in the order it bit:**
+
+1. **A map you leave has to keep existing before it can keep doing anything.** Step 2's swap freed the old map; with
+   Seth in it, that deletes the body. Resident maps forced themselves the moment there were two bodies that cannot both
+   go through one door.
+2. **A map the size of the viewport retires the camera question.** The first build was 480×270 with a following camera;
+   the walls sat outside the frame and the yard read as an empty field. At 320×180 the whole walled space is visible,
+   the doorway is legible, and "the same fixed camera" stops being something to tune.
+3. **Two maps in one coordinate space need separation, not just visibility.** At the same origin they collide with each
+   other's walls wherever the layouts coincide. The shed is 360 px east, so a body is only ever inside one room.
+4. **Narrow doors sort bodies for free.** The 16 px doorway and Seth's 20 px footprint mean he stops against the wall
+   with his edge on the threshold, never overlapping the door's `Area2D` — no "too big" message and no special case.
+5. **`Control.position` is the top-left offset, not the centre.** Assigning the facing vector to the head's `position`
+   threw away its authored offset and made Amanda two loose blocks. A `Node2D` pivot with the rectangle centred inside
+   it fixed the silhouette and the facing in one change.
+6. **Moving a body inside a door's `body_entered` is a move during a physics callback.** The swap is deferred to the end
+   of the frame, with a flag that stops a second signal arriving in between.
+7. **Instancing both maps in the scene is cheaper than loading one at the door.** A `load()` on the threshold is a hitch
+   exactly where the design says there should not be one, and a second visit hides it because the resource is cached.
+8. **`Input.parse_input_event` drives `_unhandled_input`; `Input.action_press` does not.** The F handover is tested
+   through a real input event. Held actions are fine for movement and useless for verbs.
+9. **A headless `root.size` is 64×64, but the camera sees the 320×180 canvas.** The camera checks are still real
+   headless; do not assert on the window size.
+10. **`root.get_texture().get_image()` from a windowed `SceneTree` script gives the exact 320×180 frame.** That is the
+    only honest way to judge pixels, and it needs no daemon session, so no gda harness files land in the project.
 
 ## Engine and toolchain, as installed on 2026-12-03
 
