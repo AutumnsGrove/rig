@@ -1,0 +1,160 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/door.gd" id="1_door"]
+
+[sub_resource type="RectangleShape2D" id="shape_wall_top"]
+size = Vector2(320, 8)
+
+[sub_resource type="RectangleShape2D" id="shape_wall_side"]
+size = Vector2(8, 180)
+
+[sub_resource type="RectangleShape2D" id="shape_wall_bottom_left"]
+size = Vector2(232, 8)
+
+[sub_resource type="RectangleShape2D" id="shape_wall_bottom_right"]
+size = Vector2(72, 8)
+
+[sub_resource type="RectangleShape2D" id="shape_bench"]
+size = Vector2(56, 14)
+
+[sub_resource type="RectangleShape2D" id="shape_table"]
+size = Vector2(20, 14)
+
+[sub_resource type="RectangleShape2D" id="shape_stool"]
+size = Vector2(10, 10)
+
+[sub_resource type="RectangleShape2D" id="shape_doorway"]
+size = Vector2(16, 8)
+
+[node name="Shed" type="Node2D"]
+
+[node name="Floor" type="ColorRect" parent="."]
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.153, 0.137, 0.22, 1)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Top" type="ColorRect" parent="Walls"]
+offset_right = 320.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.078, 0.075, 0.125, 1)
+
+[node name="TopShape" type="CollisionShape2D" parent="Walls"]
+position = Vector2(160, 4)
+shape = SubResource("shape_wall_top")
+
+[node name="Left" type="ColorRect" parent="Walls"]
+offset_right = 8.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.078, 0.075, 0.125, 1)
+
+[node name="LeftShape" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4, 90)
+shape = SubResource("shape_wall_side")
+
+[node name="Right" type="ColorRect" parent="Walls"]
+offset_left = 312.0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.078, 0.075, 0.125, 1)
+
+[node name="RightShape" type="CollisionShape2D" parent="Walls"]
+position = Vector2(316, 90)
+shape = SubResource("shape_wall_side")
+
+[node name="BottomLeft" type="ColorRect" parent="Walls"]
+offset_top = 172.0
+offset_right = 232.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.078, 0.075, 0.125, 1)
+
+[node name="BottomLeftShape" type="CollisionShape2D" parent="Walls"]
+position = Vector2(116, 176)
+shape = SubResource("shape_wall_bottom_left")
+
+[node name="BottomRight" type="ColorRect" parent="Walls"]
+offset_left = 248.0
+offset_top = 172.0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.078, 0.075, 0.125, 1)
+
+[node name="BottomRightShape" type="CollisionShape2D" parent="Walls"]
+position = Vector2(284, 176)
+shape = SubResource("shape_wall_bottom_right")
+
+[node name="Furniture" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Bench" type="ColorRect" parent="Furniture"]
+offset_left = 32.0
+offset_top = 40.0
+offset_right = 88.0
+offset_bottom = 54.0
+mouse_filter = 2
+color = Color(0.333, 0.314, 0.478, 1)
+
+[node name="BenchShape" type="CollisionShape2D" parent="Furniture"]
+position = Vector2(60, 47)
+shape = SubResource("shape_bench")
+
+[node name="Table" type="ColorRect" parent="Furniture"]
+offset_left = 160.0
+offset_top = 72.0
+offset_right = 180.0
+offset_bottom = 86.0
+mouse_filter = 2
+color = Color(0.333, 0.314, 0.478, 1)
+
+[node name="TableShape" type="CollisionShape2D" parent="Furniture"]
+position = Vector2(170, 79)
+shape = SubResource("shape_table")
+
+[node name="Stool" type="ColorRect" parent="Furniture"]
+offset_left = 188.0
+offset_top = 88.0
+offset_right = 198.0
+offset_bottom = 98.0
+mouse_filter = 2
+color = Color(0.333, 0.314, 0.478, 1)
+
+[node name="StoolShape" type="CollisionShape2D" parent="Furniture"]
+position = Vector2(193, 93)
+shape = SubResource("shape_stool")
+
+[node name="Doorway" type="Node2D" parent="."]
+position = Vector2(232, 172)
+mouse_filter = 2
+
+[node name="Threshold" type="ColorRect" parent="Doorway"]
+offset_right = 16.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.333, 0.314, 0.478, 1)
+
+[node name="Mat" type="ColorRect" parent="Doorway"]
+offset_top = -6.0
+offset_right = 16.0
+mouse_filter = 2
+color = Color(0.247, 0.227, 0.361, 1)
+
+[node name="Door" type="Area2D" parent="."]
+position = Vector2(240, 176)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_door")
+target_map = "res://scenes/yard.tscn"
+arrival = Vector2(240, 12)
+
+[node name="Shape" type="CollisionShape2D" parent="Door"]
+shape = SubResource("shape_doorway")
