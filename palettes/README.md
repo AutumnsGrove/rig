@@ -5,7 +5,7 @@ what is here is a proposal to look at.
 
 ## What it is
 
-Nine ramps of six steps, dark to light, about 46 distinct colours because nine of them are shared anchors used by more
+Eleven ramps of six steps, dark to light, 58 distinct colours because eight of them are shared anchors used by more
 than one ramp:
 
 | Ramp | For |
@@ -15,8 +15,10 @@ than one ramp:
 | `plaster` | painted walls, paper, anything that needs to read as light |
 | `wood` | planks, crates, a cart, timber |
 | `rust` | corroded metal, brick, oxide: warmer and redder than wood |
+| `clay` | earth pigment, canvas, dry ground: the yellow-orange between wood and light |
 | `ground` | dirt, road, mud: what an asset is measured against (C5) |
 | `foliage` | moss, weeds, green growth |
+| `verdigris` | oxidised copper, wet stone, the teal side of green |
 | `skin` | the human body, Amanda included |
 | `light` | lamplight and fire: the thing dusk has to lift (D69) |
 
