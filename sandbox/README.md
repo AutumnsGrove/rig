@@ -380,6 +380,9 @@ reframed, and whether a six-pixel face is a person is her verdict, not a measure
 3. The conversation sounds right and the subtitles carry it.
 4. A six-pixel face is a person, or it isn't.
 
+First reads, 2026-12-07, neither one a verdict yet: on the dispatch, "it brought seth over for that! i thought that was
+interesting"; on the person in the shed, "why is there a person in the next room? what are they doping there?"
+
 **What it taught, in the order it bit:**
 
 1. **A map you leave has to keep existing before it can keep doing anything.** Step 2's swap freed the old map; with

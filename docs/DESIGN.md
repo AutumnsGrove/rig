@@ -189,6 +189,10 @@ can carry*, which is what she asked for when she named Portal 2.
 - What the wreck actually was, whose it was, and what is still in it.
 - Whether the crew are shipborn too, or local.
 - Whether the contractor above ever becomes a person with a name.
+- Who the person in the shed is, and why they are there. S4 needed a 16×24 body to test whether a face reads at game
+  scale, so one stands in the room with no name and no reason to be there — and her first question on playing it was
+  "why is there a person in the next room? what are they doping there?" A body in a room is already a claim that somebody
+  lives here. The obvious candidate is the contractor, above.
 - Whether the voice's "credentials" belong to the last operator of this suit.
 
 ### The voice in the suit, specified
