@@ -367,6 +367,16 @@ treated one is missing.
 reviewable in a diff and the PNG is reproducible. This is not Ochre's work: it is the cheap test of D97 that D116
 reframed, and whether a six-pixel face is a person is her verdict, not a measurement.
 
+**To see the conversation:** press **E** beside the hatch, let the three seconds run, then walk north through the
+doorway. The talk starts on entering the shed while the hatch is working or open; going in earlier is silent on purpose.
+
+**Her verdicts, pending.** S4's four milestones are hers and none has been given yet:
+
+1. The two bodies read, at game scale, cold.
+2. Being separated from Seth is interesting, or it is not.
+3. The conversation sounds right and the subtitles carry it.
+4. A six-pixel face is a person, or it isn't.
+
 **What it taught, in the order it bit:**
 
 1. **A map you leave has to keep existing before it can keep doing anything.** Step 2's swap freed the old map; with
