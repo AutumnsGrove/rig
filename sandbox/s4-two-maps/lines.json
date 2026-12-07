@@ -1,0 +1,42 @@
+{
+	"scene": {
+		"title": "The shed (placeholder)",
+		"subtitle": "Placeholder lines for the S4 sandbox. The real writing comes later; this is only here to prove the system.",
+		"source": "docs/S4.md"
+	},
+	"lines": [
+		{
+			"beat": "Inside the shed, the door shut behind her. Seth is still out in the yard, and his voice arrives with no body attached to it."
+		},
+		{
+			"id": "shed-01",
+			"speaker": "AMANDA",
+			"text": "Did it open?",
+			"pause": 0.5
+		},
+		{
+			"id": "shed-02",
+			"speaker": "SETH",
+			"text": "The seal was seized. It is open.",
+			"pause": 0.5
+		},
+		{
+			"id": "shed-03",
+			"speaker": "AMANDA",
+			"text": "Good. I'll be a minute. Don't wait for me, I'll—",
+			"pause": 0.4
+		},
+		{
+			"id": "shed-04",
+			"speaker": "SETH",
+			"text": "The light is on.",
+			"pause": 0.6
+		},
+		{
+			"id": "shed-05",
+			"speaker": "AMANDA",
+			"text": "I can see it.",
+			"pause": 0.5
+		}
+	]
+}

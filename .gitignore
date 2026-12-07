@@ -60,5 +60,9 @@ sandbox/s3-look-and-voice/room/alcoves.png.import
 sandbox/s3-look-and-voice/room/*-x3.png
 sandbox/s3-look-and-voice/room/*-x3.png.import
 
+# S4 dialogue is rendered from lines.json by tools/render.py, not authored.
+sandbox/s4-two-maps/audio/
+sandbox/s4-two-maps/manifest.json
+
 # Handoffs are written for one session and deleted after reading.
 HANDOFF.md

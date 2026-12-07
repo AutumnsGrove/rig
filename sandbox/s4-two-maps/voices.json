@@ -1,0 +1,15 @@
+{
+	"note": "Copied from sandbox/s3-look-and-voice/voices.json, which is where the voice pipeline lives. Two speakers, two engines — the sandbox only needs them to sound like themselves.",
+	"AMANDA": {
+		"engine": "kokoro",
+		"voice": "af_nova",
+		"lang": "en-us",
+		"speed": 1.0
+	},
+	"SETH": {
+		"engine": "kokoro",
+		"voice": "am_onyx",
+		"lang": "en-us",
+		"speed": 0.97
+	}
+}

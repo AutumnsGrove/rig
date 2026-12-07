@@ -36,6 +36,10 @@ func _run() -> void:
 	await _walk(["move_up"], 45)
 	await _shot("shed-telltale")
 
+	# Catch Seth's line on the way past, subtitles and all.
+	await _seconds(3.0)
+	await _shot("shed-talk")
+
 	# And back out to the open hatch.
 	await _walk(["move_down"], 45)
 	await _shot("yard-open")
@@ -54,6 +58,12 @@ func _press_action(action: String) -> void:
 	event.action = action
 	event.pressed = true
 	Input.parse_input_event(event)
+	for i in 3:
+		await process_frame
+
+
+func _seconds(seconds: float) -> void:
+	await create_timer(seconds).timeout
 	for i in 3:
 		await process_frame
 

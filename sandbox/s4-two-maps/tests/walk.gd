@@ -29,6 +29,7 @@ func _run() -> void:
 	var maps: Node2D = main.get_node("Maps")
 	var hatch: Variant = main.get_node("Maps/Yard/Hatch")
 	var telltale: Variant = main.get_node("Maps/Shed/Telltale")
+	var dialogue: Variant = main.get_node("Dialogue")
 
 	_check("both maps are resident", maps.get_child_count() == 2)
 	_check("the yard is the current map", main.current_map.scene_file_path == YARD)
@@ -121,6 +122,30 @@ func _run() -> void:
 	_check("seth works out of frame", seth.global_position.x < view_left)
 	_check("the shed's telltale is lit", telltale.visible and telltale.size.x > 15.0)
 
+	# The conversation: from the manifest, subtitled, and interruptible.
+	var started := await _wait_until(func() -> bool: return dialogue.history.has("shed-01"), 2.0)
+	_check("the shed starts the conversation", started)
+	_check("the subtitle is on screen", dialogue.subtitles.visible)
+	_check("her line names her", dialogue.speaker_label.text == "AMANDA")
+	_check("her audio is the treated dry take", dialogue.current_file.ends_with("shed-01.norm.wav"))
+
+	var answered := await _wait_until(func() -> bool: return dialogue.history.has("shed-02"), 3.5)
+	_check("seth answers", answered)
+	_check("the subtitle names seth", dialogue.speaker_label.text == "SETH")
+	_check("his audio is the machine take", dialogue.current_file.ends_with("shed-02.machine.wav"))
+	_check("the text is the manifest's", dialogue.line_label.text == dialogue.lines["shed-02"]["text"])
+
+	var cut := await _wait_until(func() -> bool: return dialogue.cut_short.has("shed-03"), 8.0)
+	_check("seth cuts her off mid-line", cut)
+	_check("her player was stopped, not queued", not dialogue.amanda.playing)
+	_check("his line has the subtitle", dialogue.current_id == "shed-04")
+
+	var finished := await _wait_until(func() -> bool: return dialogue.history.has("shed-05"), 4.0)
+	_check("the beat runs to the end", finished)
+	_check("it played in order", dialogue.history == ["shed-01", "shed-02", "shed-03", "shed-04", "shed-05"])
+	var cleared := await _wait_until(func() -> bool: return not dialogue.subtitles.visible, 4.0)
+	_check("the subtitle clears when it is over", cleared)
+
 	# Going back out does not undo it.
 	amanda.global_position = Vector2(600, 160)
 	await physics_frame
@@ -184,6 +209,15 @@ func _press_action(action: String) -> void:
 func _wait(frames: int) -> void:
 	for i in frames:
 		await physics_frame
+
+
+func _wait_until(until: Callable, max_seconds: float) -> bool:
+	var deadline := Time.get_ticks_msec() + int(max_seconds * 1000.0)
+	while Time.get_ticks_msec() < deadline:
+		await process_frame
+		if until.call():
+			return true
+	return false
 
 
 func _hold(actions: Array, frames: int) -> void:

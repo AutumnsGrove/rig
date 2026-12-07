@@ -1,10 +1,17 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/yard.tscn" id="2_yard"]
 [ext_resource type="PackedScene" path="res://scenes/shed.tscn" id="3_shed"]
 [ext_resource type="PackedScene" path="res://scenes/amanda.tscn" id="4_amanda"]
 [ext_resource type="PackedScene" path="res://scenes/seth.tscn" id="5_seth"]
+[ext_resource type="Script" path="res://scripts/dialogue.gd" id="6_dialogue"]
+[ext_resource type="Script" path="res://scripts/shed_talk.gd" id="7_talk"]
+
+[sub_resource type="SystemFont" id="SystemFont_pixel"]
+font_names = PackedStringArray("Menlo", "DejaVu Sans Mono", "Courier New")
+antialiasing = 0
+subpixel_positioning = 0
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
@@ -22,5 +29,51 @@ position = Vector2(160, 150)
 [node name="Seth" parent="." instance=ExtResource("5_seth")]
 position = Vector2(120, 110)
 
+[node name="ShedTalk" type="Node" parent="."]
+script = ExtResource("7_talk")
+dialogue_path = NodePath("../Dialogue")
+
 [node name="Camera" type="Camera2D" parent="."]
 position = Vector2(160, 90)
+
+[node name="Dialogue" type="CanvasLayer" parent="."]
+script = ExtResource("6_dialogue")
+
+[node name="Players" type="Node" parent="Dialogue"]
+
+[node name="Amanda" type="AudioStreamPlayer" parent="Dialogue/Players"]
+
+[node name="Seth" type="AudioStreamPlayer" parent="Dialogue/Players"]
+
+[node name="Subtitles" type="Control" parent="Dialogue"]
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+
+[node name="Band" type="ColorRect" parent="Dialogue/Subtitles"]
+offset_top = 152.0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.043, 0.039, 0.063, 0.88)
+
+[node name="Speaker" type="Label" parent="Dialogue/Subtitles"]
+offset_left = 8.0
+offset_top = 155.0
+offset_right = 312.0
+offset_bottom = 160.0
+theme_override_colors/font_color = Color(0.937, 0.89, 0.761, 1)
+theme_override_fonts/font = SubResource("SystemFont_pixel")
+theme_override_font_sizes/font_size = 8
+text = "AMANDA"
+
+[node name="Line" type="Label" parent="Dialogue/Subtitles"]
+offset_left = 8.0
+offset_top = 164.0
+offset_right = 312.0
+offset_bottom = 176.0
+theme_override_colors/font_color = Color(0.87, 0.85, 0.92, 1)
+theme_override_fonts/font = SubResource("SystemFont_pixel")
+theme_override_font_sizes/font_size = 8
+text = "..."
+autowrap_mode = 3
