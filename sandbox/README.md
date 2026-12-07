@@ -10,6 +10,7 @@ Throwaway projects. **Nothing here is the game.** Each one exists to teach one t
 | `s1-two-modes/` | Two modes, one hill — the thesis in its smallest form | **done** — playable, and merged |
 | `s2-scavenge/` | Gathering, carrying, building one machine, saving | **done** — built, played, and called finished by her |
 | `s3-look-and-voice/` | The look and the voice: pixel-art assets, dialogue, TTS, subtitles | **voice half done** — five scenes, a local pipeline, and one script she calls good. The room has not been started |
+| `s4-two-maps/` | The shape the game has now: two maps, a door, both bodies, one dispatch, one conversation, one face, at 320×180 | **in progress** — step 1 of 6: the viewport and a walking Amanda |
 
 Then the first build (D34) — one hillside, one hazard, one suit-only obstacle — which is *not* a sandbox and lives
 somewhere else.
@@ -277,6 +278,51 @@ cloud one later without touching the game. Generated audio is gitignored; the te
 
 Voice models live **outside the repo** (`~/.local/share/rig/voices/`, plus Amanda's in `Projects/her-go`), because a
 public repo is the wrong home for 60 MB of weights. Absolute paths are in `voices.json` and only work on this machine.
+
+## S4 — the two-map sandbox, in progress
+
+Planned in [`../docs/S4.md`](../docs/S4.md): six steps, each independently runnable. **Step 1 is built.**
+
+```bash
+cd sandbox/s4-two-maps
+
+godot --path .                                            # play it: WASD or arrows, no jump (D96)
+godot --headless --path . --script res://tests/walk.gd     # 10 checks, no window
+godot --path . --script res://tests/capture.gd --quit-after 900   # 1:1 screenshots into screenshots/
+```
+
+**Step 1 — the viewport and a walking Amanda.** The yard is one 320×180 screen: a walled dusk space, a cargo hatch, a
+doorway (drawn and shut until step 2), three crates and a few ground marks, all flat rectangles. The window opens at
+1280×720, exactly 4×, with stretch mode `viewport`, integer scale mode, nearest filtering and 2D transforms snapped to
+pixels. The camera does not move, because the map is the size of the screen.
+
+The body is the only thing that is styled: Amanda is 16 px across, a cream rectangle with a terracotta head rectangle
+that slides 4 px toward travel, so facing reads at game scale without animation. She walks at 72 px/s, and the scene
+sets that, not the script.
+
+| | |
+|---|---|
+| ground | `#34304a` |
+| wall | `#141320` |
+| ground marks | `#272338` |
+| hatch, crates, door trim | `#55507a` |
+| the hatch's hole | `#0b0a10` |
+| Amanda | `#efe3c2`, head `#b06f4e` |
+
+Six entries, no art, deliberately dull.
+
+**What it taught, in the order it bit:**
+
+1. **A map the size of the viewport retires the camera question.** The first build was 480×270 with a following camera;
+   the walls sat outside the frame and the yard read as an empty field. At 320×180 the whole walled space is visible,
+   the doorway is legible, and "the same fixed camera" stops being something to tune.
+2. **`Control.position` is the top-left offset, not the centre.** Assigning the facing vector to the head's `position`
+   threw away its authored offset and made Amanda two loose blocks. A `Node2D` pivot with the rectangle centred inside
+   it fixed the silhouette and the facing in one change.
+3. **A headless `root.size` is 64×64, but camera limits clamp against the 320×180 canvas.** The camera checks are still
+   real headless; do not assert on the window size.
+4. **`root.get_texture().get_image()` from a windowed `SceneTree` script gives the exact 320×180 frame.** That is the
+   only honest way to judge pixels, and it needs no daemon session, so no gda harness files land in the project.
 
 ## Engine and toolchain, as installed on 2026-12-03
 
