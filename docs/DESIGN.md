@@ -264,6 +264,81 @@ D34 settles it. **One hillside, one hazard, one obstacle only the suit can open.
 part; coming out of it is what keeps you alive to enjoy having done it. Nothing else — no gathering, no story, no
 NPCs.
 
+## The crew, and why
+
+**The crew is the spine** (D111, 2026-12-07). It became the spine by elimination and by the world getting smaller and
+denser: a top-down valley with a town, roads and doors cannot be held together by an empty hillside and a cart. What
+holds it together is **people**, and the question she asked of it was the right one — *assemble the best crew, but what
+for?*
+
+Of the three directions on the table, two were kept and one was dropped. The wrecks are not a second plotline: her
+verdict was that they are, at most, set dressing (D114). And "stranded" became D110's contractual trap, which is what
+makes a town on the way to the job matter rather than get in the way of it.
+
+### A crew is a list of who can do what
+
+Her framing, and it is the answer to *why assemble one*:
+
+> the crew is a list of who can do what. if we are in the middle of travel and boom our engine collapses and we have a
+> mechanic... they can get to work!
+
+That turns the party into the ship's systems. Someone flies it, someone fixes a drive, someone can read the local law,
+someone is trusted with the manifest. None of that can be manufactured, and D48's automation is explicitly about making
+*the place* run without you rather than about making a pilot. So **recruitment is the one upgrade tree that cannot be
+built** — it has to be earned from people, and people can say no.
+
+The reference she reached for is Wayfarers: a ship crewed by specific odd jobs rather than a party of archetypes, to the
+point where one crew member's job is growing the ship's fuel. **Roles, not classes.** But the note on that book records
+something worth not forgetting here — she *declined* its "labour is dignity" reading. This is a list of what people can
+do for a ship, not a philosophy about work.
+
+### It is the only progression that survives a world
+
+D102 says the home is a stage. Jaunting (D98) carries no base, no workshop, no light tower; everything on a map is left
+on that map. So the crew is the **only persistent progression the game can have** — the only thing in the hold on the
+way to the next planet (D112).
+
+Which is also why D89's doors have a reason to exist beyond scenery: you go somewhere because there is someone there.
+
+### Why people join — [proposed]
+
+1. **A ship is not one person.** The roles argument above.
+2. **The wrecks are the argument.** Dropped as a plotline, they can still do work as *evidence*: if the valley's wrecks
+   are crews that tried and did not get up, the landscape itself makes the case for hiring. That is how a dismissed idea
+   still earns its place.
+3. **She is rebuilding a ship she watched get scrapped** (D25, D60). Not strategic — she has never been alone and does
+   not know how to be, and she is recasting a family rather than hiring. Which means she will choose badly.
+4. **Everyone who joins is complicit** (D61). The way out is built from what is legally the employer's, so a recruit is
+   not a passenger, they are party to a theft. That is why some say no and some want paying first.
+
+### Seth is not a crew member
+
+Her correction, and it is a clean line: he does not fill a crew role, and he is **always there, always around**. Crew
+members arrive, refuse, leave and can be lost; the voice in the machine is a fixture from the first hour.
+
+**And other crews have their own Seths.** Every suit has a voice (D19), so a recruit who owns a suit brings one — and the
+world fills with other people's machines arguing with them (D113). That is the cheapest possible way to make Seth
+ordinary, which is what D6 and D19 have been asking for since the start.
+
+**[proposed] The inversion that keeps him central: everyone you recruit is someone who could leave. He is the only one
+who cannot** (D28). Which makes the final question of the game not only *who comes with you* but *whether the suit goes
+in the hold or stays on the ground.*
+
+### The choice worth having — [proposed]
+
+"Best" is the player's word. The shape with teeth is that **the most capable crew and the crew that feels like the one
+she lost are not the same people, and you can only have one.** That is a live choice in D3's sense rather than a roster
+to optimise — the difference between a party-building system and a story about someone who cannot be alone.
+
+### Open in this
+
+- How many, and whether the ship has a hard berth count that forces a choice.
+- Whether a recruit can leave, and whether they can be lost (D57's gentleness decides how).
+- Whether Seth can be asked about a recruit and answer honestly (D31) — and what it is like to know your crew's
+  unflattering opinion of each other.
+- Whether the crew travels through a jaunt, and what a jaunt-proof place (D99) means for someone who is not wearing a
+  suit.
+
 ## The loop, as revised — [proposed]
 
 Her verdict on the first version was **too narrow**: making every resource come out of damage leaves no room for a
@@ -484,6 +559,11 @@ week instead of a year.
 | D108 | **The art room is its own project, its own repository, with its own history.** Repeatedly emphasised: "this will be its own project with its own git repo and everything". Nothing about it is built inside this repo, and Rig keeps only the decisions that constrain its output. It is called **Ochre**, at [`../ochre`](../ochre) and [github.com/AutumnsGrove/ochre](https://github.com/AutumnsGrove/ochre); its own decision log is `../ochre/docs/DECISIONS.md`, and the constraints in this table are copied there as K1–K12 so the agent working there does not need this repo open | 2026-12-07 |
 | D109 | **The game canvas is 320×180 pixels.** One number for the whole game, arbitrary scaling never applied — it multiplies cleanly to 1920×1080 at 6×, which is why it beat the larger candidates. Sets every asset's size: a cart is about 24×16, a person 16×24, a building up to about 128×96. **Closes D94's open number.** The grid cell within it — 8 or 16 — is still open | 2026-12-07 |
 | D110 | **You are not stranded on the surface; you are stranded on the planet.** The valley has a town, roads, people and doors to other maps, so "stranded" in the geographic sense is something a player disproves in ten minutes. What traps you is **what has been signed** — the contract, the claim, the fact that everyone who has tried is still here. Her words: "we arent fully stranded. we are stranded on the PLANET. we are stuck THERE. as are most people. but we are trying to get OFF OF IT." **Supersedes D47.** Turns the town and the doors from an inconvenience into the premise (D98, D99) | 2026-12-07 |
+| D111 | **The crew is the spine, and a crew is a list of who can do what.** "we could recruit people to be a part of our crew... the crew is a list of who can do what. if we are in the middle of travel and boom our engine collapses and we have a mechanic... they can get to work!" Roles rather than classes, and the reference she named is Wayfarers' ship of specific odd jobs. Not the book's labour-as-dignity reading, which she declined when that note was written | 2026-12-07 |
+| D112 | **The crew is the only progression that travels between worlds.** Bases, workshops and machines are left on their map; the people in the hold are what crosses. Her point: "this could carry over to future worlds as well" | 2026-12-07 |
+| D113 | **Seth is not a crew member, and other people's suits have their own voices.** "he doesnt fill the same kind of shape or role as a crew memeber anyways, and hes always there, always arround", and "maybe some of the other crew mates come with their own version of seth, as well!" A crew role is a job someone can be hired for; a fixture is not. D19 already says every suit has a voice, so recruits arrive with theirs | 2026-12-07 |
+| D114 | **The wrecks are not a second plotline.** Her verdict was that the "every wreck is a mirror" direction is "more or less just be set dressing". They may still function as evidence — the landscape arguing that nobody gets off alone — but they are not what the game is about | 2026-12-07 |
+| D115 | **[proposed] Everyone you recruit is someone who could leave; Seth is the only one who cannot.** The inversion that keeps the crew from making him redundant (D9, D28), and the reason the endgame question is not only who comes but whether the suit goes in the hold | 2026-12-07 |
 
 ## What the 2D turn retires
 
