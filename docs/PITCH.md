@@ -96,6 +96,19 @@ Why it holds: gathering and story stop competing because for the recovered half 
 objects; the AI has a function rather than a personality; and the world's damage is simultaneously the weight and the
 reward, which is the cleanest answer available to the weightlessness that both Guild Wars 2 and Astroneer fall into.
 
+## The crew
+
+**The crew is the spine** (D111). You are not assembling a party; you are assembling a *ship's systems* — someone who
+flies it, someone who fixes a drive, someone who can read the local law. Recruitment is the one upgrade tree that cannot
+be built, and it is the only progression that travels with you, because bases and workshops stay on their map (D112).
+
+It is also the emotional engine: D25 and D60 say she was born on a small ship of strays and watched it get scrapped, so
+getting off this planet means putting a household back together, not buying a hull. Which means the choice with teeth is
+that **the most capable crew and the crew that feels like the one she lost are not the same people.**
+
+Seth is not one of them. He has no hireable role and he is always there, whereas everyone else could leave (D113, D115).
+And every suit has a voice, so recruits arrive with their own machine — which is the cheapest way to make ours ordinary.
+
 ## The shape of the whole thing
 
 One world, plus something in orbit above it, and a way between them that matters. The thing in orbit is your
@@ -104,7 +117,8 @@ not to be planned for until this one is worth living in.
 
 **[proposed]** The long draw, floated by her: abandon the work and build your own ship. If it holds, it gives the
 gathering loop a single enormous destination and makes the whole resource spine point somewhere — which is the
-difference between collecting things and *preparing* something.
+difference between collecting things and *preparing* something. The crew direction sharpens this: what you build is
+less a hull than a household, and the people are the part that cannot be manufactured.
 
 Two upgrade tracks run in parallel: the body, and the machine. **[proposed]** The technician NPCs she named are the
 natural home of the second one — people whose job is your suit, which makes upgrading a relationship rather than a
@@ -112,10 +126,15 @@ menu.
 
 ## The first build
 
-One hillside. One threat. Both scales. Nothing else.
+**Its shape has changed.** "One hillside, one threat, both scales" was written for a 3D game with a camera that did the
+work. The game is top-down 2D at 320×180 (D88, D91, D109), the view no longer marks which body you are (D68), and you are
+trapped by a contract rather than by geography (D110).
 
-Not a demo, and not a proof of concept in the thin sense — it is the thesis in miniature. It has to answer a single
-question: **does the transition have a rhythm you can feel?** A toggle that merely works has failed.
+What it must prove is narrower and harder than before: **can you tell which body you are, from above, at a glance**
+(D62) — and **does being separated from the machine feel like anything** (D115, and the dispatch in
+[`S4.md`](S4.md)). A door that merely works has failed.
+
+The sandbox that rehearses it is [`S4.md`](S4.md).
 
 ## Explicitly undecided
 
@@ -125,10 +144,11 @@ question: **does the transition have a rhythm you can feel?** A toggle that mere
 - Whether the first build still needs a *threat* now that combat is no longer central, or whether one thing that
   cannot be solved on foot is enough.
 - Whether the crew are shipborn too, or local — she has not said, and it decides what kind of household the ship above is.
+- How many berths, whether a recruit can leave, and whether the suit goes in the hold at the end (D115).
 - What the wreck actually was, and whose — the job is recovering it (D58), and its shape is the story's first object.
 - Whether the contractor stays an institution or becomes a person with a name.
 - How the five spines interlock — the loop that connects gathering to story to combat to home.
 - Multiplayer: deferred, not closed.
 - The exact look is now **set in direction, not in detail** (D92): pre-rendered-era, painted places and simple
-  actors, one resolution and one palette. The resolution, the palette itself and every actual asset are still open.
+  actors. The resolution is settled at **320×180** (D109); the palette, the grid cell and every actual asset are open.
 - The name. **`Rig` is a working title**, chosen 2026-12-03 and explicitly held loosely. Nothing reads it.

@@ -141,5 +141,8 @@ observations and questions, not conclusions.
   reading before writing a line of dialogue: the interest is in the *constraint*, not the capability.
 - **"A crew of a few"** (D17) is the *Wayfarer*'s shape, and the reason "found family" reads as a genre rather than a
   cliché when the work is doing.
-- **A live tension.** Combat is central (D5). Wayfarers is built on the refusal of exactly that. This is the sharpest
-  creative conflict in the design so far and it is not resolvable by splitting the difference — it wants a decision.
+- **A live tension — and it got its decision.** Combat *was* central (D5). Wayfarers is built on the refusal of exactly
+  that. D24 answered it: combat is present but rare and costly, not a main activity, which moves the game towards this
+  book rather than against it. Left here because the conflict was real and the answer is worth being able to find.
+- **The crew as a list of roles** (D111). The *Wayfarer* is crewed by specific odd jobs rather than archetypes, which is
+  exactly the shape she reached for when the crew became the spine.

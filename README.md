@@ -8,18 +8,22 @@ A game, built by Autumn with an agent as the typist and a long list of played ga
 
 ## Status
 
-Setup. Git initialised, rules recorded. No engine, no language, no design decisions yet, and none of those are
-assumed here. The next step is research: work through the inspiration list, one game at a time.
+**Designing, not building.** The game is 2D, top-down, at 320×180, with a pre-rendered-era look being produced by a
+separate asset studio ([Ochre](https://github.com/AutumnsGrove/ochre)). Godot 4 with GDScript is the engine (D54).
+Nothing playable exists yet; S4 is the next sandbox and it has not started.
 
 ## Where things live
 
 | Path | What it is |
 |---|---|
 | [`RULES.md`](RULES.md) | The standing rules. Read before committing. |
-| [`inspiration/`](inspiration/) | One note per game studied, plus the index. |
+| [`inspiration/`](inspiration/) | One note per work studied, plus the index. Research and her judgement kept apart. |
 | [`docs/PITCH.md`](docs/PITCH.md) | One page: what the game is right now, with agent proposals marked as proposals. |
-| [`docs/DESIGN.md`](docs/DESIGN.md) | The living design document. Open questions, decisions, and what has been rejected. |
-| [`docs/TECH.md`](docs/TECH.md) | Dated technical notes: engine research, tooling, environment. Rots on purpose. |
+| [`docs/DESIGN.md`](docs/DESIGN.md) | The living design document. Open questions, the decision log, and what was rejected. |
+| [`docs/S4.md`](docs/S4.md) | The plan for the next sandbox: two maps, one dispatch, one face. |
+| [`docs/TECH.md`](docs/TECH.md) | Dated technical notes from the 3D era. Rots on purpose; partly superseded. |
+| [`docs/ART-METHODS.md`](docs/ART-METHODS.md) | The texture bake-off: seven models, three scored rounds, and the negative results. |
+| [`sandbox/`](sandbox/) | S0–S3. Throwaway, kept as evidence. |
 
 ## Start here
 
