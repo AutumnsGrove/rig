@@ -54,6 +54,18 @@ func map_named(path: String) -> Node2D:
 	return null
 
 
+func _process(_delta: float) -> void:
+	# The hatch lights its handle when the order is actually available, so
+	# walking out of reach stops looking the same as standing in it.
+	var available: bool = (
+		not hatch.open
+		and not hatch.working
+		and driver == amanda
+		and hatch.distance_from(amanda.global_position) <= hatch.reach
+	)
+	hatch.show_available(available)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("switch"):
 		try_switch()
@@ -78,7 +90,7 @@ func try_switch() -> bool:
 func try_dispatch() -> bool:
 	if driver != amanda:
 		return false
-	if amanda.global_position.distance_to(hatch.global_position) > hatch.reach:
+	if hatch.distance_from(amanda.global_position) > hatch.reach:
 		return false
 	return hatch.dispatch()
 

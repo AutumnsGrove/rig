@@ -101,15 +101,23 @@ func _run() -> void:
 	_check("a wall does not swap the map", main.current_map.scene_file_path == YARD)
 	_check("the wall still stops her", amanda.global_position.y > 8.0 and amanda.global_position.y < 13.0)
 
-	# The order needs her beside the hatch.
+	# The order needs her beside the hatch, and the handle says whether it is.
+	var handle: ColorRect = hatch.get_node("Handle")
 	amanda.global_position = Vector2(100, 40)
 	await physics_frame
+	await process_frame
+	await process_frame
+	_check("the handle is cold out of reach", handle.color.r < 0.8)
 	await _press_interact()
 	_check("the order needs her at the hatch", not hatch.working and not hatch.open)
 
-	# From beside it, E sends Seth rather than moving him herself.
-	amanda.global_position = Vector2(64, 132)
+	# Beside it — where a player would stand, not on top of its centre — E
+	# sends Seth rather than moving him herself.
+	amanda.global_position = Vector2(94, 120)
 	await physics_frame
+	await process_frame
+	await process_frame
+	_check("the handle lights within reach", handle.color.r > 0.8)
 	await _press_interact()
 	_check("E sends seth to the hatch", hatch.working)
 	var seth_start := seth.global_position

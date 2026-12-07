@@ -287,15 +287,16 @@ Planned in [`../docs/S4.md`](../docs/S4.md): six steps, each independently runna
 cd sandbox/s4-two-maps
 
 godot --path .                                                  # play it
-godot --headless --path . --script res://tests/walk.gd           # 54 checks, no window
+godot --headless --path . --script res://tests/walk.gd           # 56 checks, no window
 godot --path . --script res://tests/capture.gd --quit-after 1200 # 1:1 screenshots into screenshots/
 
 uv run sandbox/s4-two-maps/tools/render.py                      # the lines, from lines.json
 uv run sandbox/s4-two-maps/tools/draw_person.py                 # the 16 x 24 person, from a text grid
 ```
 
-**Controls:** WASD or arrows to walk, **E** at the hatch to send Seth, **F** to hand control between Amanda and Seth
-when they are within 28 px. No jump (D96).
+**Controls:** WASD or arrows to walk, **E** beside the hatch to send Seth, **F** to hand control between Amanda and
+Seth when they are within 28 px. No jump (D96). The hatch's handle turns amber when the order is actually available, so
+reach is visible instead of guessed.
 
 **Step 1 — the viewport and a walking Amanda.** The yard is one 320×180 screen: a walled dusk space, a cargo hatch, a
 doorway, three crates and a few ground marks, all flat rectangles. The window opens at 1280×720, exactly 4×, with
@@ -370,8 +371,7 @@ treated one is missing.
 reviewable in a diff and the PNG is reproducible. This is not Ochre's work: it is the cheap test of D97 that D117
 reframed, and whether a six-pixel face is a person is her verdict, not a measurement.
 
-**To see the conversation:** press **E** beside the hatch, let the three seconds run, then walk north through the
-doorway. The talk starts on entering the shed while the hatch is working or open; going in earlier is silent on purpose.
+**To see the conversation:** stand by the hatch until its handle goes amber, press **E**, let the three seconds run, then walk north through the doorway. The talk starts on entering the shed while the hatch is working or open; going in earlier is silent on purpose.
 
 **Her verdicts, pending.** S4's four milestones are hers and none has been given yet:
 
@@ -430,6 +430,10 @@ doorway. The talk starts on entering the shed while the hatch is working or open
     engine — the old trap, paid again on the first sprite.
 21. **A shadow grounds a sprite more than detail does.** One dark rectangle under the feet does more for "standing
     there" than any extra pixel in the face.
+22. **A reach measured from an object's centre is a reach for standing on it.** The hatch is 32×20, so its 26 px
+    circle only covered the middle of its own lid: standing beside it, where anyone would stand, was out of range and E
+    did nothing. It measures to the rim now, with a 24 px margin, and the handle lights warm when the order is live — a
+    silent refusal is indistinguishable from a broken key.
 
 ## Engine and toolchain, as installed on 2026-12-03
 
