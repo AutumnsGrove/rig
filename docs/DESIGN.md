@@ -456,6 +456,39 @@ week instead of a year.
 | D88 | **The game is 2D.** Her call, after the texture session: "i think 3d is going to be a massive time sink for a game that COULD BE TOLD in a 2d world in a much simp[ler] way", and on the asking: "2d for sure but im still not sure about which one i'd prefer. 2d top down? or 2d side on? in my mind while i was writing that last message, it was 2d from the side. but top down could also work and might be more expansive". **Supersedes D78** — there is no 3D geometry to texture now, so the whole material pipeline from S3 becomes a question of what a 2D asset needs. The camera, the orbit (D75), the two scales and the S2 map are all in question. Which view is not decided | 2026-12-07 |
 | D89 | **Travel is a door, not a flight.** Rather than animating ascent, descent, the time between and a space flight model, worlds are reached by stepping through a door into another map, in hubs, with more doors behind them — jaunt pads, after *The Stars My Destination*. Her words: "maybe we bring jaunting into it, and its a rig upgrade! that would be crazy". See [`inspiration/the-stars-my-destination.md`](inspiration/the-stars-my-destination.md) | 2026-12-07 |
 | D90 | **Asset making becomes its own project.** Modelled on stillwet: an AI given tools, a long sitting and the web, painting with them rather than prompting once. "this will be its own dedicated project in projects", and "the model gets search tools so it can explore the web". Not part of this repo | 2026-12-07 |
+| D91 | **Top-down 2D, straight on.** Not side-on, not 2.5D, not an angled or isometric view. Her words: "i actually still think we should go straight on top down 2d, not 2.5d angled. i think 2d straight up makes this a much more feasable and easy to do project. i dont want scope creep to kill off this idea for me." **Settles the view D88 left open** and rejects the tilted orthographic camera an agent proposed. The reason is scope, not aesthetics | 2026-12-07 |
+| D92 | **The art reference is Grim Fandango, and the look is a split:** painted places, simple actors, both pushed through one resolution and one palette. Her idea, arrived at before the research: "i think a split between painted and pixel art would be great. research grim fandango remastered. look at its art style... its detailed ENOUGH but it is still simple due to technical constraints at the time." **Supersedes D76** — the look is pre-rendered-era, not pixel art | 2026-12-07 |
+| D93 | **One big painted image per map, sliced into pieces in code — no tiles.** Her correction of the sandbox's tiling: "it doesnt have to be limited to 64x64 tiles. it could do the whole map, and then we split that map up into tiles incode." Removes the whole class of seams and cracks that killed the S3 texture work, because a map does not repeat | 2026-12-07 |
+| D94 | **Maps are large; pieces are low resolution.** Her split of the two: "for maps it can be huge because its one big map that we walk around in, well, one of many big maps but you get the point. its a big ass map. but for indivudoal pioeces and the like, its a lower res. that should make the drawing process easier and keep the actual art rendering time relatively low." Detail lives in the place, not in the actors | 2026-12-07 |
+| D95 | **Amanda authors the map skeletons.** Rough layouts on an iPad with a pencil — boxes, paths, words naming what each thing is — then an agent turns the sketch into a blockout and a collision mask, and the paint goes over that. Her words: "i cant draw super complex details but ive got a drawing app on my ipad and thge apple pencil, i could absolutely draw up a rough outline of things and put words in boxes." The pipeline's first step is hers | 2026-12-07 |
+| D96 | **There is no jump.** Elevation is navigation, not challenge: stairs, ramps and cliffs painted into the world, in the Stardew manner. Her words: "we dont even need a jump, we could do other things. it might be better to take it liek stardews maps where there are somewhat levels but they arent reached the same way of like 'jump up this' you just take stairs or ramps within the world and they look better." Collision stays flat — no Z axis | 2026-12-07 |
+| D97 | **The duo gets the cheap treatment; the cast does not.** Amanda and Seth are a person in industrial hardware and a machine, both of which read as correct at low detail and neither of which needs a rendered face. Other people do: "we do plan to have npcs which will have regular human faces or whatever races we have here. so yes, we will have to encounter that, just not for our dynamic duo. the other people can still get the grim fandango treatment." Faces are a known, unsolved cost | 2026-12-07 |
+
+## What the 2D turn retires
+
+Bookkeeping for D88 and D91–D97, so nothing is quietly still being designed for a game we are no longer making.
+
+**Dead as written:**
+
+- **D1, D64, D68, D75** — four decisions about cameras, third person, orbits and a rig camera 10 m back. There is one
+  camera now, fixed, looking down, following the player. Mouse-look does not exist.
+- **D78** — already superseded by D88; pixel-art textures on 3D boxes is gone.
+- **D76** — superseded by D92. The look is pre-rendered-era, not pixel art.
+- **The two-scale terrain (D8's "world built at two scales")** — survives as a *navigation* idea, not a camera one. A
+  tunnel is too low, a doorway too narrow, a stair too weak. Its power is now that you can see the machine you left
+  behind.
+- **Panning and framing as a way to read scale** — the view no longer does that work. Silhouette, footprint and
+  speed do it.
+
+**Strengthened by it:**
+
+- **D26 / D33 / D10** — the suit as an independent NPC becomes *visible* in a way first-person 3D could never show.
+  Parking it and walking away, seeing it across a map, coming back to an empty place it should be standing in: these
+  are top-down's best cards, and they are exactly what the voice's design already asked for.
+- **D62** — still the thesis test, now cheaper to satisfy: read the body from above, at speed, in one glance.
+- **D71 / D74** — the haul and the cart are native to this view.
+- **D69** — a static dusk palette is one grading pass, applied to maps and actors alike.
+- **D89** — jaunting becomes the map graph, which is what a top-down game is anyway.
 
 ## Open questions
 

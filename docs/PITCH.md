@@ -42,10 +42,14 @@ real.
 
 | | **On foot** | **In the suit** |
 |---|---|---|
-| Camera | first person | third person |
-| The point | agility, reach, being spoken to, quiet, chosen risk, touching things | power, weight, the ability to make a difference to something large |
-| Can go where | gaps, interiors, roofs, small rooms, people | open ground, structures, things that need moving |
-| Cannot | move anything heavy, survive much | fit through a door, be quiet, be treated as a person |
+| The look | top-down, both | top-down, both |
+| The point | agility, reach, being spoken to, quiet, chosen risk, touching things | power, weight, throughput, the ability to move something large |
+| Can go where | gaps, interiors, stairs, roofs, small rooms, people, towns | open ground, rough terrain, structures, things that need moving |
+| Cannot | move anything heavy, survive much | fit through a door or up a stair, be quiet, be treated as a person |
+
+One fixed top-down view, no mouse-look and no camera that marks the switch (D91, D96). Reading which body you are is
+silhouette, footprint and speed — and the fact that the machine you left behind is standing where you left it, or is
+not.
 
 Both are meant to be worth doing. That is the whole design obligation: if being outside is only something you do
 until the suit is available, the game has failed.
@@ -125,5 +129,6 @@ question: **does the transition have a rhythm you can feel?** A toggle that mere
 - Whether the contractor stays an institution or becomes a person with a name.
 - How the five spines interlock — the loop that connects gathering to story to combat to home.
 - Multiplayer: deferred, not closed.
-- Art, tone, register, design language. No decisions, and none wanted yet.
+- The exact look is now **set in direction, not in detail** (D92): pre-rendered-era, painted places and simple
+  actors, one resolution and one palette. The resolution, the palette itself and every actual asset are still open.
 - The name. **`Rig` is a working title**, chosen 2026-12-03 and explicitly held loosely. Nothing reads it.
