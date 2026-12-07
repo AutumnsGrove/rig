@@ -22,8 +22,8 @@ The second section is the point of the whole folder. A note with no line in it i
 |---|---|---|---|---|
 | Titanfall 2 | game | 2016 · PC, PS4, Xbox One | [titanfall-2.md](titanfall-2.md) | research done, her notes recorded |
 | Wayfarers | books | 2014–2021 · four novels | [wayfarers.md](wayfarers.md) | research done, her notes recorded |
-| Guild Wars 2 | game | 2012 · PC | [guild-wars-2.md](guild-wars-2.md) | research done, her notes pending |
-| Portal 2 | game | 2011 · PC, PS3, Xbox 360 | [portal-2.md](portal-2.md) | research done, her notes pending |
+| Guild Wars 2 | game | 2012 · PC | [guild-wars-2.md](guild-wars-2.md) | research done, her notes recorded |
+| Portal 2 | game | 2011 · PC, PS3, Xbox 360 | [portal-2.md](portal-2.md) | research done, her notes recorded |
 | Minecraft | game | 2011 · everywhere | [minecraft.md](minecraft.md) | research done, her notes recorded |
 | Subnautica | game | 2018 · PC, consoles | [subnautica.md](subnautica.md) | research done, her notes recorded |
 | Astroneer | game | 2019 · PC, consoles | [astroneer.md](astroneer.md) | research done, her notes recorded |
@@ -32,3 +32,4 @@ The second section is the point of the whole folder. A note with no line in it i
 | stillwet / claude-paint | web project, open source | 2026 · stillwet.art | [stillwet.md](stillwet.md) | research done, her notes pending |
 | The Stars My Destination | book | 1956 | [the-stars-my-destination.md](the-stars-my-destination.md) | research done, her notes pending |
 | Grim Fandango | game | 1998 · Windows | [grim-fandango.md](grim-fandango.md) | research done, her notes pending |
+| Stardew Valley | game | 2016 · PC, consoles | [stardew-valley.md](stardew-valley.md) | research done, her notes recorded |
