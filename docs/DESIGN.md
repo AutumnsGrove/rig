@@ -332,17 +332,25 @@ needs those, they have to be bought back deliberately and D45 has to be reopened
 Raw list, in the order raised. Not yet researched — the notes in [`../inspiration/`](../inspiration/) are what turn
 these into usable lessons.
 
-| Game | What it is being pulled for | Researched |
+| Work | What it is being pulled for | Researched |
 |---|---|---|
 | Minecraft | Resource collection, an open world that is a raw material rather than a set | **yes** |
 | EVE Online | Scale, space, extraction, travel between worlds — all far out. **Clarified** | **yes** |
 | Ready Player One | Multiple worlds with isolated stories and ways between them. Structural, far out | **yes** |
-| Guild Wars 2 | A world that is alive without you; ambient reward and achievement; puzzles in the world | no |
-| Titanfall 2 | The pilot/titan feeling: more than you are, still nimble | yes |
-| Subnautica | Powered suits as a mechanical fantasy; exploration gated by preparation | no |
-| Astroneer | Space, planets, gathering, a soft and physical relationship with terrain | no |
-| Portal 2 | Story through puzzles; puzzle design as narrative | no |
-| Stardew Valley | Not a design reference — a **production** reference. See below | no |
+| Guild Wars 2 | A world that is alive without you; ambient reward and achievement; puzzles in the world | **yes** |
+| Titanfall 2 | The pilot/titan feeling: more than you are, still nimble | **yes** |
+| Subnautica | Powered suits as a mechanical fantasy; exploration gated by preparation | **yes** |
+| Astroneer | Space, planets, gathering, a soft and physical relationship with terrain | **yes** |
+| Portal 2 | Story through puzzles; puzzle design as narrative | **yes** |
+| Stardew Valley | **The view, the map unit, and the low-resolution production answer** (D91, D96, D102) | **yes** |
+| Celeste | Craft in a single room: forgiveness, screen-sized units, permissive levels | **yes** |
+| Grim Fandango | **The look** — painted places, simple actors, detailed enough (D92) | **yes** |
+| The Stars My Destination | Jaunting: a door is a walk, a jaunt is Seth's (D98, D99) | **yes** |
+| Wayfarers | Tone, and people living in a ship rather than crewing it | **yes** |
+| stillwet / claude-paint | **The shape of the art room** (D103, D104) | **yes** |
+
+Every one of these has a note in [`../inspiration/`](../inspiration/), with the research and her judgement kept in
+separate sections. The index is [`inspiration/README.md`](../inspiration/README.md).
 
 ## The order of work
 
@@ -463,6 +471,13 @@ week instead of a year.
 | D95 | **Amanda authors the map skeletons.** Rough layouts on an iPad with a pencil — boxes, paths, words naming what each thing is — then an agent turns the sketch into a blockout and a collision mask, and the paint goes over that. Her words: "i cant draw super complex details but ive got a drawing app on my ipad and thge apple pencil, i could absolutely draw up a rough outline of things and put words in boxes." The pipeline's first step is hers | 2026-12-07 |
 | D96 | **There is no jump.** Elevation is navigation, not challenge: stairs, ramps and cliffs painted into the world, in the Stardew manner. Her words: "we dont even need a jump, we could do other things. it might be better to take it liek stardews maps where there are somewhat levels but they arent reached the same way of like 'jump up this' you just take stairs or ramps within the world and they look better." Collision stays flat — no Z axis | 2026-12-07 |
 | D97 | **The duo gets the cheap treatment; the cast does not.** Amanda and Seth are a person in industrial hardware and a machine, both of which read as correct at low detail and neither of which needs a rendered face. Other people do: "we do plan to have npcs which will have regular human faces or whatever races we have here. so yes, we will have to encounter that, just not for our dynamic duo. the other people can still get the grim fandango treatment." Faces are a known, unsolved cost | 2026-12-07 |
+| D98 | **A door is a walk; a jaunt is Seth's.** Anyone can use a door, and map-to-map travel inside a world is walking. Jaunting is a separate, much later rig upgrade that takes you from a pad on one world to another planet: "so anyone can use a DOOR. just not anyone can use a jaunt. thats seths territory." Its trajectory is a pad at a place, late, and eventually from anywhere — her reference is Stardew's warp totems and the wizard's return wand. **Refines D89** | 2026-12-07 |
+| D99 | **Jaunt-proof places exist.** Asked directly whether the book's jaunte-proof rooms had a place here, she said yes. Free gating, and the only thing in the design so far that works by *removing* the fast route | 2026-12-07 |
+| D100 | **Amanda is not Foyle.** Growth and change, yes; degeneration, revenge and self-reinvention as another person, no. Her words: "i dont want amanda to be like foyle at all lol. hes a mess of a man. i dont want that man in my book." | 2026-12-07 |
+| D101 | **Noir is an influence, not an identity.** From Grim Fandango she takes the look and welcomes the register, but will not adopt it as the game's stated position: "its as nice INSPIRATION. buyt not something we confidently run headstrong into and say 'this is us'" | 2026-12-07 |
+| D102 | **Stardew is a design reference, not only a production one.** The earlier note in `DESIGN.md` that it was "not a design reference" is retired. What we take is mechanical: the view, maps reached by stairs and ramps, the low tile resolution, and a town of people worth knowing. What we do not take is the farm you always return to — "the goal is to leave", and a base built in order to leave is a different object from a home | 2026-12-07 |
+| D103 | **The art room makes assets, not art.** Its measure of success is that a needed asset exists and is tight, not that the output is impressive. It keeps **every iteration, forkable**, so a piece can be continued rather than restarted; it has **undo, with nuance**; she can **steer it by prompt**, loosely enough that she is not in the critical path; and it is expected to **run unattended for a long time**. Input is mandatory and comes first: her framework drawing, a list of what is needed, and a few lines describing the world. [stillwet](../inspiration/stillwet.md) is the shape, not the spec | 2026-12-07 |
+| D104 | **The art room is a service on the homelab, written in Rust.** Dev on the laptop, then ship it to the potato to run in quiet so it does not need her laptop open. It needs very little compute, so this is a scheduling choice rather than a hardware one. Precedents already on that box: `her-go` (a service calling OpenRouter from systemd) and Pixelsort (Compose, one binary, integer-scaled images). The model is **deepseek v4.1 flash via an opencode go subscription (~$10/month)**, with Claude tried first as a quality baseline; a stillwet sitting at $10–60 is out of budget by her reckoning | 2026-12-07 |
 
 ## What the 2D turn retires
 
