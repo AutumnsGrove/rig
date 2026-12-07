@@ -99,7 +99,34 @@ and it now appears on best-adventure lists, sometimes at the very top, while bei
 
 ## What Autumn takes from it
 
-Hers. Written after reading this and discussing it. Unattributed means unverified.
+Hers, quoted and organised from the conversation. The direction came first and the research was commissioned to check
+it, so this section is partly a verdict on that research.
+
+**The split, and the specific reason for it.** She named this before the note existed:
+
+> i think a split between painted and pixel art would be great. research grim fandango remastered. look at its art
+> style. that is something i would love to gun for. its detailed ENOUGH but it is still simple due to technical
+> constraints at the time. that like... ps1 era graphics.
+
+"Detailed enough" is the whole brief. Not maximal, not minimal — a level of detail that reads as rich without being
+costly, because the cost was never a choice in the original.
+
+**The research confirmed the direction rather than redirecting it.**
+
+> grim fandango. YES. the research direction does confirm a lot of what i wanted.
+
+**Noir is an influence, not an identity.** This is the one place she pulls back:
+
+> i like the noir feel as well, but i dont think we lean on that one as much. its as nice INSPIRATION. buyt not
+> something we confidently run headstrong into and say "this is us".
+
+So the look transfers. The *register* — contractor, claim, a past that will not account for itself — is available and
+welcome, but it is not to be adopted as the game's stated position.
+
+**The cheap treatment is for the duo only, and faces are a known problem.**
+
+> we do plan to have npcs which will have regular human faces or whatever races we have here. so yes, we will have to
+> encounter that, just not for our dynamic duo. the other people can still get the grim fandango treatment.
 
 ## Where it points
 
