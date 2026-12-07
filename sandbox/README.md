@@ -281,18 +281,18 @@ public repo is the wrong home for 60 MB of weights. Absolute paths are in `voice
 
 ## S4 — the two-map sandbox, in progress
 
-Planned in [`../docs/S4.md`](../docs/S4.md): six steps, each independently runnable. **Steps 1–3 are built.**
+Planned in [`../docs/S4.md`](../docs/S4.md): six steps, each independently runnable. **Steps 1–4 are built.**
 
 ```bash
 cd sandbox/s4-two-maps
 
 godot --path .                                                  # play it
-godot --headless --path . --script res://tests/walk.gd           # 29 checks, no window
+godot --headless --path . --script res://tests/walk.gd           # 38 checks, no window
 godot --path . --script res://tests/capture.gd --quit-after 900  # 1:1 screenshots into screenshots/
 ```
 
-**Controls:** WASD or arrows to walk, **F** to hand control between Amanda and Seth when they are within 28 px. No jump
-(D96).
+**Controls:** WASD or arrows to walk, **E** at the hatch to send Seth, **F** to hand control between Amanda and Seth
+when they are within 28 px. No jump (D96).
 
 **Step 1 — the viewport and a walking Amanda.** The yard is one 320×180 screen: a walled dusk space, a cargo hatch, a
 doorway, three crates and a few ground marks, all flat rectangles. The window opens at 1280×720, exactly 4×, with
@@ -337,6 +337,14 @@ the player is in. Only one is ever in frame, but both are alive, which is what w
 Amanda is indoors (step 4). Bodies live above the maps and `main.gd` decides which one reads input; only that body can
 carry the view through a door.
 
+**Step 4 — sending Seth.** Amanda stands beside the hatch and presses E: Seth is not driven there, he is *sent*. He
+walks over on his own, the job takes three seconds, and the hatch's recess turns from a dark hole into a warm panel while
+the glow lifts around it. From inside the shed the same event arrives as a thin amber strip widening under the door — no
+HUD, no dialogue, no audio yet. He is 360 px away and completely out of frame.
+
+The dispatch is one verb and one walker state: `send_to(point)` plus a `working` flag. There is no pathfinding; he walks
+a straight line and slides if a crate is in the way, which is honest for one open yard.
+
 **What it taught, in the order it bit:**
 
 1. **A map you leave has to keep existing before it can keep doing anything.** Step 2's swap freed the old map; with
@@ -362,6 +370,15 @@ carry the view through a door.
    headless; do not assert on the window size.
 10. **`root.get_texture().get_image()` from a windowed `SceneTree` script gives the exact 320×180 frame.** That is the
     only honest way to judge pixels, and it needs no daemon session, so no gda harness files land in the project.
+11. **A dispatch is a body that walks itself.** `send_to(point)` plus `working` covers the whole mechanic. Pathfinding
+    is the thing that would make it a system rather than a line, and one open yard does not need one yet.
+12. **Without audio or a HUD, light is the sentence.** The hatch's lit recess and the shed's widening strip under the
+    door are one event seen from two rooms, wired together in `main.gd` so neither scene has heard of the other.
+13. **The first warm colour belongs to the first thing that lights.** The palette had nothing amber in it, which is why
+    a lit hatch reads at all; but alpha over a dark ground is a trap — the first glow at 0.28 turned mustard and looked
+    like a brown slab. 0.16 and a paler amber read as light.
+14. **Work takes time she can miss.** Three seconds means a player who gives the order and walks in sees the end of the
+    fill rather than a room that was already finished. The strip is evidence of him, not a progress bar.
 
 ## Engine and toolchain, as installed on 2026-12-03
 
