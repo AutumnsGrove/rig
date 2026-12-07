@@ -61,7 +61,39 @@ touchstone for widescreen baroque and for everything that later called itself cy
 
 ## What Autumn takes from it
 
-Hers. Written after reading this and discussing it. Unattributed means unverified.
+Hers, quoted and organised from the conversation.
+
+**Walking and jaunting are two different things, and only one of them is a power.** This is the correction that
+settles D89:
+
+> but for map transitions? its not a jaunt. its a walk.
+>
+> so anyone can use a DOOR. just not anyone can use a jaunt. thats seths territory.
+
+So a door is infrastructure — ordinary, unowned, walked through by anybody. A **jaunt** is the thing the book is
+actually about, and it is Seth's:
+
+> i more was thinking jaunting could be used for us to go from one world to another. one world, which has a dozen or so
+> maps, then you go to a jaunt pad and jaunt your way to another planet. using the rig. thats a different upgrade.
+
+**It is the end of the upgrade path, and Stardew already taught her the shape of it.**
+
+> i think jaunting from ANYWHERE is a end path rig upgrade. takes a long time to get there, but even stardew has that
+> with teh warp totems. and the wand thing you can get from the wizard that lets you TP back home. same principle.
+
+So the trajectory is: a pad, at a place, late; and eventually the pads stop mattering.
+
+**Jaunte-proof places exist.** Asked directly, she said yes — which is the book's best structural idea and it costs us
+nothing:
+
+> and yes, i think there should be places that are jaunt proof.
+
+**Not Foyle.** The book's protagonist is emphatically not the model for ours:
+
+> and no, i dont want amanda to be like foyle at all lol. hes a mess of a man. i dont want that man in my book. i want
+> amanda to change and grow, yes, and be her own unique character, yes, but nothing like foyle.
+
+Growth is wanted. Revenge, degradation and self-reinvention as a different person are not.
 
 ## Where it points
 
