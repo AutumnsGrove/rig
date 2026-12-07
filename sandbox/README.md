@@ -281,16 +281,17 @@ public repo is the wrong home for 60 MB of weights. Absolute paths are in `voice
 
 ## S4 — the two-map sandbox, in progress
 
-Planned in [`../docs/S4.md`](../docs/S4.md): six steps, each independently runnable. **Steps 1–5 are built.**
+Planned in [`../docs/S4.md`](../docs/S4.md): six steps, each independently runnable. **All six are built.**
 
 ```bash
 cd sandbox/s4-two-maps
 
 godot --path .                                                  # play it
-godot --headless --path . --script res://tests/walk.gd           # 52 checks, no window
+godot --headless --path . --script res://tests/walk.gd           # 54 checks, no window
 godot --path . --script res://tests/capture.gd --quit-after 1200 # 1:1 screenshots into screenshots/
 
-uv run sandbox/s4-two-maps/tools/render.py                      # the lines, from tools/render.py
+uv run sandbox/s4-two-maps/tools/render.py                      # the lines, from lines.json
+uv run sandbox/s4-two-maps/tools/draw_person.py                 # the 16 x 24 person, from a text grid
 ```
 
 **Controls:** WASD or arrows to walk, **E** at the hatch to send Seth, **F** to hand control between Amanda and Seth
@@ -361,6 +362,11 @@ rather than copying them, so the pipeline stays in one place. The game loads the
 `AudioStreamWAV.load_from_file`, which skips Godot's import cache entirely, and falls back to the dry take if the
 treated one is missing.
 
+**Step 6 — one person with a face.** A 16×24 person stands in the shed. It is drawn as a grid of characters in
+`tools/draw_person.py` — one letter per colour, palette as a table — and generated to `art/shed-person.png`, so the art is
+reviewable in a diff and the PNG is reproducible. This is not Ochre's work: it is the cheap test of D97 that D116
+reframed, and whether a six-pixel face is a person is her verdict, not a measurement.
+
 **What it taught, in the order it bit:**
 
 1. **A map you leave has to keep existing before it can keep doing anything.** Step 2's swap freed the old map; with
@@ -403,6 +409,14 @@ treated one is missing.
     in `audio/` touches the import cache or the repo, and a missing treated take degrades to the dry one.
 18. **An interruption is a beat, not a system.** The cut lives in `shed_talk.gd` as a timing; the dialogue node only
     offers "start this over the top and stop the other one". A queue in the dialogue node could not have expressed D83.
+19. **Draw the sprite against the floor it stands on.** The first person had near-black hair and boots that read on the
+    yard's ground and vanished on the shed's darker floor, cropping the head and feet off the silhouette. Plum hair and
+    lighter boots fixed it; a 1 px outline is the other answer, and the one to try when the art is real.
+20. **A text grid is reviewable art.** Sixteen columns by twenty-four rows of characters, plus a palette table, means a
+    pixels change shows up as a readable diff. `godot --headless --import` still has to run before the PNG arrives in the
+    engine — the old trap, paid again on the first sprite.
+21. **A shadow grounds a sprite more than detail does.** One dark rectangle under the feet does more for "standing
+    there" than any extra pixel in the face.
 
 ## Engine and toolchain, as installed on 2026-12-03
 
