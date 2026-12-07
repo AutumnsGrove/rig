@@ -1,19 +1,26 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
-[ext_resource type="PackedScene" path="res://scenes/amanda.tscn" id="2_amanda"]
+[ext_resource type="PackedScene" path="res://scenes/yard.tscn" id="2_yard"]
+[ext_resource type="PackedScene" path="res://scenes/shed.tscn" id="3_shed"]
+[ext_resource type="PackedScene" path="res://scenes/amanda.tscn" id="4_amanda"]
+[ext_resource type="PackedScene" path="res://scenes/seth.tscn" id="5_seth"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
 
-[node name="MapHolder" type="Node2D" parent="."]
+[node name="Maps" type="Node2D" parent="."]
 
-[node name="Amanda" parent="." instance=ExtResource("2_amanda")]
+[node name="Yard" parent="Maps" instance=ExtResource("2_yard")]
+
+[node name="Shed" parent="Maps" instance=ExtResource("3_shed")]
+position = Vector2(360, 0)
+
+[node name="Amanda" parent="." instance=ExtResource("4_amanda")]
 position = Vector2(160, 150)
+
+[node name="Seth" parent="." instance=ExtResource("5_seth")]
+position = Vector2(120, 110)
 
 [node name="Camera" type="Camera2D" parent="."]
 position = Vector2(160, 90)
-limit_left = 0
-limit_top = 0
-limit_right = 320
-limit_bottom = 180

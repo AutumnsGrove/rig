@@ -1,56 +1,86 @@
 extends Node2D
 
-## Owns which map is loaded and swaps it under whoever walks through a door.
+## Owns the maps and who is driven.
 ##
-## Both maps are preloaded, so a swap is an instantiate and a free: no load, no
-## fade, no frames spent. The camera and the body live above the map and never
-## move out of the scene, which is what makes the swap a step rather than a cut.
+## Both maps stay resident, side by side and out of each other's way, and the
+## camera sits over whichever one the player is in. That is what lets Seth keep
+## standing — or keep working — in the yard while Amanda is in the shed: the
+## yard does not stop existing when it leaves the frame.
 
-const YARD := "res://scenes/yard.tscn"
-const SHED := "res://scenes/shed.tscn"
-const MAPS := {
-	YARD: preload("res://scenes/yard.tscn"),
-	SHED: preload("res://scenes/shed.tscn"),
-}
-
+const CAMERA_CENTRE := Vector2(160, 90)
 const START := Vector2(160, 150)
 
-@onready var map_holder: Node2D = $MapHolder
-@onready var amanda: CharacterBody2D = $Amanda
+## How close the two bodies have to be for F to hand over control.
+@export var reach := 28.0
 
+@onready var maps: Node2D = $Maps
+@onready var amanda: CharacterBody2D = $Amanda
+@onready var seth: CharacterBody2D = $Seth
+@onready var camera: Camera2D = $Camera
+
+var current_map: Node2D
+var driver: CharacterBody2D
 var _swapping := false
 
 
 func _ready() -> void:
-	_enter_map(YARD, START)
+	current_map = map_named("res://scenes/yard.tscn")
+	for map in maps.get_children():
+		var door := map.get_node_or_null("Door") as Area2D
+		if door != null:
+			door.walked_through.connect(_on_door_walked_through)
+
+	driver = amanda
+	amanda.driven = true
+	seth.driven = false
+	amanda.global_position = current_map.global_position + START
+	_follow_map()
 
 
-func _on_door_walked_through(target_map: String, arrival: Vector2) -> void:
-	if _swapping:
+func map_named(path: String) -> Node2D:
+	for map in maps.get_children():
+		if map.scene_file_path == path:
+			return map
+	return null
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("switch"):
+		try_switch()
+
+
+## Hand control to the other body, if she is close enough to it. Returns
+## whether the handover happened.
+func try_switch() -> bool:
+	var other := seth if driver == amanda else amanda
+	if driver.global_position.distance_to(other.global_position) > reach:
+		return false
+	driver.driven = false
+	driver = other
+	driver.driven = true
+	return true
+
+
+func _on_door_walked_through(body: Node2D, target_map: String, arrival: Vector2) -> void:
+	# Only the body the player is holding can carry the view through a door.
+	if _swapping or body != driver:
+		return
+	var map := map_named(target_map)
+	if map == null:
+		push_error("S4: no map at %s" % target_map)
 		return
 	_swapping = true
-	# Out of the physics callback before anything is freed.
-	call_deferred("_enter_map", target_map, arrival)
+	# Out of the physics callback before anything moves.
+	call_deferred("_enter_map", map, arrival)
 
 
-func _enter_map(path: String, at: Vector2) -> void:
-	var scene: PackedScene = MAPS.get(path)
-	if scene == null:
-		push_error("S4: no map at %s" % path)
-		_swapping = false
-		return
-
-	var old := map_holder.get_child(0) if map_holder.get_child_count() > 0 else null
-	var map: Node2D = scene.instantiate()
-	map_holder.add_child(map)
-
-	var door := map.get_node_or_null("Door") as Area2D
-	if door != null:
-		door.walked_through.connect(_on_door_walked_through)
-
-	if old != null:
-		old.free()
-
-	amanda.global_position = at
-	amanda.velocity = Vector2.ZERO
+func _enter_map(map: Node2D, arrival: Vector2) -> void:
+	current_map = map
+	driver.global_position = map.global_position + arrival
+	driver.velocity = Vector2.ZERO
+	_follow_map()
 	_swapping = false
+
+
+func _follow_map() -> void:
+	camera.global_position = current_map.global_position + CAMERA_CENTRE

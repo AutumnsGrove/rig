@@ -1,8 +1,8 @@
 extends SceneTree
 
-## Boots the yard windowed, walks Amanda to the hatch and through the door, and
-## saves the viewport at its real 320 x 180 at each stop, so the greybox can be
-## judged at game scale.
+## Boots the world windowed and saves the viewport at its real 320 x 180 at
+## three moments: both bodies in the yard, Seth driven at the hatch, and the
+## shed with Seth left behind in the yard.
 ##
 ## Run: godot --path . --script res://tests/capture.gd --quit-after 900
 ## Output: screenshots/ (gitignored)
@@ -22,27 +22,34 @@ func _run() -> void:
 	root.add_child(_main)
 	for i in 8:
 		await process_frame
-	await _shot("yard-start")
+	await _shot("yard-both")
 
-	# Stand at the hatch, so two sizes are in one frame.
-	await _walk(["move_left"], 50)
-	await _walk(["move_up"], 22)
-	await _shot("yard-hatch")
+	# Hand control to Seth and stand him at the hatch.
+	await _teleport("Amanda", 124, 114)
+	await _press_switch()
+	await _walk(["move_left"], 25)
+	await _shot("seth-hatch")
 
-	# Step through the shed door.
-	await _teleport(240, 40)
+	# Hand it back, then walk Amanda through the shed door.
+	await _press_switch()
+	await _teleport("Amanda", 240, 40)
 	await _walk(["move_up"], 45)
 	await _shot("shed")
-
-	# And back out the way she came.
-	await _walk(["move_down"], 40)
-	await _shot("yard-back")
 
 	quit(0)
 
 
-func _teleport(x: float, y: float) -> void:
-	_main.get_node("Amanda").global_position = Vector2(x, y)
+func _teleport(who: String, x: float, y: float) -> void:
+	_main.get_node(who).global_position = Vector2(x, y)
+	for i in 3:
+		await process_frame
+
+
+func _press_switch() -> void:
+	var event := InputEventAction.new()
+	event.action = "switch"
+	event.pressed = true
+	Input.parse_input_event(event)
 	for i in 3:
 		await process_frame
 

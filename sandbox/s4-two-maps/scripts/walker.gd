@@ -10,9 +10,12 @@ extends CharacterBody2D
 ## Pixels per second. Deliberately a scene number, not a constant.
 @export var speed: float = 72.0
 
-## The rectangle that sits toward the direction of travel, so facing reads
-## from above without animation. Optional.
+## The node that sits toward the direction of travel, so facing reads from
+## above without animation. Optional.
 @export var head: NodePath
+
+## Only the body the player is holding reads input. Set by main.gd.
+var driven := true
 
 var facing := Vector2.DOWN
 
@@ -24,6 +27,10 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if not driven:
+		velocity = Vector2.ZERO
+		return
+
 	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = input * speed
 	move_and_slide()
