@@ -364,7 +364,7 @@ treated one is missing.
 
 **Step 6 — one person with a face.** A 16×24 person stands in the shed. It is drawn as a grid of characters in
 `tools/draw_person.py` — one letter per colour, palette as a table — and generated to `art/shed-person.png`, so the art is
-reviewable in a diff and the PNG is reproducible. This is not Ochre's work: it is the cheap test of D97 that D116
+reviewable in a diff and the PNG is reproducible. This is not Ochre's work: it is the cheap test of D97 that D117
 reframed, and whether a six-pixel face is a person is her verdict, not a measurement.
 
 **To see the conversation:** press **E** beside the hatch, let the three seconds run, then walk north through the

@@ -3,7 +3,7 @@
 
     uv run sandbox/s4-two-maps/tools/draw_person.py
 
-S4 asks for one person drawn by hand and judged at game scale (D97, D116).
+S4 asks for one person drawn by hand and judged at game scale (D97, D117).
 Doing it as a grid rather than as brush strokes keeps it reviewable: every
 pixel is a character in the file, the palette is a table, and the PNG beside
 it is generated. Nothing here is Ochre's work — this is the cheap test of
