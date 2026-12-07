@@ -1,6 +1,7 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/door.gd" id="1_door"]
+[ext_resource type="Script" path="res://scripts/telltale.gd" id="2_telltale"]
 
 [sub_resource type="RectangleShape2D" id="shape_wall_top"]
 size = Vector2(320, 8)
@@ -147,6 +148,16 @@ offset_top = -6.0
 offset_right = 16.0
 mouse_filter = 2
 color = Color(0.247, 0.227, 0.361, 1)
+
+[node name="Telltale" type="ColorRect" parent="."]
+visible = false
+offset_left = 232.0
+offset_top = 168.0
+offset_right = 232.0
+offset_bottom = 172.0
+mouse_filter = 2
+color = Color(0.949, 0.784, 0.475, 0.85)
+script = ExtResource("2_telltale")
 
 [node name="Door" type="Area2D" parent="."]
 position = Vector2(240, 176)

@@ -1,8 +1,8 @@
 extends SceneTree
 
 ## A headless walk of S4: the viewport shows exactly one map, both maps stay
-## resident, walls and crates are solid, a doorway is a walk between maps, and
-## the second body is a different size, speed and shape.
+## resident, a doorway is a walk between maps, the second body is a different
+## size and speed, and sending him to the hatch happens without her watching.
 ##
 ## Run: godot --headless --path . --script res://tests/walk.gd
 
@@ -27,6 +27,8 @@ func _run() -> void:
 	var seth: CharacterBody2D = main.get_node("Seth")
 	var camera: Camera2D = main.get_node("Camera")
 	var maps: Node2D = main.get_node("Maps")
+	var hatch: Variant = main.get_node("Maps/Yard/Hatch")
+	var telltale: Variant = main.get_node("Maps/Shed/Telltale")
 
 	_check("both maps are resident", maps.get_child_count() == 2)
 	_check("the yard is the current map", main.current_map.scene_file_path == YARD)
@@ -89,8 +91,44 @@ func _run() -> void:
 	_check("a wall does not swap the map", main.current_map.scene_file_path == YARD)
 	_check("the wall still stops her", amanda.global_position.y > 8.0 and amanda.global_position.y < 13.0)
 
+	# The order needs her beside the hatch.
+	amanda.global_position = Vector2(100, 40)
+	await physics_frame
+	await _press_interact()
+	_check("the order needs her at the hatch", not hatch.working and not hatch.open)
+
+	# From beside it, E sends Seth rather than moving him herself.
+	amanda.global_position = Vector2(64, 132)
+	await physics_frame
+	await _press_interact()
+	_check("E sends seth to the hatch", hatch.working)
+	var seth_start := seth.global_position
+	await _wait(10)
+	_check("seth walks there himself", seth.global_position.x < seth_start.x)
+
+	# The job finishes whether or not she is watching.
+	await _wait(280)
+	_check("seth reaches the hatch and works", seth.working)
+	_check("seth stands beside the hatch", absf(seth.global_position.x - 96.0) < 2.0)
+	_check("the hatch opens on its own", hatch.open and is_equal_approx(hatch.progress, 1.0))
+
+	# From inside the shed he is out of frame, and the light under the door says
+	# what happened.
+	amanda.global_position = Vector2(240, 40)
+	await physics_frame
+	await _walk_until(["move_up"], func() -> bool: return main.current_map.scene_file_path == SHED, 90)
+	var view_left := camera.get_screen_center_position().x - 160.0
+	_check("seth works out of frame", seth.global_position.x < view_left)
+	_check("the shed's telltale is lit", telltale.visible and telltale.size.x > 15.0)
+
+	# Going back out does not undo it.
+	amanda.global_position = Vector2(600, 160)
+	await physics_frame
+	await _walk_until(["move_down"], func() -> bool: return main.current_map.scene_file_path == YARD, 90)
+	_check("the hatch is still open when she returns", hatch.open)
+
 	# F hands control over, but only within reach.
-	amanda.global_position = Vector2(124, 114)
+	amanda.global_position = Vector2(110, 118)
 	await physics_frame
 	await _press_switch()
 	_check("F hands control to seth", seth.driven and not amanda.driven)
@@ -102,7 +140,7 @@ func _run() -> void:
 	await _hold(["move_right"], 20)
 	walked = seth.global_position - start
 	_check("seth walks slower than amanda", walked.x > 10.0 and walked.x < 19.0)
-	_check("amanda stands still while seth walks", amanda.global_position.is_equal_approx(Vector2(124, 114)))
+	_check("amanda stands still while seth walks", amanda.global_position.is_equal_approx(Vector2(110, 118)))
 
 	# Out of reach, the switch refuses.
 	amanda.global_position = Vector2(40, 160)
@@ -127,19 +165,31 @@ func _run() -> void:
 
 
 func _press_switch() -> void:
+	await _press_action("switch")
+
+
+func _press_interact() -> void:
+	await _press_action("interact")
+
+
+func _press_action(action: String) -> void:
 	var event := InputEventAction.new()
-	event.action = "switch"
+	event.action = action
 	event.pressed = true
 	Input.parse_input_event(event)
 	await process_frame
 	await process_frame
 
 
+func _wait(frames: int) -> void:
+	for i in frames:
+		await physics_frame
+
+
 func _hold(actions: Array, frames: int) -> void:
 	for action in actions:
 		Input.action_press(action)
-	for i in frames:
-		await physics_frame
+	await _wait(frames)
 	for action in actions:
 		Input.action_release(action)
 	await physics_frame

@@ -1,6 +1,7 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/door.gd" id="1_door"]
+[ext_resource type="Script" path="res://scripts/hatch.gd" id="2_hatch"]
 
 [sub_resource type="RectangleShape2D" id="shape_wall_top_left"]
 size = Vector2(232, 8)
@@ -67,28 +68,39 @@ mouse_filter = 2
 color = Color(0.153, 0.137, 0.22, 1)
 
 [node name="Hatch" type="Node2D" parent="."]
-position = Vector2(48, 108)
+position = Vector2(64, 118)
 mouse_filter = 2
+script = ExtResource("2_hatch")
+
+[node name="Glow" type="ColorRect" parent="Hatch"]
+offset_left = -24.0
+offset_top = -16.0
+offset_right = 24.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.949, 0.784, 0.475, 0)
 
 [node name="Rim" type="ColorRect" parent="Hatch"]
-offset_right = 32.0
-offset_bottom = 20.0
+offset_left = -16.0
+offset_top = -10.0
+offset_right = 16.0
+offset_bottom = 10.0
 mouse_filter = 2
 color = Color(0.333, 0.314, 0.478, 1)
 
 [node name="Recess" type="ColorRect" parent="Hatch"]
-offset_left = 2.0
-offset_top = 2.0
-offset_right = 30.0
-offset_bottom = 18.0
+offset_left = -14.0
+offset_top = -8.0
+offset_right = 14.0
+offset_bottom = 8.0
 mouse_filter = 2
 color = Color(0.043, 0.039, 0.063, 1)
 
 [node name="Handle" type="ColorRect" parent="Hatch"]
-offset_left = 22.0
-offset_top = 8.0
-offset_right = 28.0
-offset_bottom = 12.0
+offset_left = 6.0
+offset_top = -2.0
+offset_right = 12.0
+offset_bottom = 2.0
 mouse_filter = 2
 color = Color(0.545, 0.518, 0.72, 1)
 

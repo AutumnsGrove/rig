@@ -18,6 +18,11 @@ const START := Vector2(160, 150)
 @onready var seth: CharacterBody2D = $Seth
 @onready var camera: Camera2D = $Camera
 
+# The hatch and the telltale belong to different maps; this script is the only
+# thing that knows both, which is why the wire is here and not in a scene.
+@onready var hatch: Variant = $Maps/Yard/Hatch
+@onready var telltale: Variant = $Maps/Shed/Telltale
+
 var current_map: Node2D
 var driver: CharacterBody2D
 var _swapping := false
@@ -36,6 +41,9 @@ func _ready() -> void:
 	amanda.global_position = current_map.global_position + START
 	_follow_map()
 
+	hatch.attach(seth)
+	hatch.progressed.connect(telltale.show_progress)
+
 
 func map_named(path: String) -> Node2D:
 	for map in maps.get_children():
@@ -47,6 +55,8 @@ func map_named(path: String) -> Node2D:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("switch"):
 		try_switch()
+	elif event.is_action_pressed("interact"):
+		try_dispatch()
 
 
 ## Hand control to the other body, if she is close enough to it. Returns
@@ -59,6 +69,16 @@ func try_switch() -> bool:
 	driver = other
 	driver.driven = true
 	return true
+
+
+## Amanda gives the order from beside the hatch. Seth is not driven to it; he
+## is sent, and works whether or not anyone is watching.
+func try_dispatch() -> bool:
+	if driver != amanda:
+		return false
+	if amanda.global_position.distance_to(hatch.global_position) > hatch.reach:
+		return false
+	return hatch.dispatch()
 
 
 func _on_door_walked_through(body: Node2D, target_map: String, arrival: Vector2) -> void:

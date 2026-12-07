@@ -1,8 +1,8 @@
 extends SceneTree
 
 ## Boots the world windowed and saves the viewport at its real 320 x 180 at
-## three moments: both bodies in the yard, Seth driven at the hatch, and the
-## shed with Seth left behind in the yard.
+## four moments: both bodies in the yard, Seth working the hatch, the light
+## under the shed door with him out of frame, and the hatch open on return.
 ##
 ## Run: godot --path . --script res://tests/capture.gd --quit-after 900
 ## Output: screenshots/ (gitignored)
@@ -24,17 +24,21 @@ func _run() -> void:
 		await process_frame
 	await _shot("yard-both")
 
-	# Hand control to Seth and stand him at the hatch.
-	await _teleport("Amanda", 124, 114)
-	await _press_switch()
-	await _walk(["move_left"], 25)
-	await _shot("seth-hatch")
+	# Send Seth from beside the hatch, and catch the job part-way.
+	await _teleport("Amanda", 64, 132)
+	await _press_action("interact")
+	await _wait(150)
+	await _shot("seth-working")
 
-	# Hand it back, then walk Amanda through the shed door.
-	await _press_switch()
+	# Let it finish, then go inside and look at the door.
+	await _wait(150)
 	await _teleport("Amanda", 240, 40)
 	await _walk(["move_up"], 45)
-	await _shot("shed")
+	await _shot("shed-telltale")
+
+	# And back out to the open hatch.
+	await _walk(["move_down"], 45)
+	await _shot("yard-open")
 
 	quit(0)
 
@@ -45,11 +49,18 @@ func _teleport(who: String, x: float, y: float) -> void:
 		await process_frame
 
 
-func _press_switch() -> void:
+func _press_action(action: String) -> void:
 	var event := InputEventAction.new()
-	event.action = "switch"
+	event.action = action
 	event.pressed = true
 	Input.parse_input_event(event)
+	for i in 3:
+		await process_frame
+
+
+func _wait(frames: int) -> void:
+	for i in frames:
+		await physics_frame
 	for i in 3:
 		await process_frame
 
@@ -57,8 +68,7 @@ func _press_switch() -> void:
 func _walk(actions: Array, frames: int) -> void:
 	for action in actions:
 		Input.action_press(action)
-	for i in frames:
-		await physics_frame
+	await _wait(frames)
 	for action in actions:
 		Input.action_release(action)
 	for i in 4:
