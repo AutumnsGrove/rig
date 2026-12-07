@@ -77,6 +77,15 @@ func _run() -> void:
 	await _hold(["move_up"], 40)
 	_check("the shed's furniture is solid", amanda.global_position.y > 54.0 and amanda.global_position.y < 62.0)
 
+	# The one piece of real art: a 16 x 24 person, solid, at game scale.
+	var person: Node2D = main.get_node("Maps/Shed/ShedPerson")
+	var sprite: Sprite2D = person.get_node("Sprite")
+	_check("the shed has a person", sprite.texture.get_size() == Vector2(16, 24))
+	amanda.global_position = Vector2(500, 150)
+	await physics_frame
+	await _hold(["move_up"], 40)
+	_check("the person is solid", amanda.global_position.y > 132.0 and amanda.global_position.y < 142.0)
+
 	# And the same door brings her back to the yard, on the same x.
 	amanda.global_position = Vector2(600, 160)
 	await physics_frame
