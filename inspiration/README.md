@@ -33,3 +33,4 @@ The second section is the point of the whole folder. A note with no line in it i
 | The Stars My Destination | book | 1956 | [the-stars-my-destination.md](the-stars-my-destination.md) | research done, her notes pending |
 | Grim Fandango | game | 1998 · Windows | [grim-fandango.md](grim-fandango.md) | research done, her notes pending |
 | Stardew Valley | game | 2016 · PC, consoles | [stardew-valley.md](stardew-valley.md) | research done, her notes recorded |
+| Celeste | game | 2018 · PC, consoles | [celeste.md](celeste.md) | research done, her notes pending — she has not played it |
