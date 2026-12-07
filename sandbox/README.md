@@ -316,6 +316,9 @@ sets that, not the script.
 
 Six entries, no art, deliberately dull.
 
+S4's six colours predate D116's palette ramps and are not drawn from `palettes/dusk-salvage.json`. The sandbox is
+deliberately not evidence about the palette; it only had to be dark enough for the hatch light to land.
+
 **Step 2 — the shed, and a door that is a walk.** The yard's doorway is an `Area2D` over the threshold; stepping into
 it moves the body and the view into the other map in the same frame, with no fade and nothing above the map changing.
 The shed is the second 320×180 screen: a darker floor, a bench, a table and a stool, and the same 16 px doorway in its
