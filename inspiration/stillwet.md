@@ -91,7 +91,50 @@ What the rounds found about models, which matters for anything else built this w
 
 ## What Autumn takes from it
 
-Hers. Written after reading this and discussing it. Unattributed means unverified.
+Hers, quoted and organised from the conversation.
+
+**The goal is assets for this game, not art for its own sake.** This is the correction that makes the whole project
+different from stillwet:
+
+> we are not trying to see "how good of art can it make" we are tryign to get it to help us generate assets for our
+> game. kind of a different goal.
+
+**The log stays.** Every iteration is kept so a piece can be forked and continued rather than restarted:
+
+> we keep track of everything, every iteration, so if needed we can fork a piece and continue drawing based off of it.
+
+**Undo is wanted, carefully.** She is not taking stillwet's no-undo rule as written:
+
+> i think we might benefit from an undo, but that will take some nuance.
+
+**She steers, but slowly and loosely.** Present, not in the way:
+
+> The art room needs prompt steering inputs as well so i can check in and steer things.
+>
+> i think i do want to loosely be in teh loop, but not the point where it slows down the art proces. i think it should
+> be able to work for a long time.
+
+**Guidance is the input, and it is not optional.** She rejected the idea that an asset can be looser than a painting:
+
+> thats the wrong instinct. it still needs to be tight. i think us giving good guidance like our framework drawing that
+> i do, a list of what is needed, maybe a few lines of description abotu the world, all of that is very much needed as
+> input before we get started with it.
+
+**Budget decides the model, and the model is not the expensive one.**
+
+> we might give it a try using claude. but the real model that will very likely be used is you, deepseek v4.1 flash
+> 1017. we can get it form opencode go. a go sub is 10$. i could get a second one that is just used for this, and it can
+> rip thru tokens like crazy. wont be as "nuanced" or detailed as claude, sure, but itll cost a hell of a lot loess. and
+> thats the point here. we are balling on a BUDGET. we are trying to get done what we CAN WITH WHAT WE HAVE. not trying
+> to go overboard.
+
+A stillwet sitting at $10–60 is "very expensive" by her reckoning and is not the shape of this project.
+
+**It runs on the homelab, not on her laptop.**
+
+> i think we could stick this one the homelab to run. it doesnt need a lot of compute or memory, we coudl write it in
+> rust liek stillwet, and we could let it rip there in quiet. that way it can run for a long time and i dont have to keep
+> my laptop open. we dev it on the laptop, but then we ship it to the homelab.
 
 ## Where it points
 

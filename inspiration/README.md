@@ -29,7 +29,7 @@ The second section is the point of the whole folder. A note with no line in it i
 | Astroneer | game | 2019 · PC, consoles | [astroneer.md](astroneer.md) | research done, her notes recorded |
 | EVE Online | game | 2003 · PC | [eve-online.md](eve-online.md) | research done, her notes recorded |
 | Ready Player One | book / film | 2011 / 2018 | [ready-player-one.md](ready-player-one.md) | research done, her notes recorded |
-| stillwet / claude-paint | web project, open source | 2026 · stillwet.art | [stillwet.md](stillwet.md) | research done, her notes pending |
+| stillwet / claude-paint | web project, open source | 2026 · stillwet.art | [stillwet.md](stillwet.md) | research done, her notes recorded |
 | The Stars My Destination | book | 1956 | [the-stars-my-destination.md](the-stars-my-destination.md) | research done, her notes pending |
 | Grim Fandango | game | 1998 · Windows | [grim-fandango.md](grim-fandango.md) | research done, her notes pending |
 | Stardew Valley | game | 2016 · PC, consoles | [stardew-valley.md](stardew-valley.md) | research done, her notes recorded |
