@@ -10,7 +10,7 @@ Throwaway projects. **Nothing here is the game.** Each one exists to teach one t
 | `s1-two-modes/` | Two modes, one hill — the thesis in its smallest form | **done** — playable, and merged |
 | `s2-scavenge/` | Gathering, carrying, building one machine, saving | **done** — built, played, and called finished by her |
 | `s3-look-and-voice/` | The look and the voice: pixel-art assets, dialogue, TTS, subtitles | **voice half done** — five scenes, a local pipeline, and one script she calls good. The room has not been started |
-| `s4-two-maps/` | The shape the game has now: two maps, a door, both bodies, one dispatch, one conversation, one face, at 320×180 | **in progress** — step 1 of 6: the viewport and a walking Amanda |
+| `s4-two-maps/` | The shape the game has now: two maps, a door, both bodies, one dispatch, one conversation, one face, at 320×180 | **in progress** — steps 1–2 of 6: the viewport, a walking Amanda, and the door between two maps |
 
 Then the first build (D34) — one hillside, one hazard, one suit-only obstacle — which is *not* a sandbox and lives
 somewhere else.
@@ -281,13 +281,13 @@ public repo is the wrong home for 60 MB of weights. Absolute paths are in `voice
 
 ## S4 — the two-map sandbox, in progress
 
-Planned in [`../docs/S4.md`](../docs/S4.md): six steps, each independently runnable. **Step 1 is built.**
+Planned in [`../docs/S4.md`](../docs/S4.md): six steps, each independently runnable. **Steps 1 and 2 are built.**
 
 ```bash
 cd sandbox/s4-two-maps
 
 godot --path .                                            # play it: WASD or arrows, no jump (D96)
-godot --headless --path . --script res://tests/walk.gd     # 10 checks, no window
+godot --headless --path . --script res://tests/walk.gd     # 21 checks, no window
 godot --path . --script res://tests/capture.gd --quit-after 900   # 1:1 screenshots into screenshots/
 ```
 
@@ -323,6 +323,27 @@ Six entries, no art, deliberately dull.
    real headless; do not assert on the window size.
 4. **`root.get_texture().get_image()` from a windowed `SceneTree` script gives the exact 320×180 frame.** That is the
    only honest way to judge pixels, and it needs no daemon session, so no gda harness files land in the project.
+
+**Step 2 — the shed, and a door that is a walk.** The yard's doorway is now an `Area2D` over the threshold; stepping
+into it swaps the map under the body and the camera in the same frame, with no fade and no scene change above the map.
+The shed is the second 320×180 screen: a darker floor, a bench, a table and a stool, and the same 16 px doorway in its
+south wall.
+
+A door is data, not code. Each `Door` exports the `target_map` and an `arrival` point in the target map's coordinates,
+and `main.gd` preloads both maps so a swap is one instantiate and one free. That is the smallest version of D89's map
+graph: a third map is another scene and another pair of exports, not another branch.
+
+**What step 2 taught:**
+
+1. **The arrival point has to clear its own trigger, or the door bounces you back.** The area is the threshold and a
+   body's feet are 8 px deep, so arriving at the target threshold re-enters it on the next frame. Arrivals sit 6 px
+   inside the room, where a walking body still reaches it but a standing one does not.
+2. **Freeing the old map inside the door's `body_entered` is a free during a physics callback.** The swap is deferred to
+   the end of the frame; the door's own `_swapping` flag stops a second signal arriving in between.
+3. **Preloading both maps matters more than it looks.** A `load()` at the door is a hitch exactly where the design says
+   there should not be one, and the second visit hides it because the resource is cached by then.
+4. **Awaiting a fixed number of physics frames misses a deferred swap.** The door tests walk until the map actually
+   changes, with a frame cap, rather than counting frames and hoping.
 
 ## Engine and toolchain, as installed on 2026-12-03
 
