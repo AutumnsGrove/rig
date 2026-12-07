@@ -281,14 +281,16 @@ public repo is the wrong home for 60 MB of weights. Absolute paths are in `voice
 
 ## S4 — the two-map sandbox, in progress
 
-Planned in [`../docs/S4.md`](../docs/S4.md): six steps, each independently runnable. **Steps 1–4 are built.**
+Planned in [`../docs/S4.md`](../docs/S4.md): six steps, each independently runnable. **Steps 1–5 are built.**
 
 ```bash
 cd sandbox/s4-two-maps
 
 godot --path .                                                  # play it
-godot --headless --path . --script res://tests/walk.gd           # 38 checks, no window
-godot --path . --script res://tests/capture.gd --quit-after 900  # 1:1 screenshots into screenshots/
+godot --headless --path . --script res://tests/walk.gd           # 52 checks, no window
+godot --path . --script res://tests/capture.gd --quit-after 1200 # 1:1 screenshots into screenshots/
+
+uv run sandbox/s4-two-maps/tools/render.py                      # the lines, from tools/render.py
 ```
 
 **Controls:** WASD or arrows to walk, **E** at the hatch to send Seth, **F** to hand control between Amanda and Seth
@@ -345,6 +347,20 @@ HUD, no dialogue, no audio yet. He is 360 px away and completely out of frame.
 The dispatch is one verb and one walker state: `send_to(point)` plus a `working` flag. There is no pathfinding; he walks
 a straight line and slides if a crate is in the way, which is honest for one open yard.
 
+**Step 5 — the conversation.** Five placeholder lines, rendered by S3's voice pipeline and played from the generated
+manifest. The band at the bottom names the speaker in that speaker's colour and prints the line beneath it in an 8 px
+system monospace with antialiasing off — at 320×180 that is the difference between text and mush. Seth's take is the
+`machine` render D81 settled on, and it arrives with no body in the room.
+
+The scene is a beat, not a queue. `scripts/shed_talk.gd` says which line and how long after the previous one started;
+the fourth starts 2.4 s into Amanda's third and stops her mid-sentence because D83 says it can. That is why the dialogue
+node owns one player per speaker instead of a playlist.
+
+The audio is generated, never committed: `tools/render.py` points S3's `generate.py` and `treat.py` at this project
+rather than copying them, so the pipeline stays in one place. The game loads the WAVs with
+`AudioStreamWAV.load_from_file`, which skips Godot's import cache entirely, and falls back to the dry take if the
+treated one is missing.
+
 **What it taught, in the order it bit:**
 
 1. **A map you leave has to keep existing before it can keep doing anything.** Step 2's swap freed the old map; with
@@ -379,6 +395,14 @@ a straight line and slides if a crate is in the way, which is honest for one ope
     like a brown slab. 0.16 and a paler amber read as light.
 14. **Work takes time she can miss.** Three seconds means a player who gives the order and walks in sees the end of the
     fill rather than a room that was already finished. The strip is evidence of him, not a progress bar.
+15. **Subtitle text at 320×180 is a rendering problem before it is a font problem.** An 8 px system monospace with
+    `antialiasing = 0` and `subpixel_positioning = 0` gives clean one-bit glyphs; the same font with defaults gives mush.
+16. **A system font is not a face you own.** `font_names` resolves to Menlo here, DejaVu Sans Mono on Linux and Courier
+    New on Windows, so this is a good look to *copy*, not to ship. If it stays, the real game bundles a pixel font.
+17. **Generated audio can skip the import pipeline.** `AudioStreamWAV.load_from_file` reads a WAV at runtime, so nothing
+    in `audio/` touches the import cache or the repo, and a missing treated take degrades to the dry one.
+18. **An interruption is a beat, not a system.** The cut lives in `shed_talk.gd` as a timing; the dialogue node only
+    offers "start this over the top and stop the other one". A queue in the dialogue node could not have expressed D83.
 
 ## Engine and toolchain, as installed on 2026-12-03
 
